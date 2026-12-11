@@ -1,0 +1,184 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import {
+  cpSync,
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const bundleDir = join(root, 'dist', 'integration', '.snail-vibecoding');
+
+const EXPECTED_CHAINS = [
+  '01-onboarding',
+  '02-requirement-analysis',
+  '03-technical-design',
+  '04-demo-design',
+  '05-development',
+  '06-testing',
+  '07-delivery',
+  '08-review',
+];
+
+const RED_LINE_KEYWORDS = ['禁止幻觉', '禁止幻读', '禁止丢失上下文', '禁止跳出流程', '禁止代码腐化'];
+
+function runScript(name) {
+  execFileSync(process.execPath, [join(root, 'scripts', name)], { cwd: root, stdio: 'pipe' });
+}
+
+function isDir(path) {
+  return existsSync(path) && statSync(path).isDirectory();
+}
+
+function listDirs(path) {
+  return readdirSync(path, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort();
+}
+
+function hashTree(dir) {
+  const hash = createHash('sha256');
+  const walk = (current, relative) => {
+    for (const entry of readdirSync(current, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      const absolute = join(current, entry.name);
+      const rel = relative ? `${relative}/${entry.name}` : entry.name;
+      if (entry.isDirectory()) {
+        walk(absolute, rel);
+      } else {
+        hash.update(rel);
+        hash.update(readFileSync(absolute));
+      }
+    }
+  };
+  walk(dir, '');
+  return hash.digest('hex');
+}
+
+function extractMarkdownBlock(markdown, heading) {
+  const start = markdown.indexOf(heading);
+  assert.ok(start >= 0, `未找到章节：${heading}`);
+  const match = markdown.slice(start).match(/```markdown\n([\s\S]*?)```/);
+  assert.ok(match, `章节 ${heading} 后未找到 markdown 代码块`);
+  return match[1];
+}
+
+test('集成包构建成功且结构完整', () => {
+  runScript('build-integration.mjs');
+
+  assert.ok(existsSync(join(bundleDir, 'README.md')), '缺少集成包入口 README.md');
+  for (const dir of ['rules', 'chains', 'skills', 'templates']) {
+    assert.ok(isDir(join(bundleDir, dir)), `缺少目录：${dir}/`);
+  }
+
+  assert.deepEqual(listDirs(join(bundleDir, 'chains')), EXPECTED_CHAINS, '八条环节目录不完整');
+  assert.ok(existsSync(join(bundleDir, 'rules', 'red-lines.md')), '缺少 rules/red-lines.md');
+
+  // 01 链路已细化的内容必须随包分发
+  const onboarding = join(bundleDir, 'chains', '01-onboarding');
+  assert.ok(existsSync(join(onboarding, 'checklist.md')), '缺少 1A 门禁检查清单');
+  assert.ok(existsSync(join(onboarding, 'module-onboarding.md')), '缺少 1B 链路定义');
+  assert.ok(existsSync(join(onboarding, 'checklist-module.md')), '缺少 1B 门禁检查清单');
+  assert.deepEqual(
+    readdirSync(join(onboarding, 'templates')).sort(),
+    ['模块功能熟悉.md', '项目概览.md'],
+    '01 产出物模板不完整',
+  );
+  assert.ok(existsSync(join(bundleDir, 'templates', '00-索引.md')), '缺少全局索引模板');
+});
+
+test('1B 模块/功能熟悉内容随集成包分发', () => {
+  const chain = readFileSync(join(bundleDir, 'chains', '01-onboarding', 'module-onboarding.md'), 'utf8');
+  assert.ok(chain.includes('details/'), '1B 链路未声明明细文档目录');
+
+  const template = readFileSync(
+    join(bundleDir, 'chains', '01-onboarding', 'templates', '模块功能熟悉.md'),
+    'utf8',
+  );
+  assert.ok(template.includes('不列依据'), '1B 模板缺少不列依据规则');
+  assert.ok(!template.includes('| 依据 |'), '1B 模板不应包含依据列');
+  assert.ok(template.includes('mermaid'), '1B 模板缺少 Mermaid 图示要求');
+
+  const index = readFileSync(join(bundleDir, 'templates', '00-索引.md'), 'utf8');
+  assert.ok(index.includes('details/'), '索引模板未登记明细文档目录');
+});
+
+test('五条红线完整存在', () => {
+  const redLines = readFileSync(join(bundleDir, 'rules', 'red-lines.md'), 'utf8');
+  for (const keyword of RED_LINE_KEYWORDS) {
+    assert.ok(redLines.includes(keyword), `红线缺失：${keyword}`);
+  }
+  assert.match(redLines, /## 4\. 禁止跳出流程/, '红线 4 的标题被改动');
+});
+
+test('入口 README 提供可用的 AI 加载引导', () => {
+  const entry = readFileSync(join(bundleDir, 'README.md'), 'utf8');
+  const snippet = extractMarkdownBlock(entry, '## 如何被 AI 加载');
+
+  assert.ok(snippet.includes('.snail-vibecoding/README.md'), '引导块未引用集成包入口');
+  assert.ok(snippet.includes('rules/red-lines.md'), '引导块未引用五条红线');
+  assert.ok(snippet.includes('chains/'), '引导块未引用环节定义');
+});
+
+test('模拟目标项目接入：拷贝 + AGENTS.md 接线后引用全部有效', (t) => {
+  const target = mkdtempSync(join(tmpdir(), 'snail-target-'));
+  t.after(() => rmSync(target, { recursive: true, force: true }));
+
+  // 1. 按文档步骤拷贝集成包
+  cpSync(bundleDir, join(target, '.snail-vibecoding'), { recursive: true });
+
+  // 2. 使用集成包自带引导，写入目标项目 AGENTS.md
+  const entry = readFileSync(join(target, '.snail-vibecoding', 'README.md'), 'utf8');
+  const snippet = extractMarkdownBlock(entry, '## 如何被 AI 加载');
+  writeFileSync(join(target, 'AGENTS.md'), snippet, 'utf8');
+
+  // 3. 校验接线
+  const agents = readFileSync(join(target, 'AGENTS.md'), 'utf8');
+  assert.ok(agents.includes('.snail-vibecoding/README.md'), 'AGENTS.md 未指向集成包入口');
+  assert.ok(existsSync(join(target, '.snail-vibecoding', 'README.md')), '入口 README 不存在');
+
+  // 4. 引导块中所有被引用的包内路径必须真实存在
+  const refs = [...snippet.matchAll(/`([^`]+)`/g)]
+    .map((match) => match[1])
+    .filter((ref) => /^(rules|chains|skills|templates)\//.test(ref));
+
+  assert.ok(refs.length > 0, '引导块中没有任何包内路径引用');
+  for (const ref of refs) {
+    assert.ok(existsSync(join(target, '.snail-vibecoding', ref)), `引导引用不存在：${ref}`);
+  }
+});
+
+test('构建可复现：连续两次构建产物完全一致', () => {
+  runScript('build-integration.mjs');
+  const first = hashTree(bundleDir);
+
+  runScript('build-integration.mjs');
+  const second = hashTree(bundleDir);
+
+  assert.equal(first, second, '两次构建产物不一致，构建不可复现');
+});
+
+test('产物不含绝对路径等环境相关信息', () => {
+  const walk = (current) => {
+    for (const entry of readdirSync(current, { withFileTypes: true })) {
+      const absolute = join(current, entry.name);
+      if (entry.isDirectory()) {
+        walk(absolute);
+      } else {
+        const content = readFileSync(absolute, 'utf8');
+        assert.ok(!content.includes(root), `产物包含本机绝对路径：${absolute}`);
+      }
+    }
+  };
+  walk(bundleDir);
+});
