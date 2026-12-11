@@ -43,6 +43,7 @@ test('1A 项目概览模板覆盖四要素', () => {
 test('1A 项目概览模板不列证据来源', () => {
   const content = readFileSync(join(templatesDir, '项目概览.md'), 'utf8');
   assert.ok(content.includes('不列证据来源'), '缺少"不列证据来源"规则');
+  assert.ok(!content.includes('| 依据 |'), '不应包含依据列');
   assert.ok(!content.includes('证据汇总'), '不应包含证据汇总');
   assert.ok(!content.includes('## 附录'), '不应包含证据附录');
   assert.ok(content.includes('[待确认]'), '缺少不确定项标注规则');
