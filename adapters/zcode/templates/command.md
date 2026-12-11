@@ -1,6 +1,6 @@
 ---
 description: 按 snail-vibecoding 项目熟悉链路熟悉当前项目
-argument-hint: "[熟悉范围，例如：整个项目 / 模块名]"
+argument-hint: "[熟悉范围，例如：整个项目]"
 skills: {{SKILL_NAME}}
 ---
 

@@ -1,6 +1,6 @@
 {
   "name": "snail-platform-vibecoding",
-  "version": "0.1.12",
+  "version": "0.1.15",
   "private": true,
   "type": "module",
   "description": "人机协同研发平台：工具无关的内容资产与多工具适配（ZCode、Deepseek Harness 等）",

@@ -9,6 +9,30 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const adaptersDir = join(root, 'adapters');
 const pluginsOutRoot = join(root, 'dist', 'plugins');
 
+const RED_LINE_KEYWORDS = ['禁止幻觉', '禁止幻读', '禁止丢失上下文', '禁止跳出流程', '禁止代码腐化'];
+
+const EXPECTED_SKILLS = {
+  'project-onboarding': [
+    'red-lines.md',
+    'chain-readme.md',
+    'checklist.md',
+    'templates/00-索引.md',
+    'templates/项目概览.md',
+  ],
+  'module-onboarding': [
+    'red-lines.md',
+    'chain-readme.md',
+    'checklist.md',
+    'templates/00-索引.md',
+    'templates/模块功能熟悉.md',
+  ],
+};
+
+const EXPECTED_COMMANDS = {
+  'snail-onboarding': 'project-onboarding',
+  'snail-module': 'module-onboarding',
+};
+
 function isDir(path) {
   return existsSync(path) && statSync(path).isDirectory();
 }
@@ -84,32 +108,57 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
     assert.ok(isDir(join(pluginDir, component)), `声明的组件目录不存在：${component}/`);
   }
 
-  const skillDir = join(pluginDir, 'skills', 'project-onboarding');
-  const skill = readFileSync(join(skillDir, 'SKILL.md'), 'utf8');
-  const frontmatter = skill.match(/^---\n([\s\S]*?)\n---/);
-  assert.ok(frontmatter, 'SKILL.md 缺少 YAML frontmatter');
-  assert.match(frontmatter[1], /^name: project-onboarding$/m, 'SKILL.md name 不正确');
-  assert.match(frontmatter[1], /^description: .+$/m, 'SKILL.md description 缺失');
+  // 技能：frontmatter、references 与红线内容
+  for (const [skillName, references] of Object.entries(EXPECTED_SKILLS)) {
+    const skillDir = join(pluginDir, 'skills', skillName);
+    const skillPath = join(skillDir, 'SKILL.md');
+    assert.ok(existsSync(skillPath), `缺少技能：${skillName}`);
 
-  const references = [
-    'red-lines.md',
-    'chain-readme.md',
-    'checklist.md',
-    'templates/00-索引.md',
-    'templates/项目概览.md',
-  ];
-  for (const ref of references) {
-    assert.ok(existsSync(join(skillDir, 'references', ref)), `技能引用缺失：references/${ref}`);
+    const skill = readFileSync(skillPath, 'utf8');
+    const frontmatter = skill.match(/^---\n([\s\S]*?)\n---/);
+    assert.ok(frontmatter, `${skillName} 的 SKILL.md 缺少 YAML frontmatter`);
+    assert.match(frontmatter[1], new RegExp(`^name: ${skillName}$`, 'm'), `${skillName} 的 name 不正确`);
+    assert.match(frontmatter[1], /^description: .+$/m, `${skillName} 的 description 缺失`);
+
+    for (const ref of references) {
+      assert.ok(
+        existsSync(join(skillDir, 'references', ref)),
+        `${skillName} 技能引用缺失：references/${ref}`,
+      );
+    }
+
+    const redLines = readFileSync(join(skillDir, 'references', 'red-lines.md'), 'utf8');
+    for (const keyword of RED_LINE_KEYWORDS) {
+      assert.ok(redLines.includes(keyword), `${skillName} 插件内红线缺失：${keyword}`);
+    }
+
+    if (skillName === 'module-onboarding') {
+      for (const keyword of ['业务全景图', '时序图', '决策', '不列依据']) {
+        assert.ok(skill.includes(keyword), `module-onboarding 技能缺少要求：${keyword}`);
+      }
+    }
   }
 
-  const redLines = readFileSync(join(skillDir, 'references', 'red-lines.md'), 'utf8');
-  for (const keyword of ['禁止幻觉', '禁止幻读', '禁止丢失上下文', '禁止跳出流程', '禁止代码腐化']) {
-    assert.ok(redLines.includes(keyword), `插件内红线缺失：${keyword}`);
+  // 命令：绑定正确技能并带参数占位符
+  for (const [commandName, skillName] of Object.entries(EXPECTED_COMMANDS)) {
+    const commandPath = join(pluginDir, 'commands', `${commandName}.md`);
+    assert.ok(existsSync(commandPath), `缺少命令：${commandName}`);
+    const command = readFileSync(commandPath, 'utf8');
+    assert.match(command, new RegExp(`^skills: ${skillName}$`, 'm'), `${commandName} 未绑定技能 ${skillName}`);
+    assert.ok(command.includes('$ARGUMENTS'), `${commandName} 缺少参数占位符`);
+    if (commandName === 'snail-module') {
+      assert.ok(command.includes('时序图'), 'snail-module 命令缺少图示要求');
+    }
   }
 
-  const command = readFileSync(join(pluginDir, 'commands', 'snail-onboarding.md'), 'utf8');
-  assert.match(command, /^skills: project-onboarding$/m, '命令未绑定技能');
-  assert.ok(command.includes('$ARGUMENTS'), '命令缺少参数占位符');
+  // 插件 README 登记全部技能与命令
+  const pluginReadme = readFileSync(join(pluginDir, 'README.md'), 'utf8');
+  for (const skillName of Object.keys(EXPECTED_SKILLS)) {
+    assert.ok(pluginReadme.includes(skillName), `插件 README 未登记技能：${skillName}`);
+  }
+  for (const commandName of Object.keys(EXPECTED_COMMANDS)) {
+    assert.ok(pluginReadme.includes(`/${commandName}`), `插件 README 未登记命令：${commandName}`);
+  }
 
   // marketplace 与 manifest 必须一致，source 必须解析到实际插件目录
   const marketplace = JSON.parse(readFileSync(join(root, 'marketplace.json'), 'utf8'));

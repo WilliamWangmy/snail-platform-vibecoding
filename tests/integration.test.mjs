@@ -86,13 +86,31 @@ test('集成包构建成功且结构完整', () => {
 
   // 01 链路已细化的内容必须随包分发
   const onboarding = join(bundleDir, 'chains', '01-onboarding');
-  assert.ok(existsSync(join(onboarding, 'checklist.md')), '缺少 01 门禁检查清单');
+  assert.ok(existsSync(join(onboarding, 'checklist.md')), '缺少 1A 门禁检查清单');
+  assert.ok(existsSync(join(onboarding, 'module-onboarding.md')), '缺少 1B 链路定义');
+  assert.ok(existsSync(join(onboarding, 'checklist-module.md')), '缺少 1B 门禁检查清单');
   assert.deepEqual(
     readdirSync(join(onboarding, 'templates')).sort(),
-    ['项目概览.md'],
+    ['模块功能熟悉.md', '项目概览.md'],
     '01 产出物模板不完整',
   );
   assert.ok(existsSync(join(bundleDir, 'templates', '00-索引.md')), '缺少全局索引模板');
+});
+
+test('1B 模块/功能熟悉内容随集成包分发', () => {
+  const chain = readFileSync(join(bundleDir, 'chains', '01-onboarding', 'module-onboarding.md'), 'utf8');
+  assert.ok(chain.includes('details/'), '1B 链路未声明明细文档目录');
+
+  const template = readFileSync(
+    join(bundleDir, 'chains', '01-onboarding', 'templates', '模块功能熟悉.md'),
+    'utf8',
+  );
+  assert.ok(template.includes('不列依据'), '1B 模板缺少不列依据规则');
+  assert.ok(!template.includes('| 依据 |'), '1B 模板不应包含依据列');
+  assert.ok(template.includes('mermaid'), '1B 模板缺少 Mermaid 图示要求');
+
+  const index = readFileSync(join(bundleDir, 'templates', '00-索引.md'), 'utf8');
+  assert.ok(index.includes('details/'), '索引模板未登记明细文档目录');
 });
 
 test('五条红线完整存在', () => {

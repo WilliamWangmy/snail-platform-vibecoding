@@ -1,6 +1,6 @@
 # 01 · 项目熟悉链路（第一阶段：快速概览）
 
-> 状态：已定版 v1.0（轻量版，可用）
+> 状态：1A 已定版 v1.0（轻量版，可用）；1B 见 [module-onboarding.md](module-onboarding.md)
 > 产出物：目标项目 `docs/snail-vibecoding/01-onboarding/项目概览.md`（**只产出一份文档**）
 > 索引：`docs/snail-vibecoding/README.md` 由本环节创建 / 更新
 
@@ -11,7 +11,7 @@
 
 ## 范围
 
-| 包含（四要素） | 不包含（留给后续按模块详细熟悉） |
+| 包含（四要素） | 不包含（留给 1B 模块 / 业务功能熟悉） |
 | --- | --- |
 | 项目描述 | 调用链 / 数据流 |
 | 技术栈 | 工程规范与约定 |
@@ -85,9 +85,14 @@
 
 按 [checklist.md](checklist.md) 执行 6 项检查。
 
-## 后续阶段
+## 第二阶段（1B 模块 / 业务功能熟悉）
 
-按模块/功能的详细熟悉（架构、调用链、规范、资产、优势风险）待设计；可在本概览基础上增量产出，不需要重跑全量扫描。
+按模块 / 功能的详细熟悉已设计为 1B，可独立触发，也可在概览基础上增量产出，不需要重跑全量扫描：
+
+- 链路定义：[`module-onboarding.md`](module-onboarding.md)
+- 门禁清单：[`checklist-module.md`](checklist-module.md)
+- 产出物模板：[`templates/模块功能熟悉.md`](templates/模块功能熟悉.md)
+- 产出位置：目标项目 `docs/snail-vibecoding/01-onboarding/details/<对象>.md`
 
 ## 独立使用
 

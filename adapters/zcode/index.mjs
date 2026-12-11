@@ -5,10 +5,16 @@
  * 产物结构（outDir = dist/plugins/zcode）：
  *   snail-vibecoding/                 <- 插件目录，目录名与 manifest name 必须一致
  *   ├── .zcode-plugin/plugin.json
- *   ├── skills/project-onboarding/
- *   │   ├── SKILL.md
- *   │   └── references/              <- 红线、链路说明、门禁清单、产出物模板
- *   ├── commands/snail-onboarding.md
+ *   ├── skills/
+ *   │   ├── project-onboarding/       <- 1A 项目概览
+ *   │   │   ├── SKILL.md
+ *   │   │   └── references/           <- 红线、链路说明、门禁清单、产出物模板
+ *   │   └── module-onboarding/        <- 1B 模块 / 业务功能熟悉
+ *   │       ├── SKILL.md
+ *   │       └── references/
+ *   ├── commands/
+ *   │   ├── snail-onboarding.md
+ *   │   └── snail-module.md
  *   └── README.md
  */
 import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -19,11 +25,47 @@ const adapterRoot = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(adapterRoot, '..', '..');
 
 const PLUGIN_NAME = 'snail-vibecoding';
-const SKILL_NAME = 'project-onboarding';
 const PLUGIN_DESCRIPTION =
-  '人机协同研发平台：五条红线、独立链路工作流与产出物模板，首批提供项目熟悉链路。';
-const SKILL_DESCRIPTION =
-  '按 snail-vibecoding 项目熟悉链路快速了解当前项目：产出一份项目概览文档（项目描述、技术栈、项目模块、启动方式），让新手能看懂并启动项目。当用户要求熟悉项目、了解技术栈、看模块划分或确认启动方式时使用。';
+  '人机协同研发平台：五条红线、独立链路工作流与产出物模板，提供项目概览与模块/业务功能熟悉。';
+
+/**
+ * 技能定义：每个技能独立目录，references 全部来自 core/（唯一事实源）。
+ * from 为相对 core/ 的路径，to 为相对技能 references/ 的路径。
+ */
+const SKILLS = [
+  {
+    name: 'project-onboarding',
+    description:
+      '按 snail-vibecoding 项目熟悉链路快速了解整个项目：产出一份项目概览文档（项目描述、技术栈、项目模块、启动方式），让新手能看懂并启动项目。当用户要求熟悉整个项目、了解技术栈、看顶层模块划分或确认启动方式时使用。',
+    template: 'SKILL.md',
+    references: [
+      { from: 'rules/red-lines.md', to: 'red-lines.md' },
+      { from: 'chains/01-onboarding/README.md', to: 'chain-readme.md' },
+      { from: 'chains/01-onboarding/checklist.md', to: 'checklist.md' },
+      { from: 'chains/01-onboarding/templates/项目概览.md', to: 'templates/项目概览.md' },
+      { from: 'templates/00-索引.md', to: 'templates/00-索引.md' },
+    ],
+  },
+  {
+    name: 'module-onboarding',
+    description:
+      '按 snail-vibecoding 模块/业务功能熟悉链路梳理指定对象：定位入口，追调用链与数据流，梳理接口、数据、业务规则与边界风险，产出一份《模块/功能熟悉》文档。当用户要求梳理/熟悉某个具体模块或业务功能（如 auth、订单履约）时使用；熟悉整个项目或技术栈请使用 project-onboarding。',
+    template: 'SKILL-module.md',
+    references: [
+      { from: 'rules/red-lines.md', to: 'red-lines.md' },
+      { from: 'chains/01-onboarding/module-onboarding.md', to: 'chain-readme.md' },
+      { from: 'chains/01-onboarding/checklist-module.md', to: 'checklist.md' },
+      { from: 'chains/01-onboarding/templates/模块功能熟悉.md', to: 'templates/模块功能熟悉.md' },
+      { from: 'templates/00-索引.md', to: 'templates/00-索引.md' },
+    ],
+  },
+];
+
+/** 命令定义：每个命令绑定一个技能。 */
+const COMMANDS = [
+  { file: 'snail-onboarding.md', template: 'command.md', skill: 'project-onboarding' },
+  { file: 'snail-module.md', template: 'command-module.md', skill: 'module-onboarding' },
+];
 
 function readText(path) {
   return readFileSync(path, 'utf8');
@@ -52,13 +94,10 @@ export async function build({ coreDir, outDir, log }) {
   // 插件目录名必须与 manifest name 一致
   const pluginDir = join(outDir, PLUGIN_NAME);
   const manifestDir = join(pluginDir, '.zcode-plugin');
-  const skillDir = join(pluginDir, 'skills', SKILL_NAME);
-  const refsDir = join(skillDir, 'references');
-  const templatesDir = join(refsDir, 'templates');
   const commandsDir = join(pluginDir, 'commands');
+  const templatesRoot = join(adapterRoot, 'templates');
 
   mkdirSync(manifestDir, { recursive: true });
-  mkdirSync(templatesDir, { recursive: true });
   mkdirSync(commandsDir, { recursive: true });
 
   // 1. manifest
@@ -74,36 +113,52 @@ export async function build({ coreDir, outDir, log }) {
   writeFileSync(join(manifestDir, 'plugin.json'), `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
   log(`manifest：${PLUGIN_NAME}@${version}`);
 
-  // 2. 技能引用内容（全部来自 core/，不手工维护副本）
-  copyRequired(join(coreDir, 'rules', 'red-lines.md'), join(refsDir, 'red-lines.md'));
-  copyRequired(
-    join(coreDir, 'chains', '01-onboarding', 'README.md'),
-    join(refsDir, 'chain-readme.md'),
-  );
-  copyRequired(
-    join(coreDir, 'chains', '01-onboarding', 'checklist.md'),
-    join(refsDir, 'checklist.md'),
-  );
-  copyRequired(join(coreDir, 'chains', '01-onboarding', 'templates'), templatesDir);
-  copyRequired(join(coreDir, 'templates', '00-索引.md'), join(templatesDir, '00-索引.md'));
+  // 2. 技能：复制 core/ 引用内容，再渲染工具格式的 SKILL.md
+  for (const skill of SKILLS) {
+    const skillDir = join(pluginDir, 'skills', skill.name);
+    const refsDir = join(skillDir, 'references');
+    mkdirSync(join(refsDir, 'templates'), { recursive: true });
 
-  // 3. SKILL.md / 命令 / 插件说明（工具格式由本适配器模板承载）
-  const values = {
-    PLUGIN_NAME,
-    PLUGIN_DESCRIPTION,
-    SKILL_NAME,
-    SKILL_DESCRIPTION,
-    VERSION: version,
-  };
-  const templatesRoot = join(adapterRoot, 'templates');
-  writeFileSync(join(skillDir, 'SKILL.md'), render(readText(join(templatesRoot, 'SKILL.md')), values));
+    for (const ref of skill.references) {
+      copyRequired(join(coreDir, ref.from), join(refsDir, ref.to));
+    }
+
+    writeFileSync(
+      join(skillDir, 'SKILL.md'),
+      render(readText(join(templatesRoot, skill.template)), {
+        PLUGIN_NAME,
+        PLUGIN_DESCRIPTION,
+        VERSION: version,
+        SKILL_NAME: skill.name,
+        SKILL_DESCRIPTION: skill.description,
+      }),
+    );
+    log(`技能：${skill.name}`);
+  }
+
+  // 3. 命令：每个命令绑定一个技能
+  for (const command of COMMANDS) {
+    writeFileSync(
+      join(commandsDir, command.file),
+      render(readText(join(templatesRoot, command.template)), {
+        PLUGIN_NAME,
+        PLUGIN_DESCRIPTION,
+        VERSION: version,
+        SKILL_NAME: command.skill,
+      }),
+    );
+    log(`命令：/${command.file.replace(/\.md$/, '')}`);
+  }
+
+  // 4. 插件说明
   writeFileSync(
-    join(commandsDir, 'snail-onboarding.md'),
-    render(readText(join(templatesRoot, 'command.md')), values),
+    join(pluginDir, 'README.md'),
+    render(readText(join(templatesRoot, 'plugin-readme.md')), {
+      PLUGIN_NAME,
+      PLUGIN_DESCRIPTION,
+      VERSION: version,
+    }),
   );
-  writeFileSync(join(pluginDir, 'README.md'), render(readText(join(templatesRoot, 'plugin-readme.md')), values));
 
-  log(`技能：${SKILL_NAME}（含红线、链路说明、门禁清单与 4 份模板）`);
-  log(`命令：/snail-onboarding`);
   log(`插件目录：${pluginDir}`);
 }

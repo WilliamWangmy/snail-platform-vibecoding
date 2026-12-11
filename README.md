@@ -19,7 +19,7 @@
 
 平台**不是**运行时系统：不记录链路状态、不代替 CI / 发布工具，只提供一套让 AI "按流程、有依据、不跑偏"地工作的规则与资产。
 
-> **当前状态**：骨架阶段。构建链路可用，规则与八条链路的基本定义已就位；各链路细化、技能库、产出物模板、ZCode / Deepseek Harness 适配器**尚在建设中**（见文末[当前状态](#当前状态)）。
+> **当前状态**：骨架阶段。构建链路可用，规则与八条链路的基本定义已就位；其余链路细化、技能库、产出物模板、Deepseek Harness 适配器**尚在建设中**（见文末[当前状态](#当前状态)）。
 
 ## 快速开始：方式一 · 项目直连集成
 
@@ -58,7 +58,7 @@ npm run build:integration
 
 ### 4. 验证接入
 
-向 AI 提一个任务，检查它是否做到：先确认当前所处链路 → 结论标注事实依据 → 产出后按门禁清单自检。若 AI 未加载规则，检查 `AGENTS.md` 中的引用路径是否正确。
+向 AI 提一个任务，检查它是否做到：先确认当前所处链路 → 结论回到源码 / 文档核实（正文不列依据） → 产出后按门禁清单自检。若 AI 未加载规则，检查 `AGENTS.md` 中的引用路径是否正确。
 
 ### 升级
 
@@ -70,7 +70,7 @@ npm run build:integration
 
 | 工具 | 状态 |
 | --- | --- |
-| ZCode | ✅ 已实现（结构校验通过）。产物：`dist/plugins/zcode/snail-vibecoding/`；本地 marketplace：[marketplace.json](marketplace.json) |
+| ZCode | ✅ 已实现（结构校验通过）。产物：`dist/plugins/zcode/snail-vibecoding/`（2 个技能 + 2 个命令）；本地 marketplace：[marketplace.json](marketplace.json) |
 | Deepseek Harness | ⬜ 待实现（需先确认插件规范） |
 
 ### ZCode 安装步骤
@@ -78,7 +78,7 @@ npm run build:integration
 1. `npm run build:plugin`
 2. 打开 ZCode → **Plugin Marketplace → Add → Add Plugin Marketplace**，粘贴本仓库根目录
 3. **Personal → `snail-platform-dev` → `snail-vibecoding` → Install**
-4. 在目标项目中新开任务，输入 `/snail-onboarding 整个项目`，或要求"按项目熟悉链路熟悉项目"
+4. 在目标项目中新开任务，输入 `/snail-onboarding 整个项目` 熟悉项目，或 `/snail-module auth` 梳理指定模块 / 业务功能
 
 > 安装后的行为验收（五条红线用例）见 [验收指南](docs/01-集成与插件生效验收.md)。
 
@@ -88,7 +88,7 @@ npm run build:integration
 
 | 环节 | 人做什么 | AI 做什么 | 产出物 |
 | --- | --- | --- | --- |
-| 项目熟悉 | 触发并说明熟悉范围 | 阅读源码与现有文档，产出项目文档 | 项目熟悉文档 |
+| 项目熟悉 | 触发并说明熟悉范围 | 阅读源码与现有文档，产出项目概览或指定模块 / 业务功能的熟悉文档（含 Mermaid 图与规则拆表，不列依据） | 项目概览 / 模块与功能熟悉文档 |
 | 需求分析 | 提出需求、提供上下文 | 阅读源码与文档，分析需求，拆出功能用例点 | 需求分析交付物 + 功能用例点 |
 | 技术方案设计 | 确认技术栈与关键决策 | 结合技术栈与规范，产出需求的技术设计方案 | 需求技术设计方案 |
 | Demo 设计 | 查看页面、确认方向 | 以 Vue + mock 数据产出页面原型 | Demo 原型 |
@@ -132,7 +132,7 @@ npm test                   # 自动化验收测试
 
 ## 验收测试
 
-`npm test` 验证集成包的结构、红线完整性、目标项目接线、构建可复现性；插件用例会构建并校验 ZCode 插件的 manifest、技能引用、命令绑定与 marketplace 一致性，未实现的 Deepseek Harness 会被如实提示。
+`npm test` 验证集成包的结构、红线完整性、目标项目接线、构建可复现性；插件用例会构建并校验 ZCode 插件的 manifest、两个技能与两个命令的引用、命令绑定与 marketplace 一致性，未实现的 Deepseek Harness 会被如实提示。
 
 自动化测试只能证明"包内容与接线正确"，**不能证明某个 AI 工具会自动加载规则**。真实生效验收（新会话提问、五条红线的行为用例）见 [集成与插件生效验收指南](docs/01-集成与插件生效验收.md)。
 
@@ -154,6 +154,8 @@ npm test                   # 自动化验收测试
 
 - [项目定位与总体设计](docs/00-项目定位与总体设计.md)
 - [集成与插件生效验收指南](docs/01-集成与插件生效验收.md)
+- [项目熟悉链路（1A 概览）](core/chains/01-onboarding/README.md)
+- [项目熟悉链路（1B 模块 / 业务功能）](core/chains/01-onboarding/module-onboarding.md)
 - [AI 工作规则（AGENTS.md）](AGENTS.md)
 - [五条红线权威定义](core/rules/red-lines.md)
 
@@ -162,12 +164,12 @@ npm test                   # 自动化验收测试
 | 模块 | 状态 | 说明 |
 | --- | --- | --- |
 | `core/rules/` | ✅ 可用 | 五条红线权威定义 |
-| `core/chains/` | 🚧 部分可用 | **01 项目熟悉链路已定版 v1.0（轻量版）**：只产出一份《项目概览》+ 门禁清单 + 索引模板；02~08 待设计 |
-| `core/skills/` | ⬜ 待建设 | 目录约定已定，技能与提示词资产未填充 |
+| `core/chains/` | 🚧 部分可用 | **01 项目熟悉链路已定版 v1.0（1A 概览 + 1B 模块 / 业务功能熟悉）**：2 份模板 + 两套门禁清单；02~08 待设计 |
+| `core/skills/` | ⬜ 待建设 | 目录约定已定，技能与提示词资产未填充；ZCode 技能由适配器从链路文档生成 |
 | `core/templates/` | ⬜ 待建设 | 目录约定已定，模板未填充 |
 | `scripts/build-integration.mjs` | ✅ 可用 | 生成 `.snail-vibecoding/` 集成包 |
 | `scripts/build-plugin.mjs` | ✅ 可用 | 适配器缺失时如实跳过，不伪造产物 |
-| `adapters/zcode` | ✅ 结构校验通过 | 生成 ZCode 插件（技能 + 命令 + 本地 marketplace）；真实安装需在 UI 完成 |
+| `adapters/zcode` | ✅ 结构校验通过 | 生成 ZCode 插件（2 个技能 + 2 个命令 + 本地 marketplace）；真实安装需在 UI 完成 |
 | `adapters/deepseek-harness` | ⬜ 待实现 | 需先确认 Harness 插件规范 |
 
 ## 环境要求
