@@ -1,0 +1,10 @@
+# 构建产物（由 core/ + adapters/ 生成，不入库）
+dist/
+
+# 依赖
+node_modules/
+
+# IDE / 系统
+.idea/
+.DS_Store
+*.log

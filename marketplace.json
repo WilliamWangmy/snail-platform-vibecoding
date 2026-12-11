@@ -1,0 +1,19 @@
+{
+  "name": "snail-platform-dev",
+  "plugins": [
+    {
+      "name": "snail-vibecoding",
+      "source": "./dist/plugins/zcode/snail-vibecoding",
+      "version": "0.1.12",
+      "description": "人机协同研发平台：五条红线、独立链路工作流与产出物模板，首批提供项目熟悉链路。",
+      "displayName": "Snail VibeCoding",
+      "displayName_i18n": {
+        "zh-CN": "蜗牛人机协同研发平台"
+      },
+      "description_i18n": {
+        "zh-CN": "五条红线 + 独立链路工作流，首批提供项目熟悉链路与产出物模板"
+      },
+      "category": "developer-tools"
+    }
+  ]
+}

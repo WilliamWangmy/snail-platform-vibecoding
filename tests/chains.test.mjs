@@ -1,0 +1,81 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const chainDir = join(root, 'core', 'chains', '01-onboarding');
+const templatesDir = join(chainDir, 'templates');
+
+const EXPECTED_TEMPLATES = ['项目概览.md'];
+
+test('01 链路文档声明输出位置与索引约定', () => {
+  const readme = readFileSync(join(chainDir, 'README.md'), 'utf8');
+  assert.ok(readme.includes('docs/snail-vibecoding/01-onboarding/'), '未声明正文输出目录');
+  assert.ok(readme.includes('docs/snail-vibecoding/README.md'), '未声明全局索引位置');
+  assert.ok(readme.includes('不得写入 `.snail-vibecoding/`'), '未声明禁止写入集成包目录');
+  assert.ok(readme.includes('checklist.md'), '未引用门禁检查清单');
+  assert.ok(readme.includes('只产出一份正文文档'), '未声明只产出一份文档');
+});
+
+test('1 份产出物模板齐全', () => {
+  const files = readdirSync(templatesDir).sort();
+  assert.deepEqual(files, EXPECTED_TEMPLATES, '模板文件缺失或命名不一致');
+});
+
+test('模板包含文档元信息与变更记录', () => {
+  const content = readFileSync(join(templatesDir, '项目概览.md'), 'utf8');
+  assert.ok(content.includes('文档元信息'), '缺少文档元信息块');
+  assert.ok(content.includes('变更记录'), '缺少变更记录');
+});
+
+test('项目概览模板覆盖四要素', () => {
+  const content = readFileSync(join(templatesDir, '项目概览.md'), 'utf8');
+  for (const keyword of ['项目描述', '技术栈', '项目模块', '启动方式']) {
+    assert.ok(content.includes(keyword), `项目概览模板缺少要素：${keyword}`);
+  }
+});
+
+test('项目概览模板不列证据来源', () => {
+  const content = readFileSync(join(templatesDir, '项目概览.md'), 'utf8');
+  assert.ok(content.includes('不列证据来源'), '缺少"不列证据来源"规则');
+  assert.ok(!content.includes('证据汇总'), '不应包含证据汇总');
+  assert.ok(!content.includes('## 附录'), '不应包含证据附录');
+  assert.ok(content.includes('[待确认]'), '缺少不确定项标注规则');
+});
+
+test('门禁清单包含 6 项且覆盖索引与安全', () => {
+  const content = readFileSync(join(chainDir, 'checklist.md'), 'utf8');
+  const rows = [...content.matchAll(/^\| (\d+) \|/gm)].map((match) => Number(match[1]));
+  assert.deepEqual(rows, [1, 2, 3, 4, 5, 6], '门禁检查项不是 6 项');
+  for (const keyword of ['索引', '安全', '边界', '四要素']) {
+    assert.ok(content.includes(keyword), `门禁清单缺少检查维度：${keyword}`);
+  }
+});
+
+test('01 门禁由 AI 依据实际代码自审', () => {
+  const readme = readFileSync(join(chainDir, 'README.md'), 'utf8');
+  const checklist = readFileSync(join(chainDir, 'checklist.md'), 'utf8');
+
+  assert.ok(readme.includes('AI 自审'), '链路文档未声明 AI 自审');
+  assert.ok(readme.includes('实际代码'), '链路文档未要求依据实际代码');
+  assert.ok(checklist.includes('AI 自审'), '检查清单未声明 AI 自审');
+  assert.ok(checklist.includes('实际代码'), '检查清单未要求依据实际代码');
+  assert.ok(!checklist.includes('人 + AI 共同复核'), '不应再要求人工复核');
+});
+
+test('模板要求目录树逐行展开', () => {
+  const content = readFileSync(join(templatesDir, '项目概览.md'), 'utf8');
+  assert.ok(content.includes('逐个目录成行'), '缺少目录树逐行展开规则');
+  assert.ok(content.includes('禁止把多个目录塞进一行注释'), '缺少禁止一行罗列目录的规则');
+});
+
+test('全局索引模板指向目标项目约定位置', () => {
+  const indexPath = join(root, 'core', 'templates', '00-索引.md');
+  assert.ok(existsSync(indexPath), '缺少全局索引模板');
+  const content = readFileSync(indexPath, 'utf8');
+  assert.ok(content.includes('docs/snail-vibecoding/README.md'), '索引模板未指明落位路径');
+  assert.ok(content.includes('01-onboarding/项目概览.md'), '索引模板阅读指南未指向项目概览');
+  assert.ok(content.includes('08-review'), '索引模板未登记审核门禁');
+});
