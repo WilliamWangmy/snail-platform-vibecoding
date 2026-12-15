@@ -71,10 +71,38 @@ test('02 模板包含红线规避字段', () => {
   assert.ok(!content.includes('path:line'), '02 模板不应要求代码位置');
 });
 
-test('02 模板包含 Mermaid 状态图', () => {
+test('02 模板包含 Mermaid 业务流程图、交互时序图与状态图', () => {
   const content = readNormalized(templatePath);
   const blocks = [...content.matchAll(/```mermaid\n([\s\S]*?)```/g)].map((match) => match[1]);
+  assert.ok(blocks.some((block) => block.includes('flowchart')), '缺少业务流程图（flowchart）');
+  assert.ok(blocks.some((block) => block.includes('sequenceDiagram')), '缺少交互时序图（sequenceDiagram）');
   assert.ok(blocks.some((block) => block.includes('stateDiagram-v2')), '缺少状态流转图（stateDiagram-v2）');
+});
+
+test('02 模板包含业务流程与交互过程（按实际需求输出）', () => {
+  const content = readNormalized(templatePath);
+  for (const keyword of ['业务流程', '交互过程', '不适用（原因）', '关联 FR', '状态流转']) {
+    assert.ok(content.includes(keyword), `02 模板缺少业务流程/交互过程要素：${keyword}`);
+  }
+  assert.ok(content.includes('按实际需求输出'), '02 模板未声明按实际需求输出业务流程与交互过程');
+  assert.ok(content.includes('不得凭空编造'), '02 模板未禁止编造业务流程/交互过程');
+});
+
+test('02 模板包含对话确认记录与阻塞项闭环', () => {
+  const content = readNormalized(templatePath);
+  for (const keyword of [
+    '对话确认记录',
+    'AI 会话提问',
+    '人答复',
+    '处理结论',
+    '回填位置',
+    '闭环状态',
+    '未闭环',
+    '本次需求分析是否完成',
+    '确认完成',
+  ]) {
+    assert.ok(content.includes(keyword), `02 模板缺少对话确认要素：${keyword}`);
+  }
 });
 
 test('02 模板明确主流程用编号列表且禁止 <br> 堆叠', () => {
@@ -86,7 +114,7 @@ test('02 模板明确主流程用编号列表且禁止 <br> 堆叠', () => {
 
 test('02 模板包含技术约束与待 03 决策', () => {
   const content = readNormalized(templatePath);
-  for (const keyword of ['6.3 技术约束与待 03 决策', '待 03 确认']) {
+  for (const keyword of ['7.3 技术约束与待 03 决策', '待 03 确认']) {
     assert.ok(content.includes(keyword), `02 模板缺少技术约束分离：${keyword}`);
   }
 });
@@ -94,6 +122,41 @@ test('02 模板包含技术约束与待 03 决策', () => {
 test('02 模板说明生成正文时删除', () => {
   const content = readNormalized(templatePath);
   assert.ok(content.includes('生成正文时删除'), '模板说明未标注生成时删除');
+});
+
+test('02 模板包含会话总结、产出物路径确认与未完成返工', () => {
+  const content = readNormalized(templatePath);
+  for (const keyword of [
+    '会话总结摘要',
+    '产出物路径（全部）',
+    '产出物路径确认',
+    '确认完成 / 确认完成（带条件）/ 未完成',
+    '未完成内容与返工记录',
+    '人输入的未完成内容',
+    '重新确认结果',
+    '需求分析闭环',
+    '当前会话',
+  ]) {
+    assert.ok(content.includes(keyword), `02 模板缺少会话总结/闭环要素：${keyword}`);
+  }
+});
+
+test('02 链路文档包含会话总结、产出物路径与闭环确认', () => {
+  const content = readNormalized(readmePath);
+  for (const keyword of [
+    'S6',
+    '会话总结',
+    '产出物路径',
+    '弹出确认',
+    '本次需求分析是否完成',
+    '确认完成 / 确认完成（带条件）/ 未完成',
+    '需求分析闭环',
+    '未完成的内容',
+    '未完成内容与返工记录',
+    '返回',
+  ]) {
+    assert.ok(content.includes(keyword), `02 链路文档缺少会话总结/闭环机制：${keyword}`);
+  }
 });
 
 test('02 模板包含人 + AI 审核确认与最终确认', () => {
@@ -107,8 +170,36 @@ test('02 模板包含人 + AI 审核确认与最终确认', () => {
     '确认通过 / 驳回 / 待确认',
     '最终通过 / 最终通过（带条件）/ 驳回',
     '下游使用许可',
+    '12.1 对话确认记录',
+    '12.2 审核项目与逐项确认',
+    '12.3 人最终确认',
   ]) {
     assert.ok(content.includes(keyword), `02 模板缺少人 + AI 审核字段：${keyword}`);
+  }
+});
+
+test('02 链路文档包含对话式确认与最终完成确认', () => {
+  const content = readNormalized(readmePath);
+  for (const keyword of [
+    '对话式确认',
+    '会话中',
+    '选项或思路',
+    '人答复',
+    '闭环',
+    '所有 02 阻塞项与待确认业务项必须在会话中闭环',
+    '本次需求分析是否完成',
+    '12.1',
+    '12.3',
+    '不得代答',
+  ]) {
+    assert.ok(content.includes(keyword), `02 链路文档缺少对话确认机制：${keyword}`);
+  }
+});
+
+test('02 链路文档包含业务流程与交互过程产出要求', () => {
+  const content = readNormalized(readmePath);
+  for (const keyword of ['业务流程', '交互过程', 'flowchart', 'sequenceDiagram', 'stateDiagram-v2', '不适用（原因）', '按实际需求']) {
+    assert.ok(content.includes(keyword), `02 链路文档缺少业务流程/交互过程要求：${keyword}`);
   }
 });
 
@@ -140,7 +231,19 @@ test('02 门禁清单包含 10 项并覆盖关键维度', () => {
     '确认通过',
     '驳回',
     '最终确认',
-    '第 11',
+    '第 12',
+    '对话式确认',
+    '会话提问',
+    '业务流程',
+    '交互过程',
+    'flowchart',
+    'sequenceDiagram',
+    '是否完成',
+    '会话总结',
+    '产出物路径',
+    '弹出确认',
+    '未完成内容与返工记录',
+    '需求分析闭环',
   ]) {
     assert.ok(content.includes(keyword), `门禁清单缺少：${keyword}`);
   }

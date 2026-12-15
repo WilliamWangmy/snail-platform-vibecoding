@@ -12,13 +12,17 @@
  *   │   ├── module-onboarding/        <- 1B 模块 / 业务功能熟悉
  *   │   │   ├── SKILL.md
  *   │   │   └── references/
- *   │   └── requirement-analysis/     <- 02 需求分析
+ *   │   ├── requirement-analysis/    <- 02 需求分析
+ *   │   │   ├── SKILL.md
+ *   │   │   └── references/
+ *   │   └── gate-review/             <- 08 审核
  *   │       ├── SKILL.md
- *   │       └── references/
+ *   │       └── references/           <- 红线、链路说明、通用清单、审核记录模板、01/02 专属清单
  *   ├── commands/
  *   │   ├── snail-onboarding.md
  *   │   ├── snail-module.md
- *   │   └── snail-requirement.md
+ *   │   ├── snail-requirement.md
+ *   │   └── snail-review.md
  *   └── README.md
  */
 import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -30,7 +34,7 @@ const repoRoot = resolve(adapterRoot, '..', '..');
 
 const PLUGIN_NAME = 'snail-vibecoding';
 const PLUGIN_DESCRIPTION =
-  '人机协同研发平台：五条红线、独立链路工作流与产出物模板，提供项目概览、模块/业务功能熟悉与需求分析。';
+  '人机协同研发平台：五条红线、独立链路工作流与产出物模板，提供项目概览、模块/业务功能熟悉、需求分析与独立审核。';
 
 /**
  * 技能定义：每个技能独立目录，references 全部来自 core/（唯一事实源）。
@@ -66,7 +70,7 @@ const SKILLS = [
   {
     name: 'requirement-analysis',
     description:
-      '按 snail-vibecoding 需求分析链路分析需求：核对现状、拆解功能/非功能需求与业务规则、产出可验收的需求基线与功能用例点。当用户要求分析需求、拆需求、写需求文档或准备技术方案输入时使用。',
+      '按 snail-vibecoding 需求分析链路分析需求：核对现状、拆解功能/非功能需求与业务规则、按实际需求梳理业务流程与交互过程、在会话中确认业务阻塞项与待确认业务，产出可验收的需求基线与功能用例点。当用户要求分析需求、拆需求、写需求文档或准备技术方案输入时使用。',
     template: 'SKILL-requirement.md',
     references: [
       { from: 'rules/red-lines.md', to: 'red-lines.md' },
@@ -76,6 +80,22 @@ const SKILLS = [
       { from: 'templates/00-索引.md', to: 'templates/00-索引.md' },
     ],
   },
+  {
+    name: 'gate-review',
+    description:
+      '按 snail-vibecoding 审核链路对上游产出物执行人 + AI 独立审核：必须在独立新会话中按所属链路专属清单与 08 通用清单逐项核查，无法判定或发现问题时对话式向人提供选项/思路，产出审核记录，并在人最终确认通过后反向更新输入文档。当用户要求审核已产出文档、复核门禁或准备下游输入时使用。',
+    template: 'SKILL-review.md',
+    references: [
+      { from: 'rules/red-lines.md', to: 'red-lines.md' },
+      { from: 'chains/08-review/README.md', to: 'chain-readme.md' },
+      { from: 'chains/08-review/checklist.md', to: 'checklist.md' },
+      { from: 'chains/08-review/templates/审核记录.md', to: 'templates/审核记录.md' },
+      { from: 'templates/00-索引.md', to: 'templates/00-索引.md' },
+      { from: 'chains/01-onboarding/checklist.md', to: 'checklists/01-onboarding.md' },
+      { from: 'chains/01-onboarding/checklist-module.md', to: 'checklists/01-module-onboarding.md' },
+      { from: 'chains/02-requirement-analysis/checklist.md', to: 'checklists/02-requirement-analysis.md' },
+    ],
+  },
 ];
 
 /** 命令定义：每个命令绑定一个技能。 */
@@ -83,6 +103,7 @@ const COMMANDS = [
   { file: 'snail-onboarding.md', template: 'command.md', skill: 'project-onboarding' },
   { file: 'snail-module.md', template: 'command-module.md', skill: 'module-onboarding' },
   { file: 'snail-requirement.md', template: 'command-requirement.md', skill: 'requirement-analysis' },
+  { file: 'snail-review.md', template: 'command-review.md', skill: 'gate-review' },
 ];
 
 function readText(path) {

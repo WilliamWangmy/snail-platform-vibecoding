@@ -121,14 +121,54 @@ test('02 需求分析内容随集成包分发', () => {
 
   const chain = readFileSync(join(chainDir, 'README.md'), 'utf8');
   assert.ok(chain.includes('02-requirement-analysis/'), '02 链路未声明产出目录');
+  assert.ok(chain.includes('对话式确认'), '02 链路缺少对话式确认');
+  assert.ok(chain.includes('业务流程'), '02 链路缺少业务流程要求');
+  assert.ok(chain.includes('交互过程'), '02 链路缺少交互过程要求');
+  assert.ok(chain.includes('会话总结'), '02 链路缺少会话总结要求');
+  assert.ok(chain.includes('产出物路径'), '02 链路缺少产出物路径要求');
+  assert.ok(chain.includes('弹出确认'), '02 链路缺少弹出确认要求');
+  assert.ok(chain.includes('需求分析闭环'), '02 链路缺少闭环要求');
 
   const template = readFileSync(join(chainDir, 'templates', '需求分析.md'), 'utf8');
   assert.ok(template.includes('功能用例点'), '02 模板缺少功能用例点');
   assert.ok(template.includes('需求粒度'), '02 模板缺少需求粒度');
   assert.ok(template.includes('需求审核确认'), '02 模板缺少人 + AI 审核确认');
+  assert.ok(template.includes('业务流程'), '02 模板缺少业务流程');
+  assert.ok(template.includes('交互过程'), '02 模板缺少交互过程');
+  assert.ok(template.includes('flowchart'), '02 模板缺少业务流程图');
+  assert.ok(template.includes('sequenceDiagram'), '02 模板缺少交互时序图');
+  assert.ok(template.includes('对话确认记录'), '02 模板缺少对话确认记录');
+  assert.ok(template.includes('本次需求分析是否完成'), '02 模板缺少完成确认');
+  assert.ok(template.includes('会话总结摘要'), '02 模板缺少会话总结');
+  assert.ok(template.includes('产出物路径（全部）'), '02 模板缺少产出物路径');
+  assert.ok(template.includes('未完成内容与返工记录'), '02 模板缺少未完成返工记录');
+  assert.ok(template.includes('需求分析闭环'), '02 模板缺少闭环字段');
 
   const index = readFileSync(join(bundleDir, 'templates', '00-索引.md'), 'utf8');
   assert.ok(index.includes('2.2 需求分析文档'), '索引模板缺少 2.2 需求分析文档');
+});
+
+test('08 审核链路内容随集成包分发', () => {
+  const chainDir = join(bundleDir, 'chains', '08-review');
+  assert.ok(existsSync(join(chainDir, 'README.md')), '缺少 08 审核链路文档');
+  assert.ok(existsSync(join(chainDir, 'checklist.md')), '缺少 08 通用门禁清单');
+  assert.ok(existsSync(join(chainDir, 'templates', '审核记录.md')), '缺少 08 审核记录模板');
+
+  const chain = readFileSync(join(chainDir, 'README.md'), 'utf8');
+  assert.ok(chain.includes('08-review/'), '08 链路未声明审核记录目录');
+  assert.ok(chain.includes('独立新会话'), '08 链路缺少独立新会话约束');
+  assert.ok(chain.includes('反向更新'), '08 链路缺少反向更新规则');
+
+  const template = readFileSync(join(chainDir, 'templates', '审核记录.md'), 'utf8');
+  assert.ok(template.includes('审核不通过项'), '08 模板缺少审核不通过项');
+  assert.ok(template.includes('原因：'), '08 模板缺少原因');
+  assert.ok(template.includes('修订：'), '08 模板缺少修订');
+  assert.ok(template.includes('不使用多表格'), '08 模板缺少不使用多表格要求');
+  assert.ok(template.includes('对话确认记录'), '08 模板缺少对话确认记录');
+  assert.ok(!/\|\s*-{3,}\s*\|/.test(template), '08 模板不应使用表格');
+
+  const index = readFileSync(join(bundleDir, 'templates', '00-索引.md'), 'utf8');
+  assert.ok(index.includes('2.3 审核记录'), '索引模板缺少 2.3 审核记录表');
 });
 
 test('五条红线完整存在', () => {

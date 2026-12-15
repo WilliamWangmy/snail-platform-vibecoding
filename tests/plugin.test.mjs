@@ -33,12 +33,23 @@ const EXPECTED_SKILLS = {
     'templates/00-索引.md',
     'templates/需求分析.md',
   ],
+  'gate-review': [
+    'red-lines.md',
+    'chain-readme.md',
+    'checklist.md',
+    'templates/00-索引.md',
+    'templates/审核记录.md',
+    'checklists/01-onboarding.md',
+    'checklists/01-module-onboarding.md',
+    'checklists/02-requirement-analysis.md',
+  ],
 };
 
 const EXPECTED_COMMANDS = {
   'snail-onboarding': 'project-onboarding',
   'snail-module': 'module-onboarding',
   'snail-requirement': 'requirement-analysis',
+  'snail-review': 'gate-review',
 };
 
 function readNormalized(path) {
@@ -151,8 +162,56 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
     }
 
     if (skillName === 'requirement-analysis') {
-      for (const keyword of ['需求分析', '需求粒度', '原始需求', '技术确认', '功能用例点', '不写代码位置', '不复制副本', '仅父级', '人 + AI', '最终确认', '已通过（带条件）']) {
+      for (const keyword of [
+        '需求分析',
+        '需求粒度',
+        '原始需求',
+        '技术确认',
+        '功能用例点',
+        '不写代码位置',
+        '不复制副本',
+        '仅父级',
+        '人 + AI',
+        '最终确认',
+        '已通过（带条件）',
+        '对话式确认',
+        '会话提问',
+        '业务流程',
+        '交互过程',
+        'flowchart',
+        'sequenceDiagram',
+        '是否完成',
+        '12.1',
+        '12.2',
+        '12.3',
+        'S6',
+        '会话总结',
+        '产出物路径',
+        '弹出确认',
+        '未完成',
+        '需求分析闭环',
+      ]) {
         assert.ok(skill.includes(keyword), `requirement-analysis 技能缺少要求：${keyword}`);
+      }
+    }
+
+    if (skillName === 'gate-review') {
+      for (const keyword of [
+        '独立新会话',
+        '不得与生成或修改被审文档的会话相同',
+        '上游链路产出物',
+        '人 + AI',
+        '选项或思路',
+        '审核记录',
+        '审核不通过项',
+        '章节',
+        '原因',
+        '修订',
+        '不使用多表格',
+        '反向更新',
+        '确认通过',
+      ]) {
+        assert.ok(skill.includes(keyword), `gate-review 技能缺少要求：${keyword}`);
       }
     }
   }
@@ -174,6 +233,29 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
       assert.ok(command.includes('仅父级'), 'snail-requirement 命令缺少父级阻塞项承接要求');
       assert.ok(command.includes('最终确认'), 'snail-requirement 命令缺少人最终确认要求');
       assert.ok(command.includes('已通过（带条件）'), 'snail-requirement 命令缺少条件通过要求');
+      assert.ok(command.includes('对话式确认'), 'snail-requirement 命令缺少对话式确认要求');
+      assert.ok(command.includes('会话提问'), 'snail-requirement 命令缺少会话提问要求');
+      assert.ok(command.includes('业务流程'), 'snail-requirement 命令缺少业务流程要求');
+      assert.ok(command.includes('交互过程'), 'snail-requirement 命令缺少交互过程要求');
+      assert.ok(command.includes('flowchart'), 'snail-requirement 命令缺少业务流程图要求');
+      assert.ok(command.includes('sequenceDiagram'), 'snail-requirement 命令缺少交互时序图要求');
+      assert.ok(command.includes('是否完成'), 'snail-requirement 命令缺少完成确认要求');
+      assert.ok(command.includes('S6'), 'snail-requirement 命令缺少 S6 闭环步骤');
+      assert.ok(command.includes('会话总结'), 'snail-requirement 命令缺少会话总结要求');
+      assert.ok(command.includes('产出物路径'), 'snail-requirement 命令缺少产出物路径要求');
+      assert.ok(command.includes('弹出确认'), 'snail-requirement 命令缺少弹出确认要求');
+      assert.ok(command.includes('未完成'), 'snail-requirement 命令缺少未完成返工要求');
+      assert.ok(command.includes('需求分析闭环'), 'snail-requirement 命令缺少闭环要求');
+    }
+    if (commandName === 'snail-review') {
+      assert.ok(command.includes('独立新会话'), 'snail-review 命令缺少独立会话要求');
+      assert.ok(command.includes('审核记录'), 'snail-review 命令缺少审核记录要求');
+      assert.ok(command.includes('审核不通过项'), 'snail-review 命令缺少审核不通过项要求');
+      assert.ok(command.includes('章节模式'), 'snail-review 命令缺少章节模式要求');
+      assert.ok(command.includes('原因：'), 'snail-review 命令缺少原因要求');
+      assert.ok(command.includes('修订：'), 'snail-review 命令缺少修订要求');
+      assert.ok(command.includes('不使用多表格'), 'snail-review 命令缺少不使用多表格要求');
+      assert.ok(command.includes('反向更新'), 'snail-review 命令缺少反向更新要求');
     }
   }
 
