@@ -26,12 +26,24 @@ const EXPECTED_SKILLS = {
     'templates/00-索引.md',
     'templates/模块功能熟悉.md',
   ],
+  'requirement-analysis': [
+    'red-lines.md',
+    'chain-readme.md',
+    'checklist.md',
+    'templates/00-索引.md',
+    'templates/需求分析.md',
+  ],
 };
 
 const EXPECTED_COMMANDS = {
   'snail-onboarding': 'project-onboarding',
   'snail-module': 'module-onboarding',
+  'snail-requirement': 'requirement-analysis',
 };
+
+function readNormalized(path) {
+  return readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
+}
 
 function isDir(path) {
   return existsSync(path) && statSync(path).isDirectory();
@@ -114,7 +126,7 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
     const skillPath = join(skillDir, 'SKILL.md');
     assert.ok(existsSync(skillPath), `缺少技能：${skillName}`);
 
-    const skill = readFileSync(skillPath, 'utf8');
+    const skill = readNormalized(skillPath);
     const frontmatter = skill.match(/^---\n([\s\S]*?)\n---/);
     assert.ok(frontmatter, `${skillName} 的 SKILL.md 缺少 YAML frontmatter`);
     assert.match(frontmatter[1], new RegExp(`^name: ${skillName}$`, 'm'), `${skillName} 的 name 不正确`);
@@ -137,17 +149,31 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         assert.ok(skill.includes(keyword), `module-onboarding 技能缺少要求：${keyword}`);
       }
     }
+
+    if (skillName === 'requirement-analysis') {
+      for (const keyword of ['需求分析', '需求粒度', '原始需求', '技术确认', '功能用例点', '不写代码位置', '不复制副本', '仅父级', '人 + AI', '最终确认', '已通过（带条件）']) {
+        assert.ok(skill.includes(keyword), `requirement-analysis 技能缺少要求：${keyword}`);
+      }
+    }
   }
 
   // 命令：绑定正确技能并带参数占位符
   for (const [commandName, skillName] of Object.entries(EXPECTED_COMMANDS)) {
     const commandPath = join(pluginDir, 'commands', `${commandName}.md`);
     assert.ok(existsSync(commandPath), `缺少命令：${commandName}`);
-    const command = readFileSync(commandPath, 'utf8');
+    const command = readNormalized(commandPath);
     assert.match(command, new RegExp(`^skills: ${skillName}$`, 'm'), `${commandName} 未绑定技能 ${skillName}`);
     assert.ok(command.includes('$ARGUMENTS'), `${commandName} 缺少参数占位符`);
     if (commandName === 'snail-module') {
       assert.ok(command.includes('时序图'), 'snail-module 命令缺少图示要求');
+    }
+    if (commandName === 'snail-requirement') {
+      assert.ok(command.includes('功能用例点'), 'snail-requirement 命令缺少用例点要求');
+      assert.ok(command.includes('需求粒度'), 'snail-requirement 命令缺少需求粒度要求');
+      assert.ok(command.includes('不复制副本'), 'snail-requirement 命令缺少父子引用要求');
+      assert.ok(command.includes('仅父级'), 'snail-requirement 命令缺少父级阻塞项承接要求');
+      assert.ok(command.includes('最终确认'), 'snail-requirement 命令缺少人最终确认要求');
+      assert.ok(command.includes('已通过（带条件）'), 'snail-requirement 命令缺少条件通过要求');
     }
   }
 

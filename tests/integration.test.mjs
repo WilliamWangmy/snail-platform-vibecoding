@@ -113,6 +113,24 @@ test('1B 模块/功能熟悉内容随集成包分发', () => {
   assert.ok(index.includes('details/'), '索引模板未登记明细文档目录');
 });
 
+test('02 需求分析内容随集成包分发', () => {
+  const chainDir = join(bundleDir, 'chains', '02-requirement-analysis');
+  assert.ok(existsSync(join(chainDir, 'README.md')), '缺少 02 链路文档');
+  assert.ok(existsSync(join(chainDir, 'checklist.md')), '缺少 02 门禁清单');
+  assert.ok(existsSync(join(chainDir, 'templates', '需求分析.md')), '缺少 02 需求分析模板');
+
+  const chain = readFileSync(join(chainDir, 'README.md'), 'utf8');
+  assert.ok(chain.includes('02-requirement-analysis/'), '02 链路未声明产出目录');
+
+  const template = readFileSync(join(chainDir, 'templates', '需求分析.md'), 'utf8');
+  assert.ok(template.includes('功能用例点'), '02 模板缺少功能用例点');
+  assert.ok(template.includes('需求粒度'), '02 模板缺少需求粒度');
+  assert.ok(template.includes('需求审核确认'), '02 模板缺少人 + AI 审核确认');
+
+  const index = readFileSync(join(bundleDir, 'templates', '00-索引.md'), 'utf8');
+  assert.ok(index.includes('2.2 需求分析文档'), '索引模板缺少 2.2 需求分析文档');
+});
+
 test('五条红线完整存在', () => {
   const redLines = readFileSync(join(bundleDir, 'rules', 'red-lines.md'), 'utf8');
   for (const keyword of RED_LINE_KEYWORDS) {

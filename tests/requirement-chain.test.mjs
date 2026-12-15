@@ -1,0 +1,172 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const chainDir = join(root, 'core', 'chains', '02-requirement-analysis');
+const readmePath = join(chainDir, 'README.md');
+const templatePath = join(chainDir, 'templates', '需求分析.md');
+const checklistPath = join(chainDir, 'checklist.md');
+const indexPath = join(root, 'core', 'templates', '00-索引.md');
+
+function readNormalized(path) {
+  return readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
+}
+
+test('02 链路文档声明输出位置、索引、门禁与下游准入', () => {
+  const content = readNormalized(readmePath);
+  for (const keyword of [
+    'docs/snail-vibecoding/02-requirement-analysis/',
+    'docs/snail-vibecoding/README.md',
+    '不得写入 `.snail-vibecoding/`',
+    '一个需求或子需求一份文档',
+    'S0',
+    'S5',
+    '业务确认',
+    '技术确认',
+    '下游准入',
+    'checklist.md',
+    'templates/需求分析.md',
+  ]) {
+    assert.ok(content.includes(keyword), `02 链路文档缺少：${keyword}`);
+  }
+});
+
+test('02 链路文档包含需求粒度与父/子拆分机制', () => {
+  const content = readNormalized(readmePath);
+  for (const keyword of ['需求粒度', '父需求', '子需求', '拆分', '不重复子文档']) {
+    assert.ok(content.includes(keyword), `02 链路文档缺少拆分机制：${keyword}`);
+  }
+});
+
+test('02 模板包含需求基线与功能用例点要素', () => {
+  assert.ok(existsSync(templatePath), '缺少 02 需求分析模板');
+  const content = readNormalized(templatePath);
+  for (const keyword of [
+    '文档元信息',
+    '变更记录',
+    '需求 ID',
+    '需求粒度',
+    '原始需求',
+    '功能需求',
+    '业务规则',
+    '非功能需求',
+    '影响与依赖',
+    '功能用例点',
+    '变更影响',
+    '风险',
+  ]) {
+    assert.ok(content.includes(keyword), `02 模板缺少：${keyword}`);
+  }
+});
+
+test('02 模板包含红线规避字段', () => {
+  const content = readNormalized(templatePath);
+  for (const keyword of ['来源', '复用判定', '确认状态', '核实方式', '检索范围', '技术确认', '[待确认]']) {
+    assert.ok(content.includes(keyword), `02 模板缺少红线字段：${keyword}`);
+  }
+  assert.ok(!content.includes('| 依据 |'), '02 模板不应包含依据列');
+  assert.ok(!content.includes('path:line'), '02 模板不应要求代码位置');
+});
+
+test('02 模板包含 Mermaid 状态图', () => {
+  const content = readNormalized(templatePath);
+  const blocks = [...content.matchAll(/```mermaid\n([\s\S]*?)```/g)].map((match) => match[1]);
+  assert.ok(blocks.some((block) => block.includes('stateDiagram-v2')), '缺少状态流转图（stateDiagram-v2）');
+});
+
+test('02 模板明确主流程用编号列表且禁止 <br> 堆叠', () => {
+  const content = readNormalized(templatePath);
+  for (const keyword of ['主流程', '编号列表', '独立表格', '禁止用 `<br>`']) {
+    assert.ok(content.includes(keyword), `02 模板缺少版式要求：${keyword}`);
+  }
+});
+
+test('02 模板包含技术约束与待 03 决策', () => {
+  const content = readNormalized(templatePath);
+  for (const keyword of ['6.3 技术约束与待 03 决策', '待 03 确认']) {
+    assert.ok(content.includes(keyword), `02 模板缺少技术约束分离：${keyword}`);
+  }
+});
+
+test('02 模板说明生成正文时删除', () => {
+  const content = readNormalized(templatePath);
+  assert.ok(content.includes('生成正文时删除'), '模板说明未标注生成时删除');
+});
+
+test('02 模板包含人 + AI 审核确认与最终确认', () => {
+  const content = readNormalized(templatePath);
+  for (const keyword of [
+    '需求审核确认',
+    '审核方式 | 人 + AI',
+    'AI 审核项提供',
+    '人逐项确认',
+    '人最终确认',
+    '确认通过 / 驳回 / 待确认',
+    '最终通过 / 最终通过（带条件）/ 驳回',
+    '下游使用许可',
+  ]) {
+    assert.ok(content.includes(keyword), `02 模板缺少人 + AI 审核字段：${keyword}`);
+  }
+});
+
+test('02 门禁清单包含 10 项并覆盖关键维度', () => {
+  assert.ok(existsSync(checklistPath), '缺少 02 门禁检查清单');
+  const content = readNormalized(checklistPath);
+  const rows = [...content.matchAll(/^\| (\d+) \|/gm)].map((match) => Number(match[1]));
+  assert.deepEqual(rows, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], '门禁检查项不是 10 项');
+  for (const keyword of [
+    '原始需求',
+    '范围',
+    '现状',
+    '验收标准',
+    '业务规则',
+    '非功能',
+    '影响',
+    '用例点',
+    '越界',
+    '门禁',
+    '20%',
+    '下游准入',
+    '检索范围',
+    '技术确认',
+    '不复制副本',
+    '仅父级',
+    '混合项',
+    '备注列',
+    '人 + AI',
+    '确认通过',
+    '驳回',
+    '最终确认',
+    '第 11',
+  ]) {
+    assert.ok(content.includes(keyword), `门禁清单缺少：${keyword}`);
+  }
+});
+
+test('02 门禁清单包含阻塞级别与条件通过', () => {
+  const content = readNormalized(checklistPath);
+  for (const keyword of ['阻塞 02', '阻塞 03', '阻塞上线', '已通过（带条件）']) {
+    assert.ok(content.includes(keyword), `门禁清单缺少阻塞/条件通过：${keyword}`);
+  }
+});
+
+test('全局索引模板登记 02 需求分析文档', () => {
+  const content = readNormalized(indexPath);
+  assert.ok(content.includes('2.2 需求分析文档'), '索引模板缺少 2.2 需求分析文档');
+  assert.ok(content.includes('02-requirement-analysis/'), '索引模板未登记需求分析目录');
+  assert.ok(content.includes('父/子需求'), '索引模板未登记父/子需求拆分');
+  assert.ok(content.includes('人最终确认'), '索引模板未登记人最终确认列');
+});
+
+test('02 链路文档包含五条红线落地机制', () => {
+  const content = readNormalized(readmePath);
+  for (const keyword of ['防幻觉', '防幻读', '防丢上下文', '防跳门禁', '防代码腐化']) {
+    assert.ok(content.includes(keyword), `02 链路文档缺少红线：${keyword}`);
+  }
+  for (const keyword of ['复用判定', '原始需求原文', '人确认', '下游准入', '不设独立 AI 自审文件', '检索范围', '已通过（带条件）', '人 + AI', '最终确认']) {
+    assert.ok(content.includes(keyword), `02 链路文档缺少机制：${keyword}`);
+  }
+});

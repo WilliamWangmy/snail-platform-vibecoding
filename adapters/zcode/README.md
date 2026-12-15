@@ -20,7 +20,16 @@ dist/plugins/zcode/snail-vibecoding/
 │   │       └── templates/
 │   │           ├── 00-索引.md
 │   │           └── 项目概览.md
-│   └── module-onboarding/          # 1B 模块 / 业务功能熟悉
+│   ├── module-onboarding/          # 1B 模块 / 业务功能熟悉
+│   │   ├── SKILL.md                # 技能入口（生成）
+│   │   └── references/             # 红线、链路说明、门禁清单、产出物模板
+│   │       ├── red-lines.md
+│   │       ├── chain-readme.md
+│   │       ├── checklist.md
+│   │       └── templates/
+│   │           ├── 00-索引.md
+│   │           └── 模块功能熟悉.md
+│   └── requirement-analysis/       # 02 需求分析
 │       ├── SKILL.md                # 技能入口（生成）
 │       └── references/             # 红线、链路说明、门禁清单、产出物模板
 │           ├── red-lines.md
@@ -28,10 +37,11 @@ dist/plugins/zcode/snail-vibecoding/
 │           ├── checklist.md
 │           └── templates/
 │               ├── 00-索引.md
-│               └── 模块功能熟悉.md
+│               └── 需求分析.md
 └── commands/
     ├── snail-onboarding.md         # /snail-onboarding 命令（生成）
-    └── snail-module.md             # /snail-module 命令（生成）
+    ├── snail-module.md             # /snail-module 命令（生成）
+    └── snail-requirement.md        # /snail-requirement 命令（生成）
 ```
 
 ## 内容映射
@@ -45,8 +55,11 @@ dist/plugins/zcode/snail-vibecoding/
 | `chains/01-onboarding/checklist-module.md` | `module-onboarding/references/checklist.md` |
 | `chains/01-onboarding/templates/项目概览.md` | `project-onboarding/references/templates/项目概览.md` |
 | `chains/01-onboarding/templates/模块功能熟悉.md` | `module-onboarding/references/templates/模块功能熟悉.md` |
-| `templates/00-索引.md` | 两个技能的 `references/templates/00-索引.md` |
-| `adapters/zcode/templates/*` | 两个 `SKILL.md`、两个命令、插件 README |
+| `chains/02-requirement-analysis/README.md` | `requirement-analysis/references/chain-readme.md` |
+| `chains/02-requirement-analysis/checklist.md` | `requirement-analysis/references/checklist.md` |
+| `chains/02-requirement-analysis/templates/需求分析.md` | `requirement-analysis/references/templates/需求分析.md` |
+| `templates/00-索引.md` | 三个技能的 `references/templates/00-索引.md` |
+| `adapters/zcode/templates/*` | 三个 `SKILL.md`、三个命令、插件 README |
 
 ## 本地安装（验证用）
 
@@ -57,10 +70,11 @@ dist/plugins/zcode/snail-vibecoding/
 5. 在目标项目新建任务：
    - 熟悉整个项目：`/snail-onboarding 整个项目`
    - 熟悉模块 / 业务功能：`/snail-module auth`
+   - 分析需求：`/snail-requirement REQ-20261214-01 订单导出`
 
 ## 校验
 
-`npm test` 已覆盖：manifest 字段合法、目录名与 name 一致、两个技能与两个命令存在、声明组件存在、技能 frontmatter 正确、references 齐全、命令绑定技能、marketplace 条目与版本一致、产物无绝对路径。
+`npm test` 已覆盖：manifest 字段合法、目录名与 name 一致、三个技能与三个命令存在、声明组件存在、技能 frontmatter 正确、references 齐全、命令绑定技能、marketplace 条目与版本一致、产物无绝对路径。
 
 真实安装与运行属于人工 UI 步骤，安装前状态记为"结构校验通过，安装未验证"；安装后可用验收指南中的行为用例复核。
 

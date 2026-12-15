@@ -13,6 +13,10 @@ const moduleTemplatePath = join(templatesDir, '模块功能熟悉.md');
 
 const EXPECTED_TEMPLATES = ['模块功能熟悉.md', '项目概览.md'];
 
+function readNormalized(path) {
+  return readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
+}
+
 test('01 链路文档声明输出位置与索引约定', () => {
   const readme = readFileSync(join(chainDir, 'README.md'), 'utf8');
   assert.ok(readme.includes('docs/snail-vibecoding/01-onboarding/'), '未声明正文输出目录');
@@ -130,7 +134,7 @@ test('1B 模板不列依据与代码位置', () => {
 });
 
 test('1B 模板包含 Mermaid 全景图、时序图与状态图', () => {
-  const content = readFileSync(moduleTemplatePath, 'utf8');
+  const content = readNormalized(moduleTemplatePath);
   const blocks = [...content.matchAll(/```mermaid\n([\s\S]*?)```/g)].map((match) => match[1]);
   assert.ok(blocks.some((block) => block.includes('flowchart')), '缺少业务全景图 / 决策图（flowchart）');
   assert.ok(blocks.some((block) => block.includes('sequenceDiagram')), '缺少主链路时序图（sequenceDiagram）');

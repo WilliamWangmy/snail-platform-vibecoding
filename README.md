@@ -19,7 +19,7 @@
 
 平台**不是**运行时系统：不记录链路状态、不代替 CI / 发布工具，只提供一套让 AI "按流程、有依据、不跑偏"地工作的规则与资产。
 
-> **当前状态**：骨架阶段。构建链路可用，规则与八条链路的基本定义已就位；其余链路细化、技能库、产出物模板、Deepseek Harness 适配器**尚在建设中**（见文末[当前状态](#当前状态)）。
+> **当前状态**：01 项目熟悉链路与 02 需求分析链路已定版；构建链路可用，规则与八条链路的基本定义已就位；其余链路细化、技能库、产出物模板、Deepseek Harness 适配器**尚在建设中**（见文末[当前状态](#当前状态)）。
 
 ## 快速开始：方式一 · 项目直连集成
 
@@ -70,7 +70,7 @@ npm run build:integration
 
 | 工具 | 状态 |
 | --- | --- |
-| ZCode | ✅ 已实现（结构校验通过）。产物：`dist/plugins/zcode/snail-vibecoding/`（2 个技能 + 2 个命令）；本地 marketplace：[marketplace.json](marketplace.json) |
+| ZCode | ✅ 已实现（结构校验通过）。产物：`dist/plugins/zcode/snail-vibecoding/`（3 个技能 + 3 个命令）；本地 marketplace：[marketplace.json](marketplace.json) |
 | Deepseek Harness | ⬜ 待实现（需先确认插件规范） |
 
 ### ZCode 安装步骤
@@ -78,7 +78,7 @@ npm run build:integration
 1. `npm run build:plugin`
 2. 打开 ZCode → **Plugin Marketplace → Add → Add Plugin Marketplace**，粘贴本仓库根目录
 3. **Personal → `snail-platform-dev` → `snail-vibecoding` → Install**
-4. 在目标项目中新开任务，输入 `/snail-onboarding 整个项目` 熟悉项目，或 `/snail-module auth` 梳理指定模块 / 业务功能
+4. 在目标项目中新开任务：输入 `/snail-onboarding 整个项目` 熟悉项目，`/snail-module auth` 梳理指定模块 / 业务功能，`/snail-requirement REQ-20261214-01 订单导出` 分析需求
 
 > 安装后的行为验收（五条红线用例）见 [验收指南](docs/01-集成与插件生效验收.md)。
 
@@ -132,7 +132,7 @@ npm test                   # 自动化验收测试
 
 ## 验收测试
 
-`npm test` 验证集成包的结构、红线完整性、目标项目接线、构建可复现性；插件用例会构建并校验 ZCode 插件的 manifest、两个技能与两个命令的引用、命令绑定与 marketplace 一致性，未实现的 Deepseek Harness 会被如实提示。
+`npm test` 验证集成包的结构、红线完整性、目标项目接线、构建可复现性；链路用例校验 01 项目熟悉与 02 需求分析的链路文档、模板与门禁清单；插件用例会构建并校验 ZCode 插件的 manifest、三个技能与三个命令的引用、命令绑定与 marketplace 一致性，未实现的 Deepseek Harness 会被如实提示。
 
 自动化测试只能证明"包内容与接线正确"，**不能证明某个 AI 工具会自动加载规则**。真实生效验收（新会话提问、五条红线的行为用例）见 [集成与插件生效验收指南](docs/01-集成与插件生效验收.md)。
 
@@ -156,6 +156,7 @@ npm test                   # 自动化验收测试
 - [集成与插件生效验收指南](docs/01-集成与插件生效验收.md)
 - [项目熟悉链路（1A 概览）](core/chains/01-onboarding/README.md)
 - [项目熟悉链路（1B 模块 / 业务功能）](core/chains/01-onboarding/module-onboarding.md)
+- [需求分析链路](core/chains/02-requirement-analysis/README.md)
 - [AI 工作规则（AGENTS.md）](AGENTS.md)
 - [五条红线权威定义](core/rules/red-lines.md)
 
@@ -164,12 +165,12 @@ npm test                   # 自动化验收测试
 | 模块 | 状态 | 说明 |
 | --- | --- | --- |
 | `core/rules/` | ✅ 可用 | 五条红线权威定义 |
-| `core/chains/` | 🚧 部分可用 | **01 项目熟悉链路已定版 v1.0（1A 概览 + 1B 模块 / 业务功能熟悉）**：2 份模板 + 两套门禁清单；02~08 待设计 |
+| `core/chains/` | 🚧 部分可用 | **01 项目熟悉、02 需求分析已定版**：01 含 1A / 1B，2 份模板 + 两套门禁清单；02 含需求基线、功能用例点、父/子需求拆分、门禁分级与人 + AI 审核最终确认，1 份模板 + 10 项门禁清单；03~08 待设计 |
 | `core/skills/` | ⬜ 待建设 | 目录约定已定，技能与提示词资产未填充；ZCode 技能由适配器从链路文档生成 |
 | `core/templates/` | ⬜ 待建设 | 目录约定已定，模板未填充 |
 | `scripts/build-integration.mjs` | ✅ 可用 | 生成 `.snail-vibecoding/` 集成包 |
 | `scripts/build-plugin.mjs` | ✅ 可用 | 适配器缺失时如实跳过，不伪造产物 |
-| `adapters/zcode` | ✅ 结构校验通过 | 生成 ZCode 插件（2 个技能 + 2 个命令 + 本地 marketplace）；真实安装需在 UI 完成 |
+| `adapters/zcode` | ✅ 结构校验通过 | 生成 ZCode 插件（3 个技能 + 3 个命令 + 本地 marketplace）；真实安装需在 UI 完成 |
 | `adapters/deepseek-harness` | ⬜ 待实现 | 需先确认 Harness 插件规范 |
 
 ## 环境要求
