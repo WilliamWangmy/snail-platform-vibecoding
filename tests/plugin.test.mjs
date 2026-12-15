@@ -200,6 +200,11 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '独立新会话',
         '不得与生成或修改被审文档的会话相同',
         '上游链路产出物',
+        '下一个链路',
+        '03 技术方案设计',
+        '技术人员',
+        '官方文档',
+        '需求方案',
         '人 + AI',
         '选项或思路',
         '审核记录',
@@ -249,6 +254,10 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
     }
     if (commandName === 'snail-review') {
       assert.ok(command.includes('独立新会话'), 'snail-review 命令缺少独立会话要求');
+      assert.ok(command.includes('下一个链路'), 'snail-review 命令缺少下一个链路视角要求');
+      assert.ok(command.includes('03 技术方案设计'), 'snail-review 命令缺少 02 需求分析审核视角要求');
+      assert.ok(command.includes('官方文档'), 'snail-review 命令缺少官方文档依据要求');
+      assert.ok(command.includes('需求方案'), 'snail-review 命令缺少需求方案依据要求');
       assert.ok(command.includes('审核记录'), 'snail-review 命令缺少审核记录要求');
       assert.ok(command.includes('审核不通过项'), 'snail-review 命令缺少审核不通过项要求');
       assert.ok(command.includes('章节模式'), 'snail-review 命令缺少章节模式要求');

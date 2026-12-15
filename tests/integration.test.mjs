@@ -157,10 +157,14 @@ test('08 审核链路内容随集成包分发', () => {
   const chain = readFileSync(join(chainDir, 'README.md'), 'utf8');
   assert.ok(chain.includes('08-review/'), '08 链路未声明审核记录目录');
   assert.ok(chain.includes('独立新会话'), '08 链路缺少独立新会话约束');
+  assert.ok(chain.includes('下一个链路'), '08 链路缺少下一个链路视角要求');
+  assert.ok(chain.includes('官方文档'), '08 链路缺少官方文档依据要求');
   assert.ok(chain.includes('反向更新'), '08 链路缺少反向更新规则');
 
   const template = readFileSync(join(chainDir, 'templates', '审核记录.md'), 'utf8');
   assert.ok(template.includes('审核不通过项'), '08 模板缺少审核不通过项');
+  assert.ok(template.includes('下一个链路（审核视角）'), '08 模板缺少下一个链路视角');
+  assert.ok(template.includes('审核依据'), '08 模板缺少审核依据');
   assert.ok(template.includes('原因：'), '08 模板缺少原因');
   assert.ok(template.includes('修订：'), '08 模板缺少修订');
   assert.ok(template.includes('不使用多表格'), '08 模板缺少不使用多表格要求');
