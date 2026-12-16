@@ -20,7 +20,7 @@
  *   │   │   └── references/
  *   │   └── gate-review/             <- 08 审核
  *   │       ├── SKILL.md
- *   │       └── references/           <- 红线、链路说明、通用清单、审核记录模板、01/02/03 专属清单
+ *   │       └── references/           <- 红线、链路说明、通用清单、审核记录模板、01/02/03 专属清单、03 技术方案审核专项清单
  *   ├── commands/
  *   │   ├── snail-onboarding.md
  *   │   ├── snail-module.md
@@ -112,6 +112,7 @@ const SKILLS = [
       { from: 'chains/01-onboarding/checklist-module.md', to: 'checklists/01-module-onboarding.md' },
       { from: 'chains/02-requirement-analysis/checklist.md', to: 'checklists/02-requirement-analysis.md' },
       { from: 'chains/03-technical-design/checklist.md', to: 'checklists/03-technical-design.md' },
+      { from: 'chains/08-review/checklist-technical-design.md', to: 'checklists/03-technical-design-review.md' },
     ],
   },
 ];

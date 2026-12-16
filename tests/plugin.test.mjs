@@ -50,6 +50,7 @@ const EXPECTED_SKILLS = {
     'checklists/01-module-onboarding.md',
     'checklists/02-requirement-analysis.md',
     'checklists/03-technical-design.md',
+    'checklists/03-technical-design-review.md',
   ],
 };
 
@@ -258,6 +259,15 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '技术人员',
         '官方文档',
         '需求方案',
+        '全栈技术开发',
+        '03-technical-design-review.md',
+        '事实',
+        '业务',
+        '可靠',
+        '安全',
+        'SQL 注入',
+        '数据流程',
+        '独立审核（08）',
         '人 + AI',
         '选项或思路',
         '审核记录',
@@ -352,6 +362,9 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
       assert.ok(command.includes('修订：'), 'snail-review 命令缺少修订要求');
       assert.ok(command.includes('不使用多表格'), 'snail-review 命令缺少不使用多表格要求');
       assert.ok(command.includes('反向更新'), 'snail-review 命令缺少反向更新要求');
+      assert.ok(command.includes('03-technical-design-review.md'), 'snail-review 命令缺少 03 技术方案审核专项清单');
+      assert.ok(command.includes('全栈技术开发'), 'snail-review 命令缺少全栈技术开发视角');
+      assert.ok(command.includes('SQL 注入'), 'snail-review 命令缺少安全漏洞核查');
     }
   }
 

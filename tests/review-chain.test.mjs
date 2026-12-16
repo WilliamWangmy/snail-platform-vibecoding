@@ -9,6 +9,7 @@ const chainDir = join(root, 'core', 'chains', '08-review');
 const readmePath = join(chainDir, 'README.md');
 const checklistPath = join(chainDir, 'checklist.md');
 const templatePath = join(chainDir, 'templates', '审核记录.md');
+const technicalChecklistPath = join(chainDir, 'checklist-technical-design.md');
 const indexPath = join(root, 'core', 'templates', '00-索引.md');
 
 function readNormalized(path) {
@@ -211,4 +212,119 @@ test('全局索引模板登记 08 审核记录与 2.3 表', () => {
   assert.ok(content.includes('审核状态'), '索引模板缺少审核状态列');
   assert.ok(content.includes('审核结论'), '索引模板缺少审核结论列');
   assert.ok(content.includes('人最终确认'), '索引模板缺少人最终确认列');
+});
+
+test('08 第二部分技术方案审核包含全栈技术开发视角与四维要求', () => {
+  const content = readNormalized(readmePath);
+  for (const keyword of [
+    '第二部分：技术方案审核（03）',
+    '全栈技术开发',
+    '04 Demo 设计 / 05 代码开发',
+    '事实',
+    '业务',
+    '可靠',
+    '安全',
+    '源码',
+    '官方文档',
+    '成熟开源项目',
+    '凭空捏造',
+    '现有项目',
+    '可实现',
+    '稳定运行',
+    '数据流程',
+    '安全漏洞',
+    'SQL 注入',
+    '流入编码',
+    'checklist-technical-design.md',
+    '独立审核（08）',
+    '方案版本',
+    '11.2',
+    '不覆盖',
+    '带条件',
+  ]) {
+    assert.ok(content.includes(keyword), `08 链路文档缺少技术方案审核要求：${keyword}`);
+  }
+});
+
+test('08 技术方案审核专项清单存在并覆盖四维与流入编码', () => {
+  assert.ok(existsSync(technicalChecklistPath), '缺少 03 技术方案审核专项清单');
+  const content = readNormalized(technicalChecklistPath);
+  const headings = [...content.matchAll(/^## (.+)$/gm)].map((match) => match[1]);
+  for (const heading of headings) {
+    assert.ok(heading.length > 0, '专项清单章节标题为空');
+  }
+  for (const keyword of [
+    '事实',
+    '业务',
+    '可靠',
+    '安全',
+    '流入编码',
+    '源码',
+    '官方文档',
+    '成熟开源项目',
+    '不得凭空捏造',
+    '悬空编号',
+    '现有项目',
+    '技术栈',
+    '可实现',
+    '稳定运行',
+    '数据流程',
+    '数据不丢失',
+    '不重复',
+    '迁移',
+    '回滚',
+    '质量属性',
+    '安全漏洞',
+    'SQL 注入',
+    'XSS',
+    'CSRF',
+    'SSRF',
+    '敏感数据',
+    '密钥',
+    '审计日志',
+    '独立新会话',
+    '不执行',
+    '不向 03 正文第 12.1 / 12.2 / 12.3 回填',
+    '11.2',
+    '带条件',
+  ]) {
+    assert.ok(content.includes(keyword), `03 技术方案审核专项清单缺少：${keyword}`);
+  }
+  assert.ok(content.includes('F1'), '专项清单缺少事实维度检查项');
+  assert.ok(content.includes('B1'), '专项清单缺少业务维度检查项');
+  assert.ok(content.includes('R1'), '专项清单缺少可靠维度检查项');
+  assert.ok(content.includes('S1'), '专项清单缺少安全维度检查项');
+  assert.ok(content.includes('C1'), '专项清单缺少流入编码维度检查项');
+});
+
+test('03 模板与 08 模板包含技术方案审核衔接字段', () => {
+  const technicalTemplate = readNormalized(
+    join(root, 'core', 'chains', '03-technical-design', 'templates', '技术方案.md'),
+  );
+  for (const keyword of ['方案版本', '独立审核（08）', '审核记录', '不覆盖第 12.1 / 12.2 / 12.3']) {
+    assert.ok(technicalTemplate.includes(keyword), `03 模板缺少 08 衔接字段：${keyword}`);
+  }
+  const reviewTemplate = readNormalized(templatePath);
+  for (const keyword of ['checklist-technical-design.md', '独立审核（08）', '11.2', '不覆盖 03']) {
+    assert.ok(reviewTemplate.includes(keyword), `08 模板缺少技术方案审核说明：${keyword}`);
+  }
+});
+
+test('08 审核清单引用技术方案审核专项清单并明确 03 口径', () => {
+  const content = readNormalized(checklistPath);
+  for (const keyword of [
+    'checklist-technical-design.md',
+    '全栈技术开发',
+    '事实',
+    '业务',
+    '可靠',
+    '安全',
+    '流入编码',
+    '仅作判定标准',
+    '不覆盖',
+    '11.2',
+    'SQL 注入',
+  ]) {
+    assert.ok(content.includes(keyword), `08 通用清单缺少技术方案审核口径：${keyword}`);
+  }
 });

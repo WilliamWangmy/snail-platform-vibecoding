@@ -338,3 +338,18 @@ test('全局索引模板登记 2.4 技术方案设计文档', () => {
   assert.ok(content.includes('02 技术确认回填'), '索引模板缺少 02 技术确认回填列');
   assert.ok(content.includes('人最终确认'), '索引模板缺少人最终确认列');
 });
+
+test('03 模板与链路文档补充 08 独立审核衔接字段与口径', () => {
+  const template = readNormalized(templatePath);
+  for (const keyword of ['方案版本', '独立审核（08）', '审核记录', '不覆盖第 12.1 / 12.2 / 12.3', '全栈技术开发', '事实', '业务', '可靠', '安全']) {
+    assert.ok(template.includes(keyword), `03 模板缺少 08 衔接字段/口径：${keyword}`);
+  }
+  const readme = readNormalized(readmePath);
+  for (const keyword of ['08 独立审核衔接', '独立审核（08）', '不覆盖第 12.1 / 12.2 / 12.3', '全栈技术开发', '事实', '业务', '可靠', '安全', 'SQL 注入']) {
+    assert.ok(readme.includes(keyword), `03 链路缺少 08 衔接口径：${keyword}`);
+  }
+  const checklist = readNormalized(checklistPath);
+  for (const keyword of ['在 08 独立审核中', '不向 03 正文第 12.1 / 12.2 / 12.3 回填', '独立审核（08）']) {
+    assert.ok(checklist.includes(keyword), `03 门禁清单缺少 08 衔接口径：${keyword}`);
+  }
+});

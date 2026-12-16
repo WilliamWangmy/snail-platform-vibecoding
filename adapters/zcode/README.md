@@ -49,7 +49,7 @@ dist/plugins/zcode/snail-vibecoding/
 │   │           └── 技术方案.md
 │   └── gate-review/                # 08 审核
 │       ├── SKILL.md                # 技能入口（生成）
-│       └── references/             # 红线、链路说明、通用清单、审核记录模板、01/02/03 专属清单
+│       └── references/             # 红线、链路说明、通用清单、审核记录模板、01/02/03 专属清单、03 技术方案审核专项清单
 │           ├── red-lines.md
 │           ├── chain-readme.md
 │           ├── checklist.md
@@ -57,7 +57,8 @@ dist/plugins/zcode/snail-vibecoding/
 │           │   ├── 01-onboarding.md
 │           │   ├── 01-module-onboarding.md
 │           │   ├── 02-requirement-analysis.md
-│           │   └── 03-technical-design.md
+│           │   ├── 03-technical-design.md
+│           │   └── 03-technical-design-review.md
 │           └── templates/
 │               ├── 00-索引.md
 │               └── 审核记录.md
@@ -93,6 +94,7 @@ dist/plugins/zcode/snail-vibecoding/
 | `chains/01-onboarding/checklist-module.md` | `gate-review/references/checklists/01-module-onboarding.md` |
 | `chains/02-requirement-analysis/checklist.md` | `gate-review/references/checklists/02-requirement-analysis.md` |
 | `chains/03-technical-design/checklist.md` | `gate-review/references/checklists/03-technical-design.md` |
+| `chains/08-review/checklist-technical-design.md` | `gate-review/references/checklists/03-technical-design-review.md` |
 | `templates/00-索引.md` | 五个技能的 `references/templates/00-索引.md` |
 | `adapters/zcode/templates/*` | 五个 `SKILL.md`、五个命令、插件 README |
 
@@ -107,7 +109,7 @@ dist/plugins/zcode/snail-vibecoding/
    - 熟悉模块 / 业务功能：`/snail-module auth`
    - 分析需求：`/snail-requirement REQ-20261214-01 订单导出`
    - 设计技术方案：`/snail-design REQ-20261214-01 订单导出`
-   - 审核上游产出物：**新开任务/会话**后输入 `/snail-review docs/snail-vibecoding/02-requirement-analysis/REQ-20261214-01-订单导出.md`
+   - 审核上游产出物：**新开任务/会话**后输入 `/snail-review docs/snail-vibecoding/02-requirement-analysis/REQ-20261214-01-订单导出.md` 或 `/snail-review docs/snail-vibecoding/03-technical-design/REQ-20261214-01-订单导出.md`
 
 ## 校验
 

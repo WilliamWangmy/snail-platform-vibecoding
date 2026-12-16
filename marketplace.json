@@ -4,7 +4,7 @@
     {
       "name": "snail-vibecoding",
       "source": "./dist/plugins/zcode/snail-vibecoding",
-      "version": "0.8.2",
+      "version": "0.9.0",
       "description": "人机协同研发平台：五条红线、独立链路工作流与产出物模板，提供项目概览、模块/业务功能熟悉、需求分析、技术方案设计与独立审核。",
       "displayName": "Snail VibeCoding",
       "displayName_i18n": {
