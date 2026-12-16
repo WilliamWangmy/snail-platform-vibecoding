@@ -47,6 +47,12 @@ dist/plugins/zcode/snail-vibecoding/
 │   │       └── templates/
 │   │           ├── 00-索引.md
 │   │           └── 技术方案.md
+│   ├── development/                # 05 代码开发（代码即产出物，不产出文档）
+│   │   ├── SKILL.md                # 技能入口（生成）
+│   │   └── references/             # 红线、链路说明、门禁清单（无模板）
+│   │       ├── red-lines.md
+│   │       ├── chain-readme.md
+│   │       └── checklist.md
 │   └── gate-review/                # 08 审核
 │       ├── SKILL.md                # 技能入口（生成）
 │       └── references/             # 红线、链路说明、通用清单、审核记录模板、01/02/03 专属清单、03 技术方案审核专项清单
@@ -67,6 +73,7 @@ dist/plugins/zcode/snail-vibecoding/
     ├── snail-module.md             # /snail-module 命令（生成）
     ├── snail-requirement.md        # /snail-requirement 命令（生成）
     ├── snail-design.md             # /snail-design 命令（生成）
+    ├── snail-develop.md            # /snail-develop 命令（生成）
     └── snail-review.md             # /snail-review 命令（生成）
 ```
 
@@ -87,6 +94,8 @@ dist/plugins/zcode/snail-vibecoding/
 | `chains/03-technical-design/README.md` | `technical-design/references/chain-readme.md` |
 | `chains/03-technical-design/checklist.md` | `technical-design/references/checklist.md` |
 | `chains/03-technical-design/templates/技术方案.md` | `technical-design/references/templates/技术方案.md` |
+| `chains/05-development/README.md` | `development/references/chain-readme.md` |
+| `chains/05-development/checklist.md` | `development/references/checklist.md` |
 | `chains/08-review/README.md` | `gate-review/references/chain-readme.md` |
 | `chains/08-review/checklist.md` | `gate-review/references/checklist.md` |
 | `chains/08-review/templates/审核记录.md` | `gate-review/references/templates/审核记录.md` |
@@ -95,8 +104,8 @@ dist/plugins/zcode/snail-vibecoding/
 | `chains/02-requirement-analysis/checklist.md` | `gate-review/references/checklists/02-requirement-analysis.md` |
 | `chains/03-technical-design/checklist.md` | `gate-review/references/checklists/03-technical-design.md` |
 | `chains/08-review/checklist-technical-design.md` | `gate-review/references/checklists/03-technical-design-review.md` |
-| `templates/00-索引.md` | 五个技能的 `references/templates/00-索引.md` |
-| `adapters/zcode/templates/*` | 五个 `SKILL.md`、五个命令、插件 README |
+| `templates/00-索引.md` | 五个产出文档技能的 `references/templates/00-索引.md` |
+| `adapters/zcode/templates/*` | 六个 `SKILL.md`、六个命令、插件 README |
 
 ## 本地安装（验证用）
 
@@ -109,16 +118,17 @@ dist/plugins/zcode/snail-vibecoding/
    - 熟悉模块 / 业务功能：`/snail-module auth`
    - 分析需求：`/snail-requirement REQ-20261214-01 订单导出`
    - 设计技术方案：`/snail-design REQ-20261214-01 订单导出`
+   - 实现代码：`/snail-develop docs/snail-vibecoding/03-technical-design/REQ-20261214-01-订单导出.md`（或直接给简单需求描述；代码即产出物，不产出文档）
    - 审核上游产出物：**新开任务/会话**后输入 `/snail-review docs/snail-vibecoding/02-requirement-analysis/REQ-20261214-01-订单导出.md` 或 `/snail-review docs/snail-vibecoding/03-technical-design/REQ-20261214-01-订单导出.md`
 
 ## 校验
 
-`npm test` 已覆盖：manifest 字段合法、目录名与 name 一致、五个技能与五个命令存在、声明组件存在、技能 frontmatter 正确、references 齐全、命令绑定技能、marketplace 条目与版本一致、产物无绝对路径。
+`npm test` 已覆盖：manifest 字段合法、目录名与 name 一致、六个技能与六个命令存在、声明组件存在、技能 frontmatter 正确、references 齐全、命令绑定技能、marketplace 条目与版本一致、产物无绝对路径。
 
 真实安装与运行属于人工 UI 步骤，安装前状态记为"结构校验通过，安装未验证"；安装后可用验收指南中的行为用例复核。
 
 ## 注意
 
 - 插件目录名必须与 manifest `name` 一致，因此产物位于 `outDir/snail-vibecoding/`。
-- 插件版本取自仓库 `package.json` 的 `version`；内容变更后需提升版本号，ZCode 才会将其识别为可更新版本。
+- 插件版本取自仓库 `package.json` 的 `version`，并同步到 `marketplace.json`；内容变更后需按根 README「版本号迭代规则」提升版本号（同一链路重复修改递增第三位，如 `0.11.0 → 0.11.1`；链路迭代递增第二位，如 `0.12.0`；项目版本迭代递增第一位），ZCode 才会将其识别为可更新版本。
 - 插件内容全部来自 `core/` 或本适配器模板，禁止手工修改生成产物。

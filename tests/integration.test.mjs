@@ -207,6 +207,69 @@ test('03 技术方案设计内容随集成包分发', () => {
   assert.ok(index.includes('2.4 技术方案设计文档'), '索引模板缺少 2.4 技术方案设计文档');
 });
 
+test('05 代码开发内容随集成包分发', () => {
+  const chainDir = join(bundleDir, 'chains', '05-development');
+  assert.ok(existsSync(join(chainDir, 'README.md')), '缺少 05 代码开发链路文档');
+  assert.ok(existsSync(join(chainDir, 'checklist.md')), '缺少 05 代码开发门禁清单');
+  assert.ok(!existsSync(join(chainDir, 'templates')), '05 代码开发不产出文档，不应分发模板');
+
+  const chain = readFileSync(join(chainDir, 'README.md'), 'utf8');
+  for (const keyword of [
+    '代码即产出物',
+    '不产出任何文档',
+    '技术方案模式',
+    '轻量需求模式',
+    '简单需求',
+    '03 下游准入',
+    '阻塞 05',
+    '代码上下文关联与影响确认（强制）',
+    '前后业务',
+    '调用方 / 被调用方',
+    '相邻逻辑',
+    '暂停开发',
+    '不得靠猜测',
+    '全仓检索调用方 / 实现方 / 前后端消费者',
+    '影响清单',
+    '多语言覆盖',
+    '事件处理',
+    'computed',
+    'composable',
+    '不得只有文件头注释',
+    '同域兄弟文件',
+    '2 处及以上',
+    '验证矩阵',
+    '受影响端',
+    '迁移脚本',
+    'typecheck / lint',
+    '不得只跑少量纯逻辑单测',
+    '旧模板的 `05-development/` 行',
+    '项目编码规范',
+    '通用编码规范',
+    '注释',
+    '每个方法',
+    '关键参数',
+    '每行代码',
+    '可读性',
+    '复用性',
+    '可靠性',
+    '安全性',
+    '本次代码开发是否完成',
+    '弹出确认',
+    '未完成',
+    '08 代码开发审核当前暂未建设',
+  ]) {
+    assert.ok(chain.includes(keyword), `05 链路缺少：${keyword}`);
+  }
+
+  const checklist = readFileSync(join(chainDir, 'checklist.md'), 'utf8');
+  for (const keyword of ['输入模式', '上下文关联与影响确认', '用户自己输入', '索引口径', '不得只有文件头注释', '同域兄弟文件', '影响清单', '验证矩阵', '受影响端', '迁移脚本', '不得只跑少量纯逻辑单测', '注释', '编码规范', '可读性', '复用性', '可靠性', '安全性', '最终确认', '本次代码开发是否完成', '不产出任何文档']) {
+    assert.ok(checklist.includes(keyword), `05 门禁清单缺少：${keyword}`);
+  }
+
+  const index = readFileSync(join(bundleDir, 'templates', '00-索引.md'), 'utf8');
+  assert.ok(index.includes('代码即产出物，不产出文档'), '索引模板未说明 05 不产出文档');
+});
+
 test('08 审核链路内容随集成包分发', () => {
   const chainDir = join(bundleDir, 'chains', '08-review');
   assert.ok(existsSync(join(chainDir, 'README.md')), '缺少 08 审核链路文档');

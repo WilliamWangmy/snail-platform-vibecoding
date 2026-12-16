@@ -18,6 +18,9 @@
  *   │   ├── technical-design/        <- 03 技术方案设计
  *   │   │   ├── SKILL.md
  *   │   │   └── references/
+ *   │   ├── development/             <- 05 代码开发
+ *   │   │   ├── SKILL.md
+ *   │   │   └── references/           <- 红线、链路说明、门禁清单（不产出文档）
  *   │   └── gate-review/             <- 08 审核
  *   │       ├── SKILL.md
  *   │       └── references/           <- 红线、链路说明、通用清单、审核记录模板、01/02/03 专属清单、03 技术方案审核专项清单
@@ -26,6 +29,7 @@
  *   │   ├── snail-module.md
  *   │   ├── snail-requirement.md
  *   │   ├── snail-design.md
+ *   │   ├── snail-develop.md
  *   │   └── snail-review.md
  *   └── README.md
  */
@@ -38,7 +42,7 @@ const repoRoot = resolve(adapterRoot, '..', '..');
 
 const PLUGIN_NAME = 'snail-vibecoding';
 const PLUGIN_DESCRIPTION =
-  '人机协同研发平台：五条红线、独立链路工作流与产出物模板，提供项目概览、模块/业务功能熟悉、需求分析、技术方案设计与独立审核。';
+  '人机协同研发平台：五条红线、独立链路工作流与产出物模板，提供项目概览、模块/业务功能熟悉、需求分析、技术方案设计、代码开发与独立审核。';
 
 /**
  * 技能定义：每个技能独立目录，references 全部来自 core/（唯一事实源）。
@@ -98,6 +102,17 @@ const SKILLS = [
     ],
   },
   {
+    name: 'development',
+    description:
+      '按 snail-vibecoding 代码开发链路实现需求代码：支持完整 03 技术方案或简单需求描述两种输入，先核对准入与现状并确认实现方案，再按项目编码规范（无规范按通用规范）编码；共享契约改动先全仓检索并形成影响清单交人确认；多语言注释完善精简（每个类/方法/函数/字段，不得只有文件头注释）；同域重复逻辑 2 处及以上提取复用；按受影响端验证矩阵真实自测（后端编译/测试、前端 typecheck/lint、迁移检查，不得只跑少量纯逻辑单测）；完成人 + AI 代码审核确认与最终确认闭环；代码即产出物，不产出任何文档。当用户要求按技术方案实现代码、开发功能或写需求代码时使用。',
+    template: 'SKILL-development.md',
+    references: [
+      { from: 'rules/red-lines.md', to: 'red-lines.md' },
+      { from: 'chains/05-development/README.md', to: 'chain-readme.md' },
+      { from: 'chains/05-development/checklist.md', to: 'checklist.md' },
+    ],
+  },
+  {
     name: 'gate-review',
     description:
       '按 snail-vibecoding 审核链路对上游产出物执行人 + AI 独立审核：必须站在下一个链路（下游）视角，结合项目源码、官方文档、需求方案与业务，按所属链路专属清单、下一个链路视角与 08 通用清单在独立新会话中逐项核查，无法判定或发现问题时对话式向人提供选项/思路，产出审核记录，并在人最终确认通过后反向更新输入文档。当用户要求审核已产出文档、复核门禁或准备下游输入时使用。',
@@ -123,6 +138,7 @@ const COMMANDS = [
   { file: 'snail-module.md', template: 'command-module.md', skill: 'module-onboarding' },
   { file: 'snail-requirement.md', template: 'command-requirement.md', skill: 'requirement-analysis' },
   { file: 'snail-design.md', template: 'command-design.md', skill: 'technical-design' },
+  { file: 'snail-develop.md', template: 'command-develop.md', skill: 'development' },
   { file: 'snail-review.md', template: 'command-review.md', skill: 'gate-review' },
 ];
 

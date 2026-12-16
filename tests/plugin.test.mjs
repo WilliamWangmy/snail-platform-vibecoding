@@ -40,6 +40,11 @@ const EXPECTED_SKILLS = {
     'templates/00-索引.md',
     'templates/技术方案.md',
   ],
+  development: [
+    'red-lines.md',
+    'chain-readme.md',
+    'checklist.md',
+  ],
   'gate-review': [
     'red-lines.md',
     'chain-readme.md',
@@ -59,6 +64,7 @@ const EXPECTED_COMMANDS = {
   'snail-module': 'module-onboarding',
   'snail-requirement': 'requirement-analysis',
   'snail-design': 'technical-design',
+  'snail-develop': 'development',
   'snail-review': 'gate-review',
 };
 
@@ -136,6 +142,7 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
   assert.match(manifest.name, /^[a-z0-9][a-z0-9._-]{0,127}$/, 'manifest 名称不合法');
   assert.equal(pluginDir.split(/[\\/]/).pop(), manifest.name, '插件目录名与 manifest name 不一致');
   assert.equal(manifest.version, pkg.version, '插件版本未跟随 package.json');
+  assert.match(manifest.version, /^\d+\.\d+\.\d+$/, '插件版本号不符合 主版本.次版本.修订号 格式');
 
   for (const component of ['skills', 'commands']) {
     assert.ok(isDir(join(pluginDir, component)), `声明的组件目录不存在：${component}/`);
@@ -248,6 +255,72 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
       }
     }
 
+    if (skillName === 'development') {
+      for (const keyword of [
+        '代码开发',
+        '代码即产出物',
+        '不产出文档',
+        '不产出任何文档',
+        '技术方案模式',
+        '轻量需求模式',
+        '简单需求',
+        '输入准入',
+        '03 下游准入',
+        '阻塞 05',
+        '代码上下文关联与影响确认',
+        '前后业务',
+        '调用方 / 被调用方',
+        '相邻逻辑',
+        '暂停开发',
+        '不得靠猜测',
+        '用户自己输入',
+        '全仓检索调用方 / 实现方 / 前后端消费者',
+        '影响清单',
+        '不得先按假设改代码再补问',
+        '多语言覆盖',
+        '事件处理',
+        'computed',
+        'composable',
+        '校验注解',
+        '不得只有文件头注释',
+        '同域兄弟文件',
+        '2 处及以上',
+        'composable / support 类',
+        '状态标签',
+        '登录守卫',
+        '验证矩阵',
+        '受影响端',
+        '迁移脚本',
+        'typecheck / lint',
+        '不得只跑少量纯逻辑单测',
+        '旧模板',
+        '编码规范',
+        '通用',
+        '注释',
+        '每个类',
+        '每个方法',
+        '关键参数',
+        '每行代码',
+        '可读性',
+        '复用性',
+        '可靠性',
+        '安全性',
+        'SQL 注入',
+        '敏感数据',
+        '人 + AI',
+        '选项',
+        '不得代答',
+        '最终确认',
+        '本次代码开发是否完成',
+        '弹出确认',
+        '未完成',
+        '不更新',
+        '08 代码开发审核',
+      ]) {
+        assert.ok(skill.includes(keyword), `development 技能缺少要求：${keyword}`);
+      }
+    }
+
     if (skillName === 'gate-review') {
       for (const keyword of [
         '独立新会话',
@@ -347,6 +420,60 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '技术方案闭环',
       ]) {
         assert.ok(command.includes(keyword), `snail-design 命令缺少要求：${keyword}`);
+      }
+    }
+    if (commandName === 'snail-develop') {
+      for (const keyword of [
+        '代码开发',
+        '技术方案模式',
+        '轻量需求模式',
+        '简单需求',
+        '输入准入',
+        '03 下游准入',
+        '阻塞 05',
+        '代码上下文关联与影响确认',
+        '前后业务',
+        '调用方 / 被调用方',
+        '相邻逻辑',
+        '暂停开发',
+        '不得靠猜测',
+        '用户自己输入',
+        '全仓检索调用方 / 实现方 / 前后端消费者',
+        '影响清单',
+        '不得先按假设改代码再补问',
+        '多语言覆盖',
+        '事件处理',
+        'computed',
+        'composable',
+        '校验注解',
+        '不得只有文件头注释',
+        '同域兄弟文件',
+        '2 处及以上',
+        'composable / support 类',
+        '状态标签',
+        '登录守卫',
+        '验证矩阵',
+        '受影响端',
+        '迁移脚本',
+        'typecheck / lint',
+        '不得只跑少量纯逻辑单测',
+        '旧模板',
+        '注释',
+        '每个方法',
+        '关键参数',
+        '编码规范',
+        '可读性',
+        '复用性',
+        '可靠性',
+        '安全性',
+        '代码即产出物',
+        '不产出任何文档',
+        '最终确认',
+        '本次代码开发是否完成',
+        '弹出确认',
+        '未完成',
+      ]) {
+        assert.ok(command.includes(keyword), `snail-develop 命令缺少要求：${keyword}`);
       }
     }
     if (commandName === 'snail-review') {
