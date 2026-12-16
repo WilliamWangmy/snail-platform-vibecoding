@@ -33,6 +33,13 @@ const EXPECTED_SKILLS = {
     'templates/00-索引.md',
     'templates/需求分析.md',
   ],
+  'technical-design': [
+    'red-lines.md',
+    'chain-readme.md',
+    'checklist.md',
+    'templates/00-索引.md',
+    'templates/技术方案.md',
+  ],
   'gate-review': [
     'red-lines.md',
     'chain-readme.md',
@@ -42,6 +49,7 @@ const EXPECTED_SKILLS = {
     'checklists/01-onboarding.md',
     'checklists/01-module-onboarding.md',
     'checklists/02-requirement-analysis.md',
+    'checklists/03-technical-design.md',
   ],
 };
 
@@ -49,6 +57,7 @@ const EXPECTED_COMMANDS = {
   'snail-onboarding': 'project-onboarding',
   'snail-module': 'module-onboarding',
   'snail-requirement': 'requirement-analysis',
+  'snail-design': 'technical-design',
   'snail-review': 'gate-review',
 };
 
@@ -195,6 +204,49 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
       }
     }
 
+    if (skillName === 'technical-design') {
+      for (const keyword of [
+        '技术方案',
+        '输入准入',
+        '技术调研',
+        '官方文档',
+        '开源项目',
+        '成熟',
+        '稳定',
+        '依据编号',
+        'SRC',
+        'DOC',
+        'OSS',
+        'HUMAN',
+        '不得凭空捏造',
+        '禁止编造',
+        '悬空',
+        '[待确认]',
+        '选项',
+        '输入',
+        '人 + AI',
+        '最终确认',
+        '是否完成',
+        '会话总结',
+        '产出物路径',
+        '弹出确认',
+        '未完成',
+        '技术方案闭环',
+        '质量属性',
+        '功能完整性',
+        '可用性',
+        '可靠性',
+        '安全性',
+        '回填',
+        '12.1',
+        '12.2',
+        '12.3',
+        'S6',
+      ]) {
+        assert.ok(skill.includes(keyword), `technical-design 技能缺少要求：${keyword}`);
+      }
+    }
+
     if (skillName === 'gate-review') {
       for (const keyword of [
         '独立新会话',
@@ -202,6 +254,7 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '上游链路产出物',
         '下一个链路',
         '03 技术方案设计',
+        '03 专属清单',
         '技术人员',
         '官方文档',
         '需求方案',
@@ -251,6 +304,40 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
       assert.ok(command.includes('弹出确认'), 'snail-requirement 命令缺少弹出确认要求');
       assert.ok(command.includes('未完成'), 'snail-requirement 命令缺少未完成返工要求');
       assert.ok(command.includes('需求分析闭环'), 'snail-requirement 命令缺少闭环要求');
+    }
+    if (commandName === 'snail-design') {
+      for (const keyword of [
+        '技术调研',
+        '官方文档',
+        '开源项目',
+        '成熟',
+        '依据编号',
+        'SRC',
+        'DOC',
+        'OSS',
+        'HUMAN',
+        '不得凭空捏造',
+        '悬空',
+        '选项',
+        '输入',
+        '对话式确认',
+        '会话提问',
+        '最终确认',
+        '是否完成',
+        '会话总结',
+        '产出物路径',
+        '弹出确认',
+        '未完成',
+        '质量属性',
+        '功能完整性',
+        '可用性',
+        '可靠性',
+        '安全性',
+        '回填 02 技术确认',
+        '技术方案闭环',
+      ]) {
+        assert.ok(command.includes(keyword), `snail-design 命令缺少要求：${keyword}`);
+      }
     }
     if (commandName === 'snail-review') {
       assert.ok(command.includes('独立新会话'), 'snail-review 命令缺少独立会话要求');

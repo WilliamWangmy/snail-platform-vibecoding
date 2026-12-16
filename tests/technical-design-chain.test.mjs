@@ -1,0 +1,340 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const chainDir = join(root, 'core', 'chains', '03-technical-design');
+const readmePath = join(chainDir, 'README.md');
+const templatePath = join(chainDir, 'templates', '技术方案.md');
+const checklistPath = join(chainDir, 'checklist.md');
+const indexPath = join(root, 'core', 'templates', '00-索引.md');
+
+function readNormalized(path) {
+  return readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
+}
+
+test('03 链路文档声明输出位置、索引、输入准入与下游准入', () => {
+  const content = readNormalized(readmePath);
+  for (const keyword of [
+    'docs/snail-vibecoding/03-technical-design/',
+    'docs/snail-vibecoding/README.md',
+    '不得写入 `.snail-vibecoding/`',
+    '一个需求或子需求一份方案文档',
+    'S0',
+    'S5',
+    'S6',
+    '输入准入',
+    '下游准入',
+    '技术方案闭环',
+    'checklist.md',
+    'templates/技术方案.md',
+  ]) {
+    assert.ok(content.includes(keyword), `03 链路文档缺少：${keyword}`);
+  }
+});
+
+test('03 链路文档包含需求锚定、父子方案与 02 技术确认回填', () => {
+  const content = readNormalized(readmePath);
+  for (const keyword of [
+    '02 需求分析交付物',
+    '第 12.3 节',
+    '第 12.1 节',
+    '12.2',
+    '不得改需求',
+    '退回 02',
+    '复用判定',
+    '技术确认',
+    '回填',
+    '版本递增',
+    '父方案',
+    '子方案',
+    '不复制',
+  ]) {
+    assert.ok(content.includes(keyword), `03 链路文档缺少输入/回填机制：${keyword}`);
+  }
+});
+
+test('03 链路文档包含父子方案共享、子方案独立门禁与版本追踪', () => {
+  const content = readNormalized(readmePath);
+  for (const keyword of [
+    '父方案维护共享内容',
+    '子方案独立门禁',
+    '见父方案 12.1 #N',
+    '子方案第 9.1 节',
+    '悬空编号',
+    '输入基线版本',
+    '回填后版本',
+    '不视为版本不一致',
+    '索引同步',
+    '阅读指南',
+    '03 附加条件',
+    '继承上游条件',
+  ]) {
+    assert.ok(content.includes(keyword), `03 链路文档缺少父子/版本/条件规则：${keyword}`);
+  }
+});
+
+test('03 链路文档包含 AI 技术调研与成熟稳定选型要求', () => {
+  const content = readNormalized(readmePath);
+  for (const keyword of [
+    '技术调研',
+    '官方文档',
+    '开源项目',
+    '成熟',
+    '稳定',
+    '候选方案',
+    '候选方案对比',
+    '复用现有',
+    '至少比较 2 个',
+    'license',
+    '维护状态',
+    '版本',
+  ]) {
+    assert.ok(content.includes(keyword), `03 链路文档缺少技术调研要求：${keyword}`);
+  }
+});
+
+test('03 链路文档包含依据编号、依据清单与不得凭空捏造要求', () => {
+  const content = readNormalized(readmePath);
+  for (const keyword of [
+    '不得凭空捏造',
+    '禁止编造',
+    'SRC',
+    'DOC',
+    'OSS',
+    'HUMAN',
+    '依据编号',
+    '依据清单',
+    '[待确认]',
+    '检索范围',
+    '不写代码行号',
+    '无法核实',
+    '不得出现悬空依据编号',
+  ]) {
+    assert.ok(content.includes(keyword), `03 链路文档缺少依据/防幻觉要求：${keyword}`);
+  }
+});
+
+test('03 链路文档包含人 + AI 协同、对话确认与最终确认闭环', () => {
+  const content = readNormalized(readmePath);
+  for (const keyword of [
+    '人 + AI',
+    '架构 / 技术负责人',
+    '会话中',
+    '会话提问',
+    '选项',
+    '输入',
+    '不得代答',
+    '本次技术方案设计是否完成',
+    '确认完成 / 确认完成（带条件）/ 未完成',
+    '会话总结',
+    '产出物路径',
+    '弹出确认',
+    '未完成内容与返工记录',
+    '12.1',
+    '12.2',
+    '12.3',
+  ]) {
+    assert.ok(content.includes(keyword), `03 链路文档缺少人机协同/确认机制：${keyword}`);
+  }
+});
+
+test('03 链路文档包含高质量属性与质量落地要求', () => {
+  const content = readNormalized(readmePath);
+  for (const keyword of [
+    '功能完整性',
+    '可用性',
+    '可靠性',
+    '安全性',
+    '性能 / 容量',
+    '兼容性',
+    '可运维 / 可观测性',
+    '可维护 / 可测试性',
+    '目标 / 指标',
+    '设计措施',
+    '验证方式',
+    '降级 / 残留风险',
+    '不适用写明原因',
+  ]) {
+    assert.ok(content.includes(keyword), `03 链路文档缺少质量属性要求：${keyword}`);
+  }
+});
+
+test('03 链路文档包含五条红线落地机制', () => {
+  const content = readNormalized(readmePath);
+  for (const keyword of ['防幻觉', '防幻读', '防丢上下文', '防跳门禁', '防代码腐化']) {
+    assert.ok(content.includes(keyword), `03 链路文档缺少红线：${keyword}`);
+  }
+});
+
+test('03 链路文档包含 03 阻塞项与条件通过', () => {
+  const content = readNormalized(readmePath);
+  for (const keyword of ['03 阻塞项', '下游待决项', '阻塞 04', '阻塞 05', '阻塞上线', '已通过（带条件）', '待审核 / 变更中']) {
+    assert.ok(content.includes(keyword), `03 链路文档缺少阻塞分级：${keyword}`);
+  }
+});
+
+test('03 技术方案模板包含文档元信息、12 节结构与依据清单', () => {
+  assert.ok(existsSync(templatePath), '缺少 03 技术方案模板');
+  const content = readNormalized(templatePath);
+  for (const keyword of [
+    '文档元信息',
+    '变更记录',
+    '方案 ID',
+    '关联需求',
+    '方案粒度',
+    '生成正文时删除',
+    '技术调研与选型',
+    '候选方案对比',
+    '选型结论与依据',
+    '总体设计',
+    '详细设计',
+    '接口设计',
+    '数据模型与数据变更',
+    '质量属性设计',
+    '实施拆解与下游交接',
+    '依据清单',
+    '02 技术确认回填',
+    '技术方案审核确认（人 + AI）',
+    '12.1 对话确认记录',
+    '12.2 审核项目与逐项确认',
+    '12.3 人最终确认',
+    '会话总结摘要',
+    '产出物路径（全部）',
+    '本次技术方案设计是否完成',
+    '未完成内容与返工记录',
+    '不得凭空捏造',
+    '不写行号',
+    '悬空编号',
+    '继承父方案 9.1',
+    '输入基线版本',
+    '回填后版本',
+    '03 附加条件',
+    '继承上游条件',
+    '阅读指南',
+    '跨文档统计一致',
+    '维护方式说明包含 03',
+  ]) {
+    assert.ok(content.includes(keyword), `03 模板缺少：${keyword}`);
+  }
+});
+
+test('03 技术方案模板包含依据类型与质量属性要素', () => {
+  const content = readNormalized(templatePath);
+  for (const keyword of [
+    'SRC',
+    'DOC',
+    'OSS',
+    'HUMAN',
+    '[待确认]',
+    '检索范围',
+    '功能完整性',
+    '可用性',
+    '可靠性',
+    '安全性',
+    '性能 / 容量',
+    '兼容性',
+    '可运维 / 可观测性',
+    '可维护 / 可测试性',
+    '目标 / 指标（来源）',
+    '设计措施',
+    '验证方式',
+    '降级 / 残留风险',
+  ]) {
+    assert.ok(content.includes(keyword), `03 模板缺少依据/质量要素：${keyword}`);
+  }
+});
+
+test('03 技术方案模板包含 Mermaid 架构图、ER 图、时序图与状态图', () => {
+  const content = readNormalized(templatePath);
+  const blocks = [...content.matchAll(/```mermaid\n([\s\S]*?)```/g)].map((match) => match[1]);
+  assert.ok(blocks.some((block) => block.includes('flowchart')), '缺少架构 / 模块图（flowchart）');
+  assert.ok(blocks.some((block) => block.includes('erDiagram')), '缺少数据模型图（erDiagram）');
+  assert.ok(blocks.some((block) => block.includes('sequenceDiagram')), '缺少关键流程时序图（sequenceDiagram）');
+  assert.ok(blocks.some((block) => block.includes('stateDiagram-v2')), '缺少状态流转图（stateDiagram-v2）');
+});
+
+test('03 技术方案模板 12.2 包含 10 项审核项', () => {
+  const content = readNormalized(templatePath);
+  for (const keyword of [
+    '| 1 | 输入准入与需求锚定 |',
+    '| 2 | 技术调研与选型成熟稳定 |',
+    '| 3 | 依据真实性与防幻觉 |',
+    '| 4 | 功能完整性 |',
+    '| 5 | 总体设计与模块边界 |',
+    '| 6 | 接口设计与数据模型 / 数据变更 |',
+    '| 7 | 性能、可用性与可靠性 |',
+    '| 8 | 安全性与可运维性 |',
+    '| 9 | 可实施性与下游可消费 |',
+    '| 10 | 门禁闭环与下游准入 |',
+  ]) {
+    assert.ok(content.includes(keyword), `03 模板 12.2 缺少审核项：${keyword}`);
+  }
+});
+
+test('03 门禁清单包含 10 项并覆盖关键维度', () => {
+  assert.ok(existsSync(checklistPath), '缺少 03 门禁检查清单');
+  const content = readNormalized(checklistPath);
+  const rows = [...content.matchAll(/^\| (\d+) \|/gm)].map((match) => Number(match[1]));
+  assert.deepEqual(rows.slice(0, 10), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], '门禁检查项不是 10 项');
+  for (const keyword of [
+    '输入准入',
+    '技术调研',
+    '成熟稳定',
+    '官方文档',
+    '开源',
+    '依据真实性',
+    '功能完整性',
+    '可用性',
+    '可靠性',
+    '安全性',
+    '性能',
+    '兼容',
+    '依据编号',
+    'SRC',
+    'DOC',
+    'OSS',
+    'HUMAN',
+    '不得凭空捏造',
+    '会话提问',
+    '选项',
+    '输入',
+    '12.1',
+    '12.2',
+    '12.3',
+    '会话总结',
+    '产出物路径',
+    '弹出确认',
+    '未完成内容与返工记录',
+    '技术方案闭环',
+    '02 技术确认回填',
+    '下游准入',
+    '20%',
+    '阻塞 03',
+    '阻塞 04',
+    '阻塞 05',
+    '阻塞上线',
+    '已通过（带条件）',
+    '悬空编号',
+    '子方案 9.1',
+    '输入基线版本',
+    '回填后版本',
+    '03 附加条件',
+    '继承上游条件',
+    '阅读指南',
+    '跨文档统计一致',
+    '维护方式说明包含 03',
+  ]) {
+    assert.ok(content.includes(keyword), `03 链路文档缺少父子/版本/条件规则：${keyword}`);
+  }
+});
+
+test('全局索引模板登记 2.4 技术方案设计文档', () => {
+  const content = readNormalized(indexPath);
+  assert.ok(content.includes('2.4 技术方案设计文档'), '索引模板缺少 2.4 技术方案设计文档');
+  assert.ok(content.includes('03-technical-design/'), '索引模板未登记技术方案目录');
+  assert.ok(content.includes('02 技术确认回填'), '索引模板缺少 02 技术确认回填列');
+  assert.ok(content.includes('人最终确认'), '索引模板缺少人最终确认列');
+});

@@ -38,16 +38,26 @@ dist/plugins/zcode/snail-vibecoding/
 │   │       └── templates/
 │   │           ├── 00-索引.md
 │   │           └── 需求分析.md
+│   ├── technical-design/           # 03 技术方案设计
+│   │   ├── SKILL.md                # 技能入口（生成）
+│   │   └── references/             # 红线、链路说明、门禁清单、产出物模板
+│   │       ├── red-lines.md
+│   │       ├── chain-readme.md
+│   │       ├── checklist.md
+│   │       └── templates/
+│   │           ├── 00-索引.md
+│   │           └── 技术方案.md
 │   └── gate-review/                # 08 审核
 │       ├── SKILL.md                # 技能入口（生成）
-│       └── references/             # 红线、链路说明、通用清单、审核记录模板、01/02 专属清单
+│       └── references/             # 红线、链路说明、通用清单、审核记录模板、01/02/03 专属清单
 │           ├── red-lines.md
 │           ├── chain-readme.md
 │           ├── checklist.md
 │           ├── checklists/
 │           │   ├── 01-onboarding.md
 │           │   ├── 01-module-onboarding.md
-│           │   └── 02-requirement-analysis.md
+│           │   ├── 02-requirement-analysis.md
+│           │   └── 03-technical-design.md
 │           └── templates/
 │               ├── 00-索引.md
 │               └── 审核记录.md
@@ -55,6 +65,7 @@ dist/plugins/zcode/snail-vibecoding/
     ├── snail-onboarding.md         # /snail-onboarding 命令（生成）
     ├── snail-module.md             # /snail-module 命令（生成）
     ├── snail-requirement.md        # /snail-requirement 命令（生成）
+    ├── snail-design.md             # /snail-design 命令（生成）
     └── snail-review.md             # /snail-review 命令（生成）
 ```
 
@@ -62,7 +73,7 @@ dist/plugins/zcode/snail-vibecoding/
 
 | `core/` 内容 | 插件产物 |
 | --- | --- |
-| `rules/red-lines.md` | 四个技能的 `references/red-lines.md` |
+| `rules/red-lines.md` | 五个技能的 `references/red-lines.md` |
 | `chains/01-onboarding/README.md` | `project-onboarding/references/chain-readme.md` |
 | `chains/01-onboarding/module-onboarding.md` | `module-onboarding/references/chain-readme.md` |
 | `chains/01-onboarding/checklist.md` | `project-onboarding/references/checklist.md` |
@@ -72,14 +83,18 @@ dist/plugins/zcode/snail-vibecoding/
 | `chains/02-requirement-analysis/README.md` | `requirement-analysis/references/chain-readme.md` |
 | `chains/02-requirement-analysis/checklist.md` | `requirement-analysis/references/checklist.md` |
 | `chains/02-requirement-analysis/templates/需求分析.md` | `requirement-analysis/references/templates/需求分析.md` |
+| `chains/03-technical-design/README.md` | `technical-design/references/chain-readme.md` |
+| `chains/03-technical-design/checklist.md` | `technical-design/references/checklist.md` |
+| `chains/03-technical-design/templates/技术方案.md` | `technical-design/references/templates/技术方案.md` |
 | `chains/08-review/README.md` | `gate-review/references/chain-readme.md` |
 | `chains/08-review/checklist.md` | `gate-review/references/checklist.md` |
 | `chains/08-review/templates/审核记录.md` | `gate-review/references/templates/审核记录.md` |
 | `chains/01-onboarding/checklist.md` | `gate-review/references/checklists/01-onboarding.md` |
 | `chains/01-onboarding/checklist-module.md` | `gate-review/references/checklists/01-module-onboarding.md` |
 | `chains/02-requirement-analysis/checklist.md` | `gate-review/references/checklists/02-requirement-analysis.md` |
-| `templates/00-索引.md` | 四个技能的 `references/templates/00-索引.md` |
-| `adapters/zcode/templates/*` | 四个 `SKILL.md`、四个命令、插件 README |
+| `chains/03-technical-design/checklist.md` | `gate-review/references/checklists/03-technical-design.md` |
+| `templates/00-索引.md` | 五个技能的 `references/templates/00-索引.md` |
+| `adapters/zcode/templates/*` | 五个 `SKILL.md`、五个命令、插件 README |
 
 ## 本地安装（验证用）
 
@@ -91,11 +106,12 @@ dist/plugins/zcode/snail-vibecoding/
    - 熟悉整个项目：`/snail-onboarding 整个项目`
    - 熟悉模块 / 业务功能：`/snail-module auth`
    - 分析需求：`/snail-requirement REQ-20261214-01 订单导出`
+   - 设计技术方案：`/snail-design REQ-20261214-01 订单导出`
    - 审核上游产出物：**新开任务/会话**后输入 `/snail-review docs/snail-vibecoding/02-requirement-analysis/REQ-20261214-01-订单导出.md`
 
 ## 校验
 
-`npm test` 已覆盖：manifest 字段合法、目录名与 name 一致、四个技能与四个命令存在、声明组件存在、技能 frontmatter 正确、references 齐全、命令绑定技能、marketplace 条目与版本一致、产物无绝对路径。
+`npm test` 已覆盖：manifest 字段合法、目录名与 name 一致、五个技能与五个命令存在、声明组件存在、技能 frontmatter 正确、references 齐全、命令绑定技能、marketplace 条目与版本一致、产物无绝对路径。
 
 真实安装与运行属于人工 UI 步骤，安装前状态记为"结构校验通过，安装未验证"；安装后可用验收指南中的行为用例复核。
 

@@ -148,6 +148,65 @@ test('02 需求分析内容随集成包分发', () => {
   assert.ok(index.includes('2.2 需求分析文档'), '索引模板缺少 2.2 需求分析文档');
 });
 
+test('03 技术方案设计内容随集成包分发', () => {
+  const chainDir = join(bundleDir, 'chains', '03-technical-design');
+  assert.ok(existsSync(join(chainDir, 'README.md')), '缺少 03 链路文档');
+  assert.ok(existsSync(join(chainDir, 'checklist.md')), '缺少 03 门禁清单');
+  assert.ok(existsSync(join(chainDir, 'templates', '技术方案.md')), '缺少 03 技术方案模板');
+
+  const chain = readFileSync(join(chainDir, 'README.md'), 'utf8');
+  for (const keyword of [
+    '03-technical-design/',
+    '输入准入',
+    '技术调研',
+    '官方文档',
+    '开源项目',
+    '成熟',
+    '依据编号',
+    'SRC',
+    'DOC',
+    'OSS',
+    'HUMAN',
+    '不得凭空捏造',
+    '质量属性',
+    '功能完整性',
+    '可用性',
+    '可靠性',
+    '安全性',
+    '对话式确认',
+    '选项',
+    '输入',
+    '最终确认',
+    '本次技术方案设计是否完成',
+    '弹出确认',
+    '未完成',
+    '技术方案闭环',
+    '02 技术确认回填',
+    '下游准入',
+  ]) {
+    assert.ok(chain.includes(keyword), `03 链路缺少：${keyword}`);
+  }
+
+  const template = readFileSync(join(chainDir, 'templates', '技术方案.md'), 'utf8');
+  for (const keyword of [
+    '技术方案',
+    '技术调研与选型',
+    '依据清单',
+    '质量属性设计',
+    '12.1 对话确认记录',
+    '12.2 审核项目与逐项确认',
+    '12.3 人最终确认',
+    '未完成内容与返工记录',
+    '本次技术方案设计是否完成',
+    '不得凭空捏造',
+  ]) {
+    assert.ok(template.includes(keyword), `03 模板缺少：${keyword}`);
+  }
+
+  const index = readFileSync(join(bundleDir, 'templates', '00-索引.md'), 'utf8');
+  assert.ok(index.includes('2.4 技术方案设计文档'), '索引模板缺少 2.4 技术方案设计文档');
+});
+
 test('08 审核链路内容随集成包分发', () => {
   const chainDir = join(bundleDir, 'chains', '08-review');
   assert.ok(existsSync(join(chainDir, 'README.md')), '缺少 08 审核链路文档');

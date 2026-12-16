@@ -15,13 +15,17 @@
  *   │   ├── requirement-analysis/    <- 02 需求分析
  *   │   │   ├── SKILL.md
  *   │   │   └── references/
+ *   │   ├── technical-design/        <- 03 技术方案设计
+ *   │   │   ├── SKILL.md
+ *   │   │   └── references/
  *   │   └── gate-review/             <- 08 审核
  *   │       ├── SKILL.md
- *   │       └── references/           <- 红线、链路说明、通用清单、审核记录模板、01/02 专属清单
+ *   │       └── references/           <- 红线、链路说明、通用清单、审核记录模板、01/02/03 专属清单
  *   ├── commands/
  *   │   ├── snail-onboarding.md
  *   │   ├── snail-module.md
  *   │   ├── snail-requirement.md
+ *   │   ├── snail-design.md
  *   │   └── snail-review.md
  *   └── README.md
  */
@@ -34,7 +38,7 @@ const repoRoot = resolve(adapterRoot, '..', '..');
 
 const PLUGIN_NAME = 'snail-vibecoding';
 const PLUGIN_DESCRIPTION =
-  '人机协同研发平台：五条红线、独立链路工作流与产出物模板，提供项目概览、模块/业务功能熟悉、需求分析与独立审核。';
+  '人机协同研发平台：五条红线、独立链路工作流与产出物模板，提供项目概览、模块/业务功能熟悉、需求分析、技术方案设计与独立审核。';
 
 /**
  * 技能定义：每个技能独立目录，references 全部来自 core/（唯一事实源）。
@@ -81,6 +85,19 @@ const SKILLS = [
     ],
   },
   {
+    name: 'technical-design',
+    description:
+      '按 snail-vibecoding 技术方案设计链路为指定需求编写技术方案：先校验 02 需求输入准入，再依据官方文档、成熟开源项目与项目源码调研技术，结合项目技术栈和业务产出技术方案；关键结论标注依据编号（源码/官方文档/开源项目/人确认）并在依据清单可回溯；以对话式提问由人拍板技术决策；覆盖功能完整性、可用性、可靠性、安全性等质量属性；最后总结技术方案与产出物路径，由人最终确认是否完成并可回填 02 技术确认。当用户要求做技术方案、技术设计、技术选型或准备 Demo / 代码开发输入时使用。',
+    template: 'SKILL-technical-design.md',
+    references: [
+      { from: 'rules/red-lines.md', to: 'red-lines.md' },
+      { from: 'chains/03-technical-design/README.md', to: 'chain-readme.md' },
+      { from: 'chains/03-technical-design/checklist.md', to: 'checklist.md' },
+      { from: 'chains/03-technical-design/templates/技术方案.md', to: 'templates/技术方案.md' },
+      { from: 'templates/00-索引.md', to: 'templates/00-索引.md' },
+    ],
+  },
+  {
     name: 'gate-review',
     description:
       '按 snail-vibecoding 审核链路对上游产出物执行人 + AI 独立审核：必须站在下一个链路（下游）视角，结合项目源码、官方文档、需求方案与业务，按所属链路专属清单、下一个链路视角与 08 通用清单在独立新会话中逐项核查，无法判定或发现问题时对话式向人提供选项/思路，产出审核记录，并在人最终确认通过后反向更新输入文档。当用户要求审核已产出文档、复核门禁或准备下游输入时使用。',
@@ -94,6 +111,7 @@ const SKILLS = [
       { from: 'chains/01-onboarding/checklist.md', to: 'checklists/01-onboarding.md' },
       { from: 'chains/01-onboarding/checklist-module.md', to: 'checklists/01-module-onboarding.md' },
       { from: 'chains/02-requirement-analysis/checklist.md', to: 'checklists/02-requirement-analysis.md' },
+      { from: 'chains/03-technical-design/checklist.md', to: 'checklists/03-technical-design.md' },
     ],
   },
 ];
@@ -103,6 +121,7 @@ const COMMANDS = [
   { file: 'snail-onboarding.md', template: 'command.md', skill: 'project-onboarding' },
   { file: 'snail-module.md', template: 'command-module.md', skill: 'module-onboarding' },
   { file: 'snail-requirement.md', template: 'command-requirement.md', skill: 'requirement-analysis' },
+  { file: 'snail-design.md', template: 'command-design.md', skill: 'technical-design' },
   { file: 'snail-review.md', template: 'command-review.md', skill: 'gate-review' },
 ];
 
