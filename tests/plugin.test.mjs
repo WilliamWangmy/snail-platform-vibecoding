@@ -45,6 +45,13 @@ const EXPECTED_SKILLS = {
     'chain-readme.md',
     'checklist.md',
   ],
+  testing: [
+    'red-lines.md',
+    'chain-readme.md',
+    'checklist.md',
+    'templates/00-索引.md',
+    'templates/测试用例.md',
+  ],
   'gate-review': [
     'red-lines.md',
     'chain-readme.md',
@@ -58,6 +65,7 @@ const EXPECTED_SKILLS = {
     'checklists/03-technical-design-review.md',
     'checklists/05-development.md',
     'checklists/05-development-review.md',
+    'checklists/06-testing.md',
   ],
 };
 
@@ -67,6 +75,7 @@ const EXPECTED_COMMANDS = {
   'snail-requirement': 'requirement-analysis',
   'snail-design': 'technical-design',
   'snail-develop': 'development',
+  'snail-test': 'testing',
   'snail-review': 'gate-review',
 };
 
@@ -323,6 +332,59 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
       }
     }
 
+    if (skillName === 'testing') {
+      for (const keyword of [
+        '测试',
+        '02 需求分析',
+        '03 技术方案',
+        '05 代码',
+        '输入准入',
+        '标准模式',
+        '轻量模式',
+        '需求实现核对',
+        '业务流转与代码缺陷',
+        '并发 / 压力测试',
+        '业务闭环',
+        '仅产出测试用例',
+        '测试用例已交付（待人工执行）',
+        '授权 AI 执行',
+        '授权 AI 执行',
+        '账号密码',
+        '不得写入测试文档',
+        '争议点',
+        '对话确认',
+        '会话提问',
+        '选项',
+        '用户自己输入',
+        '不得代答',
+        '6 测试',
+        'checklist.md',
+        'templates/测试用例.md',
+        '2.5 测试用例 / 测试结果',
+        '测试用例',
+        'FR → UC → TC',
+        '8.4',
+        '不适用',
+        '缺陷',
+        '退回 05',
+        '人 + AI',
+        '最终确认',
+        '本次测试是否完成',
+        '弹出确认',
+        '未完成',
+        '测试闭环',
+        '07',
+        '父 / 子多文档',
+        '05 代码即产出物、不产出任何文档',
+        '不得要求 05 补写文档',
+        '第 9 节',
+        'S5 预核对',
+        '4.4 统计与表实际行一致',
+      ]) {
+        assert.ok(skill.includes(keyword), `testing 技能缺少要求：${keyword}`);
+      }
+    }
+
     if (skillName === 'gate-review') {
       for (const keyword of [
         '独立新会话',
@@ -497,6 +559,47 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '未完成',
       ]) {
         assert.ok(command.includes(keyword), `snail-develop 命令缺少要求：${keyword}`);
+      }
+    }
+    if (commandName === 'snail-test') {
+      for (const keyword of [
+        '测试',
+        '输入准入',
+        '02 需求分析',
+        '03 技术方案',
+        '05 代码',
+        '仅产出测试用例',
+        '测试用例已交付（待人工执行）',
+        '授权 AI 执行',
+        '需求实现核对',
+        '业务流转与代码缺陷',
+        '并发 / 压力测试',
+        '业务闭环',
+        '业务是否正常闭环',
+        '争议点',
+        '对话确认',
+        '会话提问',
+        '用户自己输入',
+        '账号密码',
+        '不得写入',
+        '06-testing',
+        '2.5 测试用例 / 测试结果',
+        'FR → UC → TC',
+        '8.4',
+        '不适用',
+        '缺陷',
+        '退回 05',
+        '最终确认',
+        '本次测试是否完成',
+        '弹出确认',
+        '未完成',
+        '父 / 子测试文档',
+        '05 无文档',
+        '第 9 节',
+        '优先级',
+        '待审核',
+      ]) {
+        assert.ok(command.includes(keyword), `snail-test 命令缺少要求：${keyword}`);
       }
     }
     if (commandName === 'snail-review') {

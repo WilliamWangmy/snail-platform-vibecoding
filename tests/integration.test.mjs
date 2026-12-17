@@ -272,6 +272,110 @@ test('05 代码开发内容随集成包分发', () => {
   assert.ok(index.includes('代码即产出物，不产出文档'), '索引模板未说明 05 不产出文档');
 });
 
+test('06 测试内容随集成包分发', () => {
+  const chainDir = join(bundleDir, 'chains', '06-testing');
+  assert.ok(existsSync(join(chainDir, 'README.md')), '缺少 06 测试链路文档');
+  assert.ok(existsSync(join(chainDir, 'checklist.md')), '缺少 06 测试门禁清单');
+  assert.ok(existsSync(join(chainDir, 'templates', '测试用例.md')), '缺少 06 测试用例模板');
+
+  const chain = readFileSync(join(chainDir, 'README.md'), 'utf8');
+  for (const keyword of [
+    '06-testing/',
+    'docs/snail-vibecoding/README.md',
+    '不得写入 `.snail-vibecoding/`',
+    '标准模式',
+    '轻量模式',
+    '输入准入',
+    '需求实现核对',
+    '业务流转与代码缺陷',
+    '业务闭环',
+    '并发 / 压力测试',
+    '压力测试',
+    '指标',
+    '仅产出测试用例',
+    '测试用例已交付（待人工执行）',
+    '授权 AI 执行',
+    '账号密码',
+    '不得写入',
+    '争议点',
+    '对话式确认',
+    '会话提问',
+    '选项',
+    '用户自己输入',
+    '缺陷',
+    '退回 05',
+    'S0',
+    'S5',
+    'S6',
+    '本次测试是否完成',
+    '弹出确认',
+    '未完成',
+    '测试闭环',
+    '2.5 测试用例 / 测试结果',
+    'templates/测试用例.md',
+    'checklist.md',
+    '父 / 子需求与多文档规则',
+    '05 代码产出物输入口径（05 无文档）',
+    '不得要求 05 补写文档',
+    '第 9 节',
+    'S5 第 10 项预核对与 S6 最终确认分离',
+  ]) {
+    assert.ok(chain.includes(keyword), `06 链路缺少：${keyword}`);
+  }
+
+  const template = readFileSync(join(chainDir, 'templates', '测试用例.md'), 'utf8');
+  for (const keyword of [
+    '文档元信息',
+    '需求粒度',
+    '父 / 子测试文档',
+    '测试依据与范围',
+    '测试策略与执行模式',
+    '测试环境、测试数据与授权范围',
+    '需求实现核对用例',
+    '业务流转与代码缺陷用例',
+    '并发 / 压力测试用例',
+    '用例覆盖对照',
+    'FR / UC 覆盖对照',
+    '测试执行记录与结果',
+    '缺陷清单与退回处理',
+    '需求闭环结论与遗留条件',
+    '关联测试文档与追溯',
+    '12.1 对话确认记录',
+    '12.2 审核项目与逐项确认',
+    '12.3 人最终确认',
+    '本次测试是否完成',
+    '未完成内容与返工记录',
+    '测试用例已交付（待人工执行）',
+    '授权 AI 执行',
+    '不得写入本文档',
+    '优先级',
+    'S5 预核对',
+  ]) {
+    assert.ok(template.includes(keyword), `06 模板缺少：${keyword}`);
+  }
+
+  const checklist = readFileSync(join(chainDir, 'checklist.md'), 'utf8');
+  for (const keyword of [
+    '输入准入',
+    '执行模式与授权范围',
+    '需求实现核对',
+    '业务流转与业务闭环',
+    '代码缺陷与异常边界',
+    '并发 / 压力测试',
+    '用例可执行性与覆盖对照',
+    '争议点对话确认',
+    '执行真实性与缺陷处置',
+    '下游准入',
+    '测试用例已交付（待人工执行）',
+    '本次测试是否完成',
+  ]) {
+    assert.ok(checklist.includes(keyword), `06 门禁清单缺少：${keyword}`);
+  }
+
+  const index = readFileSync(join(bundleDir, 'templates', '00-索引.md'), 'utf8');
+  assert.ok(index.includes('2.5 测试用例 / 测试结果'), '索引模板缺少 2.5 测试用例 / 测试结果表');
+});
+
 test('08 审核链路内容随集成包分发', () => {
   const chainDir = join(bundleDir, 'chains', '08-review');
   assert.ok(existsSync(join(chainDir, 'README.md')), '缺少 08 审核链路文档');
@@ -325,7 +429,7 @@ test('08 审核链路内容随集成包分发', () => {
   assert.ok(template.includes('对话确认记录'), '08 模板缺少对话确认记录');
   assert.ok(template.includes('被审对象类型'), '08 模板缺少被审对象类型');
   assert.ok(template.includes('代码任务'), '08 模板缺少代码任务字段');
-  assert.ok(template.includes('05 链路内确认摘要'), '08 模板缺少 05 链路内确认摘要');
+  assert.ok(template.includes('05 链路内确认结果'), '08 模板缺少 05 链路内确认结果');
   assert.ok(template.includes('checklist-code-development.md'), '08 模板缺少代码开发审核专项清单说明');
   assert.ok(!/\|\s*-{3,}\s*\|/.test(template), '08 模板不应使用表格');
 

@@ -21,15 +21,19 @@
  *   │   ├── development/             <- 05 代码开发
  *   │   │   ├── SKILL.md
  *   │   │   └── references/           <- 红线、链路说明、门禁清单（不产出文档）
+ *   │   ├── testing/                 <- 06 测试
+ *   │   │   ├── SKILL.md
+ *   │   │   └── references/           <- 红线、链路说明、门禁清单、产出物模板
  *   │   └── gate-review/             <- 08 审核
  *   │       ├── SKILL.md
- *   │       └── references/           <- 红线、链路说明、通用清单、审核记录模板、01/02/03 专属清单、03 技术方案审核专项清单
+ *   │       └── references/           <- 红线、链路说明、通用清单、审核记录模板、01/02/03/05/06 专属清单、03 技术方案审核专项清单、05 代码开发审核专项清单
  *   ├── commands/
  *   │   ├── snail-onboarding.md
  *   │   ├── snail-module.md
  *   │   ├── snail-requirement.md
  *   │   ├── snail-design.md
  *   │   ├── snail-develop.md
+ *   │   ├── snail-test.md
  *   │   └── snail-review.md
  *   └── README.md
  */
@@ -42,7 +46,7 @@ const repoRoot = resolve(adapterRoot, '..', '..');
 
 const PLUGIN_NAME = 'snail-vibecoding';
 const PLUGIN_DESCRIPTION =
-  '人机协同研发平台：五条红线、独立链路工作流与产出物模板，提供项目概览、模块/业务功能熟悉、需求分析、技术方案设计、代码开发与独立审核（文档与代码）。';
+  '人机协同研发平台：五条红线、独立链路工作流与产出物模板，提供项目概览、模块/业务功能熟悉、需求分析、技术方案设计、代码开发、测试与独立审核（文档与代码）。';
 
 /**
  * 技能定义：每个技能独立目录，references 全部来自 core/（唯一事实源）。
@@ -113,6 +117,19 @@ const SKILLS = [
     ],
   },
   {
+    name: 'testing',
+    description:
+      '按 snail-vibecoding 测试链路为指定需求设计并执行测试：以 02 需求分析、03 技术方案（父 / 子多文档逐份校验）与 05 代码产出物（代码即产出物、无 05 文档；按代码范围 + 05 会话交付说明 + 08 审核记录如要求）为输入（轻量模式可用 02 或人确认的验收标准 + 05 轻量需求会话确认），先校验准入与版本 / commit / 工作区锚定，再展开三类测试用例——需求实现核对（需求 ↔ 技术方案 ↔ 代码行为）、业务流转与代码缺陷（bug、业务流转正常、业务闭环）、并发 / 压力测试（有并发 / 性能要求时必测，指标缺失须请人确认；三类均含优先级与统计一致）；支持父 / 子测试文档（父文档共享 / 跨端 / 汇总与关联追溯，子文档覆盖各自 FR / UC 并独立完成审核确认，分别登记索引 2.5）；支持「仅产出测试用例（人自行执行，用例经确认交付即 06 完成）」与「授权 AI 执行（人提供环境 / 账号密码 / 操作边界后按用例执行并记录真实结果、缺陷与回归）」两种模式；编写与执行中的争议点以对话方式请人确认；S2 成文登记索引待审核、S6 确认后更新最终状态，产出 06-testing 文档（12 节含第 9 节关联测试文档与追溯）。当用户要求编写测试用例、执行测试、验证需求实现或准备 07 交付时使用。',
+    template: 'SKILL-testing.md',
+    references: [
+      { from: 'rules/red-lines.md', to: 'red-lines.md' },
+      { from: 'chains/06-testing/README.md', to: 'chain-readme.md' },
+      { from: 'chains/06-testing/checklist.md', to: 'checklist.md' },
+      { from: 'chains/06-testing/templates/测试用例.md', to: 'templates/测试用例.md' },
+      { from: 'templates/00-索引.md', to: 'templates/00-索引.md' },
+    ],
+  },
+  {
     name: 'gate-review',
     description:
       '按 snail-vibecoding 审核链路对上游产出物（文档或 05 代码开发代码变更）执行人 + AI 独立审核：必须站在下一个链路（下游）视角（03 技术方案审核站在 04/05 全栈技术开发视角，05 代码开发审核站在 06 测试视角，按业务 / 质量 / 安全三个核心维度），结合项目源码、配置、官方文档、需求方案、代码 diff、测试与业务，按所属链路专属清单、专项清单、下一个链路视角与 08 通用清单在独立新会话中逐项核查，无法判定或发现问题时对话式向人提供选项/思路，产出审核记录；文档审核在人最终确认通过后反向更新输入文档，代码开发审核不修改代码 / 文档、不覆盖 05 链路内确认，人确认通过后更新审核记录并登记索引 2.3。当用户要求审核已产出文档、审核代码变更、复核门禁或准备下游输入时使用。',
@@ -130,6 +147,7 @@ const SKILLS = [
       { from: 'chains/08-review/checklist-technical-design.md', to: 'checklists/03-technical-design-review.md' },
       { from: 'chains/05-development/checklist.md', to: 'checklists/05-development.md' },
       { from: 'chains/08-review/checklist-code-development.md', to: 'checklists/05-development-review.md' },
+      { from: 'chains/06-testing/checklist.md', to: 'checklists/06-testing.md' },
     ],
   },
 ];
@@ -141,6 +159,7 @@ const COMMANDS = [
   { file: 'snail-requirement.md', template: 'command-requirement.md', skill: 'requirement-analysis' },
   { file: 'snail-design.md', template: 'command-design.md', skill: 'technical-design' },
   { file: 'snail-develop.md', template: 'command-develop.md', skill: 'development' },
+  { file: 'snail-test.md', template: 'command-test.md', skill: 'testing' },
   { file: 'snail-review.md', template: 'command-review.md', skill: 'gate-review' },
 ];
 
