@@ -53,13 +53,13 @@ dist/plugins/deepseek-harness/
 
 | `core/` 内容 / 模板 | 插件产物 |
 | --- | --- |
-| `rules/red-lines.md` | 九个技能的 `references/red-lines.md` |
+| `rules/red-lines.md` | 十个技能的 `references/red-lines.md` |
 | `chains/<链路>/README.md`（01 含 module-onboarding.md） | 对应技能的 `references/chain-readme.md` |
 | `chains/<链路>/checklist*.md` | 对应技能的 `references/checklist.md` |
 | `chains/<链路>/templates/*` | 对应技能的 `references/templates/*`（05 无模板） |
 | `chains/08-review/checklist-*.md` | `gate-review/references/checklists/*` |
 | `templates/00-索引.md` | 产出文档类技能的 `references/templates/00-索引.md` |
-| `core/skills/<链路>/*.md` | 九个技能的定义（名称 / 描述 / 引用映射 / 正文），由 `adapters/_shared/content.mjs` 渲染为九个技能的 `SKILL.md` |
+| `core/skills/<链路>/*.md` | 十个技能的定义（名称 / 描述 / 引用映射 / 正文），由 `adapters/_shared/content.mjs` 渲染为十个技能的 `SKILL.md` |
 | `adapters/deepseek-harness/templates/index.js` | 插件入口 `index.js`（技能提供者，自包含、仅 Node 内置模块） |
 | `adapters/deepseek-harness/templates/icon.svg` | `icon.svg` |
 | `adapters/deepseek-harness/templates/locale-en.json` / `locale-zh.json` | `locale/en.json` / `locale/zh.json` |
@@ -71,7 +71,7 @@ dist/plugins/deepseek-harness/
 
 1. `npm run build:plugin`
 2. **Deepseek Harness 桌面端（推荐）**：打开 Deepseek Harness 桌面端 → **Plugins → Add plugin** → 选择 `<本仓库>/dist/plugins/deepseek-harness/snail-vibecoding` → 确认插件已启用；
-3. 新开会话，在 `/` 面板确认 9 个技能；输入 `/requirement-analysis REQ-20261214-01 订单导出` 或要求“按需求分析链路分析需求”；
+3. 新开会话，在 `/` 面板确认 10 个技能；输入 `/requirement-analysis REQ-20261214-01 订单导出` 或要求“按需求分析链路分析需求”；
 4. 不使用插件时，也可把 `snail-vibecoding/skills/*` 拷贝到目标项目 `.agents/skills/`、`.dsh/skills/` 或用户级 `~/.agents/skills/` / `~/.dsh/skills/` 使用（同一技能只保留一份，不要多处同名）；
 5. 行为验收按 [验收指南](../../docs/01-集成与插件生效验收.md) 中的五条红线用例执行。
 
@@ -83,7 +83,7 @@ dist/plugins/deepseek-harness/
 - `cordis.patch.yml` 含 `- insert:` 且行 `id` / `name` 均为 `snail-vibecoding`；
 - 入口 `index.js` 导出 `apply` / `inject = ['skills']`、调用 `registerProvider`、不导入 `@deepseek-ai/*`；
 - `locale/en.json`、`locale/zh.json` 含 `meta.title` / `meta.description`，`icon.svg` 存在；
-- 9 个技能目录与 `SKILL.md` frontmatter、`references/` 齐全，红线完整，产物不含本机绝对路径；
+- 10 个技能目录与 `SKILL.md` frontmatter、`references/` 齐全，红线完整，产物不含本机绝对路径；
 - 功能测试：以模拟 Cordis `ctx` 调用 `apply`，验证 provider 返回 9 个候选（`source: bundled`、`rank: 600`、`resourceBase` / `locator` / `path` 合法），且 `get()` 能返回去掉 frontmatter 的技能正文。
 
 真实桌面端安装与运行仍属人工步骤，验证状态记为：

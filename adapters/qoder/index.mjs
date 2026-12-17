@@ -52,8 +52,26 @@ export async function build({ coreDir, outDir, log }) {
   writeFileSync(join(manifestDir, 'plugin.json'), `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
   log(`manifest：${PLUGIN_NAME}@${version}`);
 
-  // 2. 技能：约定目录 skills/<name>/SKILL.md + references/
-  writeSkills({ coreDir, pluginDir, skillsDir: 'skills', version, log });
+  // 2. 技能：约定目录 skills/<name>/SKILL.md + references/；pipeline 附带 Qoder CN 宿主能力映射
+  writeSkills({
+    coreDir,
+    pluginDir,
+    skillsDir: 'skills',
+    version,
+    log,
+    extraFiles: [
+      {
+        skill: 'pipeline',
+        from: join(adapterRoot, 'templates', 'host-profile.md'),
+        to: 'host-profile.md',
+      },
+      {
+        skill: 'pipeline',
+        from: join(adapterRoot, 'templates', 'qoder-agents'),
+        to: 'qoder-agents',
+      },
+    ],
+  });
 
   // 3. 命令：Qoder 格式（仅 description frontmatter，无 $ARGUMENTS）
   writeCommands({ coreDir, pluginDir, mode: 'qoder', version, log });

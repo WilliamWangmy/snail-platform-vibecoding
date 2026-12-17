@@ -36,6 +36,7 @@ Codex 桌面端通过本地 marketplace 发现并安装插件（插件安装源�
 
 Codex 通过 `description` 自动匹配技能，也可在输入框输入 `$skill-name` 显式调用，或使用 `/skills` 浏览。插件安装后的技能可能以 `snail-vibecoding:<skill-name>` 命名空间呈现，具体以 `/skills` 面板显示为准；直接拷贝到 `.agents/skills/` 时使用裸技能名：
 
+- **完整研发串行流水线**：`$pipeline <需求描述或需求编号>`，或自然语言输入“按 snail-vibecoding pipeline 技能执行完整研发串行流水线”；提示词会显式要求派生子 Agent；宿主工具映射、版本实测要求与 L3 降级说明见 `pipeline` 技能 `references/host-profile.md`；
 - 熟悉整个项目：`$project-onboarding 整个项目`；
 - 熟悉模块 / 业务功能：`$module-onboarding auth`；
 - 分析需求：`$requirement-analysis REQ-20261214-01 订单导出`；

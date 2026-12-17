@@ -77,8 +77,21 @@ export async function build({ coreDir, outDir, log }) {
   );
   log(`manifest：${PLUGIN_NAME}@${version}`);
 
-  // 3. 技能：插件根 skills/<name>/SKILL.md + references/
-  writeSkills({ coreDir, pluginDir, skillsDir: 'skills', version, log });
+  // 3. 技能：插件根 skills/<name>/SKILL.md + references/；pipeline 附带 Codex 宿主能力映射
+  writeSkills({
+    coreDir,
+    pluginDir,
+    skillsDir: 'skills',
+    version,
+    log,
+    extraFiles: [
+      {
+        skill: 'pipeline',
+        from: join(adapterRoot, 'templates', 'host-profile.md'),
+        to: 'host-profile.md',
+      },
+    ],
+  });
 
   // 4. 项目级 / 仓库级 marketplace（source.path 相对仓库根 dist/plugins/codex）
   const repositoryMarketplace = {

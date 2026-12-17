@@ -8,6 +8,7 @@
 ### 使用方式
 
 1. 在 ZCode 中安装本插件；
+1. **完整研发串行流水线（推荐入口）**：输入 `/snail-pipeline <需求描述或需求编号>`，人只输入需求与做决策 / 阶段验收，总控 Agent 自动按 02 → 08 需求分析审核 → 03 → 08 技术方案审核 → 05 → 08 代码开发审核 → 06 → 07 编排独立阶段 / 评审 Agent（支持 `resume / status / next / rework <需求编号>`）；能力映射见 `pipeline` 技能的 `references/host-profile.md`；
 2. 熟悉整个项目：输入 `/snail-onboarding 整个项目`，或要求"按项目熟悉链路熟悉项目"；
 3. 熟悉单个模块 / 业务功能：输入 `/snail-module auth`，或要求"梳理熟悉一下 auth 功能模块"；
 4. 分析需求：输入 `/snail-requirement REQ-20261214-01 订单导出`，或要求"分析一下订单导出需求"；

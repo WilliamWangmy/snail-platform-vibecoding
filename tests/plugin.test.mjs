@@ -96,6 +96,17 @@ const EXPECTED_SKILLS = {
     'checklists/07-delivery.md',
     'checklists/07-delivery-review.md',
   ],
+  pipeline: [
+    'red-lines.md',
+    'parallel-agents.md',
+    'pipeline.md',
+    'checklist.md',
+    'templates/交接卡.md',
+    'templates/阶段任务卡.md',
+    'templates/评审任务卡.md',
+    'templates/返工任务卡.md',
+    'templates/人工门禁提问卡.md',
+  ],
 };
 
 const EXPECTED_COMMANDS = {
@@ -108,6 +119,7 @@ const EXPECTED_COMMANDS = {
   'snail-test': 'testing',
   'snail-deliver': 'delivery',
   'snail-review': 'gate-review',
+  'snail-pipeline': 'pipeline',
 };
 
 function readNormalized(path) {
@@ -149,7 +161,7 @@ function assertSkillBundle(skillsRoot, label) {
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
     .sort();
-  assert.deepEqual(actualSkills, Object.keys(EXPECTED_SKILLS).sort(), `${label} 九个技能不完整`);
+  assert.deepEqual(actualSkills, Object.keys(EXPECTED_SKILLS).sort(), `${label} 十个技能不完整`);
 
   for (const [skillName, references] of Object.entries(EXPECTED_SKILLS)) {
     const skillDir = join(skillsRoot, skillName);
@@ -166,6 +178,13 @@ function assertSkillBundle(skillsRoot, label) {
       assert.ok(
         existsSync(join(skillDir, 'references', ref)),
         `${label} ${skillName} 技能引用缺失：references/${ref}`,
+      );
+    }
+
+    if (skillName === 'pipeline') {
+      assert.ok(
+        existsSync(join(skillDir, 'references', 'host-profile.md')),
+        `${label} pipeline 技能缺少本工具 host-profile.md`,
       );
     }
 
@@ -1028,7 +1047,7 @@ test('Deepseek Harness 本地目录插件产物结构符合官方 bundle 规范'
   assertNoAbsolutePaths(outDir, root);
 });
 
-test('Deepseek Harness 本地插件入口可注册并提供 9 个技能', async (t) => {
+test('Deepseek Harness 本地插件入口可注册并提供 10 个技能', async (t) => {
   if (!implementedAdapters().includes('deepseek-harness')) {
     t.skip('Deepseek Harness 适配器未实现');
     return;
@@ -1061,7 +1080,7 @@ test('Deepseek Harness 本地插件入口可注册并提供 9 个技能', async 
   assert.equal(typeof provider.get, 'function');
 
   const candidates = await provider.list({});
-  assert.equal(candidates.length, 9, '插件应提供 9 个技能');
+  assert.equal(candidates.length, 10, '插件应提供 10 个技能');
   assert.deepEqual(
     candidates.map((candidate) => candidate.name).sort(),
     Object.keys(EXPECTED_SKILLS).sort(),
@@ -1141,6 +1160,20 @@ test('Qoder 插件 manifest、技能与命令符合官方插件规范', (t) => {
   assert.ok(manifest.description, 'Qoder manifest 缺少 description');
 
   assertSkillBundle(join(pluginDir, 'skills'), 'Qoder');
+  for (const file of [
+    'pipeline-leader.md',
+    'stage-02.md',
+    'stage-03.md',
+    'stage-05.md',
+    'stage-06.md',
+    'stage-07.md',
+    'review-08.md',
+  ]) {
+    assert.ok(
+      existsSync(join(pluginDir, 'skills', 'pipeline', 'references', 'qoder-agents', file)),
+      `Qoder 插件缺少智能体模板：skills/pipeline/references/qoder-agents/${file}`,
+    );
+  }
   assertReadmeListsComponents(join(pluginDir, 'README.md'), 'Qoder', { includeCommands: true });
 
   for (const [commandName, skillName] of Object.entries(EXPECTED_COMMANDS)) {
@@ -1410,6 +1443,7 @@ test('core/skills 是技能与命令的唯一事实源，四个适配器产物�
     ['06-testing', 'skill.md', 'testing'],
     ['07-delivery', 'skill.md', 'delivery'],
     ['08-review', 'skill.md', 'gate-review'],
+    ['pipeline', 'skill.md', 'pipeline'],
   ];
   const adapterSkillRoots = {
     zcode: join(pluginsOutRoot, 'zcode', 'snail-vibecoding', 'skills'),
@@ -1435,7 +1469,7 @@ test('core/skills 是技能与命令的唯一事实源，四个适配器产物�
   const commandFiles = readdirSync(join(root, 'core', 'skills', 'commands'))
     .filter((name) => name.endsWith('.md'))
     .sort();
-  assert.equal(commandFiles.length, 9, 'core/skills/commands 应有 9 个命令模板');
+  assert.equal(commandFiles.length, 10, 'core/skills/commands 应有 10 个命令模板');
   for (const file of commandFiles) {
     const core = splitFrontmatter(readFileSync(join(root, 'core', 'skills', 'commands', file), 'utf8'));
     const skillName = core.frontmatter.match(/^skill: (.+)$/m)?.[1];

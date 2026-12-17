@@ -24,7 +24,7 @@ const coreDir = join(rootDir, 'core');
 const outRoot = join(rootDir, 'dist', 'integration');
 const outDir = join(outRoot, '.snail-vibecoding');
 
-const CONTENT_DIRS = ['rules', 'chains', 'skills', 'templates'];
+const CONTENT_DIRS = ['rules', 'chains', 'pipelines', 'skills', 'templates'];
 
 const ENTRY_README = `# .snail-vibecoding
 
@@ -33,7 +33,7 @@ const ENTRY_README = `# .snail-vibecoding
 
 ## 这是什么
 
-人机协同研发平台的项目内集成包：包含常驻规则、八条环节定义、AI 技能与产出物模板。
+人机协同研发平台的项目内集成包：包含常驻规则、八条环节定义、流水线编排协议、AI 技能与产出物模板。
 
 ## 如何被 AI 加载
 
@@ -45,19 +45,23 @@ const ENTRY_README = `# .snail-vibecoding
 执行任何开发任务前，先阅读 \`.snail-vibecoding/README.md\`，并遵守：
 1. \`rules/red-lines.md\` 的五条红线（强制）；
 2. \`chains/\` 中当前环节的输入、产出物与门禁要求（各环节独立使用，无需按序执行）；
-3. \`templates/\` 与各环节 \`templates/\` 的产出物模板。
+3. \`pipelines/\` 的完整研发串行流水线协议（人只输入需求、AI 自动编排，人只做审核与决策时遵循）；
+4. \`templates/\` 与各环节 \`templates/\` 的产出物模板。
 \`\`\`
 
 ## 目录
 
 - \`rules/\` —— 角色分工与五条红线
 - \`chains/\` —— 八条环节的独立定义（01-onboarding ~ 08-review）
+- \`pipelines/\` —— 完整研发串行流水线协议与交接卡模板（人只输入需求 → AI 自动编排 → 人只做审核与决策）
 - \`skills/\` —— AI 技能与提示词资产
 - \`templates/\` —— 跨链路通用模板
 
 ## 使用方式
 
-八条环节**独立使用**：按当前任务所属环节阅读对应 \`chains/<环节>/README.md\`，不要求按序走完全部环节；产出物是否交给其他环节使用，由人决定。
+八条环节仍可**独立使用**：按当前任务所属环节阅读对应 \`chains/<环节>/README.md\`，不要求按序走完全部环节；产出物是否交给其他环节使用，由人决定。
+
+需要人只输入需求、由 AI 自动跑完整链路（需求分析 → 需求评审 → 技术方案 → 方案评审 → 编码 → 代码审核 → 测试 → 交付）时，使用流水线模式：总控 Agent 按 \`pipelines/full-rd.md\` 编排独立阶段 / 评审 Agent，人只回答决策题并做阶段验收（详见 \`pipelines/full-rd.md\` 与 \`skills/pipeline/\`）。
 `;
 
 function log(message) {

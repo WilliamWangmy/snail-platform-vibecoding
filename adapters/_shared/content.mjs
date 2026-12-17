@@ -271,7 +271,14 @@ export function renderSkill(skill) {
  * 在 pluginDir 下生成全部技能的 SKILL.md 与 references/。
  * skillsDir 相对 pluginDir（ZCode / Qoder CN / Codex 为 skills，Deepseek Harness 为 skills）。
  */
-export function writeSkills({ coreDir = defaultCoreDir, pluginDir, skillsDir = 'skills', version, log }) {
+export function writeSkills({
+  coreDir = defaultCoreDir,
+  pluginDir,
+  skillsDir = 'skills',
+  version,
+  log,
+  extraFiles = [],
+}) {
   const skills = loadSkills(coreDir);
   for (const skill of skills) {
     const skillDir = join(pluginDir, skillsDir, skill.name);
@@ -284,6 +291,13 @@ export function writeSkills({ coreDir = defaultCoreDir, pluginDir, skillsDir = '
 
     writeFileSync(join(skillDir, 'SKILL.md'), renderSkill(skill, version), 'utf8');
     log?.(`技能：${skill.name}`);
+  }
+
+  // 适配器专属补充文件（如各工具的 pipeline host-profile.md），不进入 core 唯一事实源
+  for (const extra of extraFiles) {
+    const target = join(pluginDir, skillsDir, extra.skill, 'references', extra.to);
+    mkdirSync(dirname(target), { recursive: true });
+    copyRequired(extra.from, target);
   }
 }
 

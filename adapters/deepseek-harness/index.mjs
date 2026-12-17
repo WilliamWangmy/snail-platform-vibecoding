@@ -88,8 +88,21 @@ export async function build({ coreDir, outDir, log }) {
     'utf8',
   );
 
-  // 4. 技能：插件内置 skills/<name>/SKILL.md + references/，由 index.js 注册为技能提供者
-  writeSkills({ coreDir, pluginDir, skillsDir: 'skills', version, log });
+  // 4. 技能：插件内置 skills/<name>/SKILL.md + references/，由 index.js 注册为技能提供者；pipeline 附带 DSH 宿主能力映射
+  writeSkills({
+    coreDir,
+    pluginDir,
+    skillsDir: 'skills',
+    version,
+    log,
+    extraFiles: [
+      {
+        skill: 'pipeline',
+        from: join(templatesRoot, 'host-profile.md'),
+        to: 'host-profile.md',
+      },
+    ],
+  });
 
   // 5. 插件说明（同时作为 DSH 插件详情文档）
   writeFileSync(

@@ -1,6 +1,6 @@
 # core/skills/ —— AI 技能与提示词资产
 
-> 状态：✅ 可用（9 个技能定义 + 9 个命令模板；工具无关格式，唯一事实源）
+> 状态：✅ 可用（10 个技能定义 + 10 个命令模板；工具无关格式，唯一事实源）
 
 存放与工具无关的技能定义与命令提示词模板，按链路组织。各工具适配器（`adapters/*`）通过 `adapters/_shared/content.mjs` 读取本目录的元信息与正文，再渲染为各工具的 `SKILL.md` 与命令格式；**禁止在适配器或集成产物中维护第二份技能副本**。
 
@@ -19,6 +19,7 @@ skills/
 ├── 06-testing/skill.md
 ├── 07-delivery/skill.md
 ├── 08-review/skill.md
+├── pipeline/skill.md                # 完整研发串行流水线总控（L1 / L2 / L3 适配）
 └── commands/
     ├── snail-onboarding.md
     ├── snail-module.md
@@ -28,7 +29,8 @@ skills/
     ├── snail-develop.md
     ├── snail-test.md
     ├── snail-deliver.md
-    └── snail-review.md
+    ├── snail-review.md
+    └── snail-pipeline.md            # 完整研发串行流水线入口
 ```
 
 ## 技能定义格式
@@ -85,6 +87,6 @@ argument-hint: "[参数提示]"
 ## 与构建产物的关系
 
 - `npm run build:integration` 将 `core/skills/` 原样复制到 `.snail-vibecoding/skills/`；
-- `npm run build:plugin` 由 `adapters/_shared/content.mjs` 读取本目录，渲染九个技能的 `SKILL.md` 与命令文件；
+- `npm run build:plugin` 由 `adapters/_shared/content.mjs` 读取本目录，渲染十个技能的 `SKILL.md` 与命令文件；各适配器另为 `pipeline` 技能补充本工具的 `references/host-profile.md`（来自 `adapters/<tool>/templates/host-profile.md`）；
 - `npm run build:github` 基于上述插件产物同步入库的 GitHub 分发目录；
 - 修改本目录后依次执行构建并运行 `npm test` 校验；废弃技能须显式标记并记录替代项，不得静默删除。
