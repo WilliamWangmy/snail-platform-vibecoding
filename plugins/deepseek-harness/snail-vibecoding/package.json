@@ -1,0 +1,27 @@
+{
+  "name": "snail-vibecoding",
+  "version": "0.15.4",
+  "description": "人机协同研发平台：五条红线、独立链路工作流与产出物模板，提供项目概览、模块/业务功能熟悉、需求分析、技术方案设计、需求原型设计、代码开发、测试、交付与独立审核（文档、原型、代码与交付方案）。",
+  "type": "module",
+  "main": "index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "skills",
+    "locale",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

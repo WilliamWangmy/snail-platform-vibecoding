@@ -38,7 +38,7 @@
 ## 输入
 
 - 必需：被审产出物（上游链路产物，可为一个或多个文档，含文档元信息与版本 / 锚定 commit；**或 04 需求原型产出物：原型目录（`index.html` 或 Vue 工程 + 静态 mock 数据）与原型目录内 `README.md`；或 05 代码变更：基线 commit → 目标 commit / diff 范围 / 变更文件 / 模块 / 符号，含未提交工作区变更，并由人在会话中提供 05 会话交付说明（会话内说明，不落文档）；或 07 交付方案：`docs/snail-vibecoding/07-delivery/<需求ID>-<需求名称>.md`（含引用文档清单、适用性判定、两段确认、提交 / MR / 按需部署 / 生产验证 / 回滚记录与执行结果）**）
-- 必需：所属链路定义与专属检查清单（如 01 的 6 / 8 项、02 的 10 项、03 的 10 项、05 的 10 项、07 的 10 项；未定版链路使用 08 通用清单）
+- 必需：所属链路定义与专属检查清单（01 的 6 / 8 项，02 / 03 / 04 / 05 / 06 / 07 各 10 项；08 自身按本链路通用清单）
 - 必需：**下一个链路的定义、目标与所需输入（审核视角）**；例如 02 需求分析审核以 03 技术方案设计为视角，03 技术方案审核以 04 需求原型设计 / 05 代码开发为视角
 - 必需：下一个链路视角所需的依据（按链路准备）：02 需求分析审核需项目技术栈、现有源码 / 配置与业务规则；03 技术方案审核需项目源码、官方文档（框架 / 中间件 / SDK / 平台文档）与需求方案
 - 必需：事实依据（源码 / 配置 / 官方文档 / 需求方案 / 运行输出等，用于核查，不要求写入正文）
@@ -387,7 +387,7 @@
 
 - [`templates/审核记录.md`](templates/审核记录.md)
 - 技术方案审核专项检查清单：[`checklist-technical-design.md`](checklist-technical-design.md)
--需求原型审核专属清单：[`../04-prototype-design/checklist.md`](../04-prototype-design/checklist.md)
+- 需求原型审核专属清单：[`../04-prototype-design/checklist.md`](../04-prototype-design/checklist.md)
 - 代码开发审核专项检查清单：[`checklist-code-development.md`](checklist-code-development.md)
 - 交付审核专项检查清单：[`checklist-delivery.md`](checklist-delivery.md)
 - 交付链路专属清单：[`../07-delivery/checklist.md`](../07-delivery/checklist.md)

@@ -1,8 +1,8 @@
-# {{PLUGIN_NAME}}
+# snail-vibecoding
 
-{{PLUGIN_DESCRIPTION}}
+人机协同研发平台：五条红线、独立链路工作流与产出物模板，提供项目概览、模块/业务功能熟悉、需求分析、技术方案设计、需求原型设计、代码开发、测试、交付与独立审核（文档、原型、代码与交付方案）。
 
-版本：`{{VERSION}}`
+版本：`0.15.4`
 
 ## 组件
 
@@ -13,33 +13,60 @@
 | 技能 | `requirement-analysis` | 需求分析（02）：核对现状、拆解功能/非功能需求与业务规则、按实际需求梳理业务流程与交互过程，在会话中确认阻塞项，产出需求基线与功能用例点 |
 | 技能 | `technical-design` | 技术方案设计（03）：AI 先调研官方文档与成熟开源项目，结合项目技术栈与业务产出含依据清单、质量属性设计与下游交接的技术方案；对话式提问由人拍板，最终由人确认是否完成并回填 02 技术确认 |
 | 技能 | `prototype-design` | 需求原型设计（04）：以 02 需求分析 + 03 技术方案或简单需求描述为输入，按复杂度与选型规则产出单个 HTML（单页、零构建可直接打开）或 Vue 工程（优先沿用项目 Vue 栈，无则 Vue 3 + Vite）；全部使用静态 mock 数据模拟后端（不发起真实网络请求、不接真实后端）；需要用户确认处在会话中以对话方式提供问题 + 2~4 选项 / 思路 + 建议并允许用户输入；完成 10 项审核确认、S6 最终确认并登记索引 2.6 |
-| 技能 | `development` | 代码开发（05）：支持完整 03 技术方案或简单需求描述两种输入，先核对准入与现状并确认实现方案，再按项目编码规范（无规范按通用规范）编码；共享契约改动先全仓检索并形成影响清单交人确认；多语言注释完善精简（每个类 / 方法 / 函数 / 字段）；同域重复逻辑 2 处及以上提取复用；按受影响端验证矩阵真实自测；完成人 + AI 审核确认与最终确认闭环；代码即产出物，不产出文档；项目要求或人指定时可按 08 第三部分独立代码审核 |
+| 技能 | `development` | 代码开发（05）：支持 03 技术方案或简单需求描述两种输入，先核对准入与现状并确认实现方案，再按项目编码规范（无规范按通用规范）编码；共享契约改动先全仓检索并形成影响清单交人确认；多语言注释完善精简（每个类 / 方法 / 函数 / 字段）；同域重复逻辑 2 处及以上提取复用；按受影响端验证矩阵真实自测；完成人 + AI 审核确认与最终确认闭环；代码即产出物，不产出文档；项目要求或人指定时可按 08 第三部分独立代码审核 |
 | 技能 | `testing` | 测试（06）：以 02 需求分析、03 技术方案（支持父 / 子多文档）与 05 代码产出物（代码即产出物、无 05 文档）为输入，展开三类测试用例（需求实现核对、业务流转与代码缺陷、并发 / 压力测试，均含优先级）；支持父 / 子测试文档（父文档汇总共享 / 跨端用例，子文档覆盖各自 FR / UC，各自独立审核确认）；仅产出测试用例（人自行执行，用例交付即 06 完成）或授权 AI 执行（人提供环境 / 账号密码 / 操作边界后按用例执行并记录真实结果、缺陷与回归）；争议点对话确认；产出 06-testing 文档（12 节含第 9 节关联追溯）并登记索引 2.5 |
 | 技能 | `delivery` | 交付（07）：S0 提交前门禁（标准需求 02 需求分析 + 03 技术方案 + 05 代码 + 06 测试用例；简单需求 05 代码 + 06 测试用例，最小交付维度 = 代码 + 测试；必需产出物齐全且全部通过、06 逐项测试 + 整体测试通过、代码 = 已测试 / 已审核代码；不满足输出《交付拦截清单》并停止，不执行 git / 不生成交付方案 / 不登记索引）；门禁通过后 AI 汇总引用 02 / 03 / 05 代码 / 06 测试编写唯一新写交付物《交付方案》（引用文档、变更摘要、适用性判定、按需的执行脚本 / 备份 / 部署环境 / 回滚方案 / 生产验证），人先确认交付方案再确认执行范围（仅提交 / 提交并部署）；按需适用不强制空填（仅提交不要求部署 / 回滚 / 脚本；如需备份先备份、需要脚本且涉及回滚时回滚脚本必备）；提交规范与 MR/PR、默认不自动合并、按需打包 / 部署 / 生产验证 / 回滚、凭据不落盘；S5 10 项人 + AI 审核确认、S6 最终确认并登记索引 2.7 |
 | 技能 | `gate-review` | 审核（08）：站在下一个链路视角（03 技术方案审核站在 04/05 全栈技术开发视角，按事实 / 业务 / 可靠 / 安全 + 流入编码核查；04 需求原型审核站在 05 代码开发视角；05 代码开发审核站在 06 测试视角，按业务 / 质量 / 安全三个核心维度 + 事实与准入 / 06 测试视角与验证 / 流转与放行核查；07 交付审核站在上线 / 验收视角，核查交付方案 / 引用 / 适用性 / 两段确认 / 执行证据 / 生产验证 / 回滚 / 上线可消费），在独立新会话中由人 + AI 审核上游文档、原型、代码变更或交付方案，产出审核记录；文档审核人确认通过后反向更新输入文档，需求原型 / 代码开发 / 交付审核人确认通过后更新审核记录并登记索引 2.3、不修改原型 / 代码 / 交付方案 |
-| 命令 | `/snail-onboarding` | 快捷触发项目概览，参数为熟悉范围 |
-| 命令 | `/snail-module` | 快捷触发模块 / 业务功能熟悉，参数为对象名称 |
-| 命令 | `/snail-requirement` | 快捷触发需求分析，参数为需求 ID 或需求描述 |
-| 命令 | `/snail-design` | 快捷触发技术方案设计，参数为需求 ID 或需求描述 |
-| 命令 | `/snail-prototype` | 快捷触发需求原型设计，参数为需求 ID、02 / 03 文档路径或简单需求描述 |
-| 命令 | `/snail-develop` | 快捷触发代码开发，参数为 03 技术方案文档路径或简单需求描述 |
-| 命令 | `/snail-test` | 快捷触发测试，参数为需求 ID 或测试范围 |
-| 命令 | `/snail-deliver` | 快捷触发交付，参数为需求 ID / 06 测试文档路径 / 05 代码范围；先过提交前门禁并生成《交付方案》，人确认方案后再确认 `仅提交` / `提交并部署` |
-| 命令 | `/snail-review` | 快捷触发审核，参数为被审文档路径、原型目录、代码变更或交付方案；必须在新会话中执行 |
 
-## 使用方式
+## 安装与使用
 
-1. 在 ZCode 中安装本插件；
-2. 熟悉整个项目：输入 `/snail-onboarding 整个项目`，或要求"按项目熟悉链路熟悉项目"；
-3. 熟悉单个模块 / 业务功能：输入 `/snail-module auth`，或要求"梳理熟悉一下 auth 功能模块"；
-4. 分析需求：输入 `/snail-requirement REQ-20261214-01 订单导出`，或要求"分析一下订单导出需求"；
-5. 设计技术方案：输入 `/snail-design REQ-20261214-01 订单导出`，或要求"为订单导出需求写技术方案"；
-6. 设计需求原型：输入 `/snail-prototype REQ-20261214-01 订单导出`（或直接给简单需求描述），或要求"先做一个需求原型"；简单需求 / 单页面用 HTML，复杂页面用 Vue 工程，均用静态 mock 数据模拟后端；需要确认处在会话中对话提问（问题 + 选项 + 允许输入）；产出原型目录（HTML 或 Vue 工程 + 原型 README）；
-7. 实现代码：输入 `/snail-develop docs/snail-vibecoding/03-technical-design/REQ-20261214-01-订单导出.md`（或直接给简单需求描述），或要求"按技术方案实现这个需求"；**代码即产出物，不产出任何文档**；
-8. 编写测试用例 / 执行测试：输入 `/snail-test REQ-20261214-01 订单导出`（或要求"为订单导出需求编写测试用例"）；默认仅产出测试用例由人自行执行，人在会话中明确授权并提供测试环境 / 账号权限 / 操作边界后 AI 才按用例执行测试；
-9. 交付：输入 `/snail-deliver REQ-20261214-01 订单导出`（或要求"交付 / 提交并创建 MR / 部署这个需求"）；先过 S0 提交前门禁（标准需求 02 + 03 + 05 + 06；简单需求 05 + 06），通过后生成《交付方案》由人确认，再确认执行范围 `仅提交` / `提交并部署`；
-10. 审核上游产出物：**新开一个任务/会话**（不得与产出该文档 / 原型 / 代码 / 交付方案的会话相同），输入 `/snail-review docs/snail-vibecoding/02-requirement-analysis/REQ-20261214-01-订单导出.md`、`/snail-review docs/snail-vibecoding/03-technical-design/REQ-20261214-01-订单导出.md`、`/snail-review docs/snail-vibecoding/04-prototype-design/REQ-20261214-01-订单导出/`、`/snail-review docs/snail-vibecoding/06-testing/REQ-20261214-01-订单导出.md`、`/snail-review docs/snail-vibecoding/07-delivery/REQ-20261214-01-订单导出.md` 或 `/snail-review 代码 REQ-20261214-01 <基线 commit..目标 commit>`；
-11. AI 将 01 / 02 / 03 / 04 / 06 / 07 / 08 产出物写入目标项目 `docs/snail-vibecoding/` 下对应环节目录（01-onboarding / 02-requirement-analysis / 03-technical-design / 04-prototype-design / 06-testing / 07-delivery / 08-review），并维护 `docs/snail-vibecoding/README.md` 索引；04 产出为单个 HTML 或 Vue 工程 + 静态 mock 数据 + 原型目录 `README.md`；05 代码开发只变更目标项目源码，不产出文档、不更新索引（代码开发审核记录由 08 写入 08-review 并登记索引 2.3）；07 产出为交付方案 `07-delivery/<需求ID>-<需求名称>.md`（引用 02 / 03 / 05 代码 / 06 测试，含交付方案与执行记录）并登记索引 2.7。
+### 产物结构
+
+```text
+dist/plugins/codex/
+├── .agents/plugins/marketplace.json      # 项目级 marketplace（source: ./plugins/snail-vibecoding）
+├── marketplace-personal.json             # 个人级 marketplace 模板（source: ./.codex/plugins/snail-vibecoding）
+├── plugins/
+│   └── snail-vibecoding/                 # 插件目录（plugin.json + .codex-plugin/plugin.json + skills/ + README.md）
+└── README.md
+```
+
+### Codex 桌面端安装
+
+Codex 桌面端通过本地 marketplace 发现并安装插件（插件安装源只来自已配置的 marketplace，不支持直接把单个插件目录作为安装源）：
+
+#### 方式 A：项目级 marketplace（推荐）
+
+1. `npm run build:plugin`，确认 `dist/plugins/codex/` 已生成；
+2. 把 `dist/plugins/codex/.agents/` 与 `dist/plugins/codex/plugins/` 拷贝到目标项目根目录（得到 `<目标项目>/.agents/plugins/marketplace.json` 与 `<目标项目>/plugins/snail-vibecoding/`）；
+3. 若目标项目已有 `.agents/plugins/marketplace.json`，把 `snail-platform` 市场中的 `snail-vibecoding` 条目合并进去，不要覆盖其他插件条目；
+4. 在 Codex 桌面端打开该目标项目，重启应用或新开会话；
+5. 打开 **Plugins**，选择 marketplace `snail-platform`，安装并启用 `snail-vibecoding`。
+
+#### 方式 B：个人级 marketplace（所有项目生效）
+
+1. 把 `dist/plugins/codex/plugins/snail-vibecoding/` 拷贝到 `%USERPROFILE%\.codex\plugins\snail-vibecoding\`（macOS / Linux：`~/.codex/plugins/snail-vibecoding/`）；
+2. 把 `dist/plugins/codex/marketplace-personal.json` 复制为 `%USERPROFILE%\.agents\plugins\marketplace.json`（macOS / Linux：`~/.agents/plugins/marketplace.json`）；若文件已存在，只合并 `snail-vibecoding` 条目，不要覆盖其他条目；
+3. 重启 Codex 桌面端；
+4. 打开 **Plugins**，选择 marketplace `snail-platform`，安装并启用 `snail-vibecoding`。
+
+#### 方式 C：仅手动拷贝技能（备用）
+
+不使用 marketplace 时，可把 `plugins/snail-vibecoding/skills/*` 拷贝到 `<目标项目>/.agents/skills/`（项目级）或 `~/.agents/skills/`（用户级），新开会话后按技能名调用。
+
+### 使用方式
+
+Codex 通过 `description` 自动匹配技能，也可在输入框输入 `$skill-name` 显式调用，或使用 `/skills` 浏览。插件安装后的技能可能以 `snail-vibecoding:<skill-name>` 命名空间呈现，具体以 `/skills` 面板显示为准；直接拷贝到 `.agents/skills/` 时使用裸技能名：
+
+- 熟悉整个项目：`$project-onboarding 整个项目`；
+- 熟悉模块 / 业务功能：`$module-onboarding auth`；
+- 分析需求：`$requirement-analysis REQ-20261214-01 订单导出`；
+- 设计技术方案：`$technical-design REQ-20261214-01 订单导出`；
+- 设计需求原型：`$prototype-design REQ-20261214-01 订单导出`；
+- 实现代码：`$development docs/snail-vibecoding/03-technical-design/REQ-20261214-01-订单导出.md`；
+- 编写测试用例 / 执行测试：`$testing REQ-20261214-01 订单导出`；
+- 交付：`$delivery REQ-20261214-01 订单导出`；
+- 审核上游产出物：**新开会话**，输入 `$gate-review docs/snail-vibecoding/02-requirement-analysis/REQ-20261214-01-订单导出.md` 或 `$gate-review 代码 REQ-20261214-01 <基线 commit..目标 commit>`。
 
 ## 硬性约束
 
@@ -56,4 +83,4 @@
 - 07 交付必须先过提交前门禁再生成交付方案并完成两段确认；未通过门禁或未确认前不得提交 git / 部署，不得伪造执行 / 验证结果或代填人确认；交付方案之外不复制 / 改写上游文档。
 - 门禁清单未通过前，不得声称链路完成。
 
-> 本插件由 snail-platform-vibecoding 的 `adapters/zcode` 从 `core/` 内容自动生成，请勿手工修改生成产物。
+> 本产物由 snail-platform-vibecoding 的 `adapters/codex` 从 `core/` 内容自动生成，请勿手工修改生成产物。

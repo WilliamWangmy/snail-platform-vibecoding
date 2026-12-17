@@ -158,9 +158,16 @@ dist/plugins/zcode/snail-vibecoding/
 | `chains/07-delivery/checklist.md` | `gate-review/references/checklists/07-delivery.md` |
 | `chains/08-review/checklist-delivery.md` | `gate-review/references/checklists/07-delivery-review.md` |
 | `templates/00-索引.md` | 八个产出文档 / 原型 / 交付技能的 `references/templates/00-索引.md` |
-| `adapters/zcode/templates/*` | 九个 `SKILL.md`、九个命令、插件 README |
+| `adapters/_shared/content.mjs` | 九个技能的引用清单与描述（与 Deepseek Harness / Qoder CN / Codex 适配器共享） |
+| `adapters/_shared/templates/skills/*` | 九个 `SKILL.md` |
+| `adapters/_shared/templates/commands/*` | 九个 `commands/snail-*.md` |
+| `adapters/_shared/templates/plugin-readme.md` + `adapters/zcode/templates/plugin-readme-usage.md` | 插件 `README.md`（公共约束与 ZCode 安装 / 使用说明） |
 
 ## 本地安装（验证用）
+
+> ZCode 的本地目录插件方式是**本地目录 marketplace**：`marketplace.json` 的 `source` 指向本地插件目录，在 ZCode 中添加该 marketplace 目录后安装（官方 `plugin-creator` 本地测试同款流程）；本仓库根 `marketplace.json` 的 `source` 指向入库分发目录 `plugins/zcode/snail-vibecoding/`，既可粘贴仓库根目录（本地）也可直接添加 GitHub 仓库 `WilliamWangmy/snail-platform-vibecoding`（GitHub 安装，见 [GitHub 安装指南](../../docs/03-GitHub安装指南.md)）。该方式已由用户验证支持。
+>
+> 完整安装步骤（本地 marketplace 添加、验证、更新与卸载）见 [平台插件安装指南](../../docs/02-平台插件安装指南.md)。
 
 1. `npm run build:plugin`
 2. 打开 ZCode → **Plugin Marketplace → Add → Add Plugin Marketplace**
@@ -186,5 +193,6 @@ dist/plugins/zcode/snail-vibecoding/
 ## 注意
 
 - 插件目录名必须与 manifest `name` 一致，因此产物位于 `outDir/snail-vibecoding/`。
+- 技能入口模板、命令模板与内容定义已提取到 `adapters/_shared/`，与其他工具适配器共用；本目录 `templates/` 只保留 ZCode 专属的安装 / 使用说明片段。
 - 插件版本取自仓库 `package.json` 的 `version`，并同步到 `marketplace.json`；内容变更后需按根 README「版本号迭代规则」提升版本号（同一链路重复修改递增第三位，如 `0.11.0 → 0.11.1`；链路迭代递增第二位，如 `0.12.0`；项目版本迭代递增第一位），ZCode 才会将其识别为可更新版本。
-- 插件内容全部来自 `core/` 或本适配器模板，禁止手工修改生成产物。
+- 插件内容全部来自 `core/` 与 `adapters/_shared/`，禁止手工修改生成产物。

@@ -4,6 +4,7 @@
  *
  * 机制：
  * - 扫描 adapters/<tool>/index.mjs；存在即调用其 build({ coreDir, outDir, log })
+ * - 以下划线开头的目录（如 adapters/_shared）为适配器共享资源，不作为工具适配器
  * - 未提供 index.mjs 的适配器视为未实现，跳过并提示（不伪造产物）
  * - 产物目录构建前整体清空；产物为生成物，禁止手工修改
  */
@@ -25,6 +26,7 @@ async function listAdapters() {
     return [];
   }
   return readdirSync(adaptersDir)
+    .filter((name) => !name.startsWith('_'))
     .filter((name) => statSync(join(adaptersDir, name)).isDirectory())
     .sort();
 }

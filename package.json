@@ -1,9 +1,9 @@
 {
   "name": "snail-platform-vibecoding",
-  "version": "0.15.0",
+  "version": "0.15.4",
   "private": true,
   "type": "module",
-  "description": "人机协同研发平台：工具无关的内容资产与多工具适配（ZCode、Deepseek Harness 等）",
+  "description": "人机协同研发平台：工具无关的内容资产与多工具适配（ZCode、Deepseek Harness、Qoder CN、Codex）",
   "engines": {
     "node": ">=18"
   },
@@ -11,6 +11,7 @@
     "build": "npm run build:integration && npm run build:plugin",
     "build:integration": "node scripts/build-integration.mjs",
     "build:plugin": "node scripts/build-plugin.mjs",
+    "build:github": "node scripts/build-github.mjs",
     "test": "node --test tests/"
   }
 }

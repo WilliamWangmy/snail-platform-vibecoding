@@ -1,0 +1,51 @@
+name: Update Deepseek Harness plugin index
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'plugins/deepseek-harness/**'
+      - 'package.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Regenerate Deepseek Harness plugin index
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          COMMIT="${{ github.sha }}"
+          TIMESTAMP="$(git show -s --format=%ct "$COMMIT" 2>/dev/null || echo 0)"
+          node scripts/build-github.mjs --index-only \
+            --commit "$COMMIT" \
+            --timestamp "$TIMESTAMP" \
+            --repo-url "https://github.com/${{ github.repository }}"
+
+      - name: Commit index update
+        run: |
+          if git diff --quiet -- deepseek-harness/index.json; then
+            echo "Deepseek Harness plugin index already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add deepseek-harness/index.json
+          git commit -m "chore: update Deepseek Harness plugin index [skip ci]"
+          git push origin HEAD:main

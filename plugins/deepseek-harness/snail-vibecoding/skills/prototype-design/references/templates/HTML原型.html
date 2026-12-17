@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!--
+  04 需求原型设计链路 · HTML 原型起步骨架（模板文件，按实际需求替换内容）
+
+  使用说明（生成原型时按需保留 / 更新本注释）：
+  - 适用于简单需求、单页面可由 HTML 满足的场景；直接双击本文件用浏览器打开，零构建零安装。
+  - 所有数据必须来自静态 mock 数据（下方 MOCK_DATA 或同目录 mock-data.js），模拟后端返回；
+    禁止发起真实网络请求（fetch / XMLHttpRequest / WebSocket 等不得访问真实后端）。
+  - 技术栈、样式、字段与交互须基于 03 技术方案与项目源码 / 配置核实：03 未写清楚处读项目源码核实，不得脱离 03 与项目既有技术栈，不引入项目未使用的框架 / 组件库 / 依赖。
+  - 字段对齐 02 需求分析 / 03 技术方案数据模型或人确认的需求描述；不写真实凭据 / 生产数据。
+  - 页面 / 交互 / mock 映射、对话确认记录与审核确认写入同目录 README.md（按 templates/原型说明.md）。
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 页面标题：替换为需求名称 -->
+    <title>需求原型 · <需求名称></title>
+    <style>
+      /* 基础样式：按项目 UI 规范或人确认的视觉方向调整；保持单文件可直接打开 */
+      :root {
+        color-scheme: light;
+        --color-bg: #f5f7fa;
+        --color-surface: #ffffff;
+        --color-text: #1f2937;
+        --color-muted: #6b7280;
+        --color-border: #e5e7eb;
+        --color-primary: #2563eb;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        background: var(--color-bg);
+        color: var(--color-text);
+      }
+      .page { max-width: 960px; margin: 0 auto; padding: 24px; }
+      .card {
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: 8px;
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+      button {
+        background: var(--color-primary);
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        padding: 8px 14px;
+        cursor: pointer;
+      }
+      button:disabled { opacity: 0.5; cursor: not-allowed; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { padding: 8px; border-bottom: 1px solid var(--color-border); text-align: left; }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <!-- 页面标题区：对应 02 需求 / 03 交互点，按实际需求替换 -->
+      <header class="card">
+        <h1>需求原型标题</h1>
+        <p id="summary-note" style="color: var(--color-muted)">静态 mock 数据原型 · 非真实后端</p>
+      </header>
+
+      <!-- 内容区：按确认范围补充页面、表单、弹窗、状态与空 / 异常态展示 -->
+      <main class="card">
+        <div id="empty-state" hidden>暂无数据（静态 mock 空状态示例）</div>
+        <table id="data-table" aria-label="示例数据列表">
+          <thead>
+            <tr>
+              <th>示例字段</th>
+              <th>状态</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="data-body"></tbody>
+        </table>
+      </main>
+    </div>
+
+    <script>
+      /**
+       * 静态 mock 数据：模拟后端返回，字段须对齐 02 / 03 数据模型或人确认的需求描述。
+       * 可替换为同目录 mock-data.js 并通过相对路径 <script src="./mock-data.js"></script> 引入。
+       * 禁止在此处或页面脚本中请求真实后端。
+       */
+      const MOCK_DATA = {
+        items: [
+          { id: 1, name: '示例数据 A', status: '正常' },
+          { id: 2, name: '示例数据 B', status: '禁用' }
+        ],
+        empty: false
+      };
+
+      /**
+       * 渲染数据列表：将静态 mock 数据渲染到页面；空数据时展示空状态。
+       * @param {Array<{id: number|string, name: string, status: string}>} items 静态 mock 列表数据
+       */
+      function renderList(items) {
+        const body = document.getElementById('data-body');
+        const emptyState = document.getElementById('empty-state');
+        body.innerHTML = '';
+
+        if (!items || items.length === 0) {
+          emptyState.hidden = false;
+          return;
+        }
+
+        emptyState.hidden = true;
+        items.forEach((item) => {
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td>${item.name}</td>
+            <td>${item.status}</td>
+            <td><button type="button" data-id="${item.id}">查看</button></td>
+          `;
+          body.appendChild(row);
+        });
+      }
+
+      // 页面初始化：仅使用静态 mock 数据，不发起任何真实网络请求
+      renderList(MOCK_DATA.items);
+    </script>
+  </body>
+</html>

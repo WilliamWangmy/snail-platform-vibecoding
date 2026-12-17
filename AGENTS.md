@@ -39,10 +39,10 @@
 
 ## 5. 分发形态与建设范围
 
-平台内容同时服务于两种使用方式：**① 拷贝到目标项目的 `.snail-vibecoding/` 目录直连集成**；**② 转换为各 AI 工具插件安装**。首批适配 **ZCode、Deepseek Harness**，Qoder 等后续再适配。
+平台内容同时服务于两种使用方式：**① 拷贝到目标项目的 `.snail-vibecoding/` 目录直连集成**；**② 转换为各 AI 工具桌面端插件安装**。已适配 **ZCode、Deepseek Harness、Qoder CN、Codex**（桌面端）。
 
 - 核心内容（规则、链路、技能、提示词、模板）必须以**工具无关格式**维护，是唯一事实源。
 - 各工具插件产物与集成包**只能由核心内容脚本自动转换生成**，禁止手工维护多份副本、禁止直接修改生成产物。
-- 转换适配逻辑集中在 `adapters/<tool>/`，构建脚本集中在 `scripts/`。
+- 转换适配逻辑集中在 `adapters/<tool>/`，构建脚本集中在 `scripts/`。GitHub 安装分发产物（根 `marketplace.json`、`.agents/plugins/marketplace.json`、`plugins/`、`deepseek-harness/index.json`）由 `scripts/build-github.mjs`（`npm run build:github`）生成并入库，禁止手工修改；平台内容或版本号变更后须重新执行并提交，`npm test` 会校验一致。
 - **不建设运行时支撑系统，不保留过程记录**：链路流转、门禁状态等不落库、不落状态文件，交付物本身就是唯一成果；门禁由常驻规则 + 各链路检查清单执行。
 - **版本号迭代遵循 `README.md`「版本号迭代规则」**：同一链路重复修改递增第三位（如 `0.11.0 → 0.11.1`），链路迭代递增第二位（如新增测试链路 `0.12.0`），项目版本迭代递增第一位（如 `1.12.1 → 2.12.1`）。
