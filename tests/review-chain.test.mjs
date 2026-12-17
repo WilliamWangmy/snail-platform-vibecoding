@@ -150,7 +150,7 @@ test('08 审核链路包含下一个链路视角要求', () => {
     '03 技术方案设计',
     '技术人员',
     '项目技术栈',
-    '04 Demo 设计',
+    '04 需求原型设计',
     '05 代码开发',
     '项目源码',
     '官方文档',
@@ -220,7 +220,7 @@ test('08 第二部分技术方案审核包含全栈技术开发视角与四维�
   for (const keyword of [
     '第二部分：技术方案审核（03）',
     '全栈技术开发',
-    '04 Demo 设计 / 05 代码开发',
+    '04 需求原型设计 / 05 代码开发',
     '事实',
     '业务',
     '可靠',
@@ -426,6 +426,38 @@ test('08 代码开发审核专项清单存在并覆盖事实、一致、质量�
   assert.ok(content.includes('C1'), '专项清单缺少流转与放行检查项');
 });
 
+test('08 第四部分需求原型审核包含 05 代码开发视角与不修改约束', () => {
+  const content = readNormalized(readmePath);
+  for (const keyword of [
+    '第四部分：需求原型审核（04）',
+    '05 代码开发',
+    '04 专属清单',
+    '原型 README',
+    '静态 mock',
+    '不修改原型文件',
+    '不覆盖 04 链路内确认',
+    '2.3 审核记录',
+    '被审原型 README 版本',
+  ]) {
+    assert.ok(content.includes(keyword), `08 链路文档缺少需求原型审核要求：${keyword}`);
+  }
+  const checklist = readNormalized(checklistPath);
+  for (const keyword of ['需求原型审核（04）专项检查', '05 代码开发', '静态 mock', '不修改原型文件', '2.3 审核记录']) {
+    assert.ok(checklist.includes(keyword), `08 通用清单缺少需求原型审核口径：${keyword}`);
+  }
+  const template = readNormalized(templatePath);
+  for (const keyword of [
+    '原型产出物',
+    '被审原型范围（需求原型审核）',
+    '04 链路内确认结果（需求原型审核）',
+    '需求原型审核记录登记',
+    '不修改原型文件',
+    '04 专属 10 项清单',
+  ]) {
+    assert.ok(template.includes(keyword), `08 审核记录模板缺少需求原型审核字段：${keyword}`);
+  }
+});
+
 test('08 审核记录模板包含代码开发审核字段与定位例外', () => {
   const content = readNormalized(templatePath);
   for (const keyword of [
@@ -473,7 +505,7 @@ test('08 通用清单包含代码开发审核口径并引用专项清单', () =>
 
 test('全局索引模板登记代码开发审核（05）语义且不新增 05 文档行', () => {
   const content = readNormalized(indexPath);
-  for (const keyword of ['代码任务', '基线 commit → 目标 commit', '不新增 05 文档行', '05 代码开发']) {
+  for (const keyword of ['代码任务', '基线 commit → 目标 commit', '不新增 05 文档行', '05 代码开发', '2.6 需求原型']) {
     assert.ok(content.includes(keyword), `索引模板缺少代码开发审核登记语义：${keyword}`);
   }
 });

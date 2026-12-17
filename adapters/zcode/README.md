@@ -47,6 +47,16 @@ dist/plugins/zcode/snail-vibecoding/
 │   │       └── templates/
 │   │           ├── 00-索引.md
 │   │           └── 技术方案.md
+│   ├── prototype-design/           # 04 需求原型设计（HTML 或 Vue 工程 + 静态 mock 数据 + 原型 README）
+│   │   ├── SKILL.md                # 技能入口（生成）
+│   │   └── references/             # 红线、链路说明、门禁清单、产出物模板
+│   │       ├── red-lines.md
+│   │       ├── chain-readme.md
+│   │       ├── checklist.md
+│   │       └── templates/
+│   │           ├── 00-索引.md
+│   │           ├── 原型说明.md
+│   │           └── HTML原型.html
 │   ├── development/                # 05 代码开发（代码即产出物，不产出文档）
 │   │   ├── SKILL.md                # 技能入口（生成）
 │   │   └── references/             # 红线、链路说明、门禁清单（无模板）
@@ -64,7 +74,7 @@ dist/plugins/zcode/snail-vibecoding/
 │   │           └── 测试用例.md
 │   └── gate-review/                # 08 审核
 │       ├── SKILL.md                # 技能入口（生成）
-│       └── references/             # 红线、链路说明、通用清单、审核记录模板、01/02/03/05/06 专属清单、03 技术方案 / 05 代码开发审核专项清单
+│       └── references/             # 红线、链路说明、通用清单、审核记录模板、01/02/03/04/05/06 专属清单、03 技术方案 / 05 代码开发审核专项清单
 │           ├── red-lines.md
 │           ├── chain-readme.md
 │           ├── checklist.md
@@ -74,6 +84,7 @@ dist/plugins/zcode/snail-vibecoding/
 │           │   ├── 02-requirement-analysis.md
 │           │   ├── 03-technical-design.md
 │           │   ├── 03-technical-design-review.md
+│           │   ├── 04-prototype-design.md
 │           │   ├── 05-development.md
 │           │   ├── 05-development-review.md
 │           │   └── 06-testing.md
@@ -85,6 +96,7 @@ dist/plugins/zcode/snail-vibecoding/
     ├── snail-module.md             # /snail-module 命令（生成）
     ├── snail-requirement.md        # /snail-requirement 命令（生成）
     ├── snail-design.md             # /snail-design 命令（生成）
+    ├── snail-prototype.md          # /snail-prototype 命令（生成）
     ├── snail-develop.md            # /snail-develop 命令（生成）
     ├── snail-test.md               # /snail-test 命令（生成）
     └── snail-review.md             # /snail-review 命令（生成）
@@ -94,7 +106,7 @@ dist/plugins/zcode/snail-vibecoding/
 
 | `core/` 内容 | 插件产物 |
 | --- | --- |
-| `rules/red-lines.md` | 七个技能的 `references/red-lines.md` |
+| `rules/red-lines.md` | 八个技能的 `references/red-lines.md` |
 | `chains/01-onboarding/README.md` | `project-onboarding/references/chain-readme.md` |
 | `chains/01-onboarding/module-onboarding.md` | `module-onboarding/references/chain-readme.md` |
 | `chains/01-onboarding/checklist.md` | `project-onboarding/references/checklist.md` |
@@ -107,6 +119,10 @@ dist/plugins/zcode/snail-vibecoding/
 | `chains/03-technical-design/README.md` | `technical-design/references/chain-readme.md` |
 | `chains/03-technical-design/checklist.md` | `technical-design/references/checklist.md` |
 | `chains/03-technical-design/templates/技术方案.md` | `technical-design/references/templates/技术方案.md` |
+| `chains/04-prototype-design/README.md` | `prototype-design/references/chain-readme.md` |
+| `chains/04-prototype-design/checklist.md` | `prototype-design/references/checklist.md` |
+| `chains/04-prototype-design/templates/原型说明.md` | `prototype-design/references/templates/原型说明.md` |
+| `chains/04-prototype-design/templates/HTML原型.html` | `prototype-design/references/templates/HTML原型.html` |
 | `chains/05-development/README.md` | `development/references/chain-readme.md` |
 | `chains/05-development/checklist.md` | `development/references/checklist.md` |
 | `chains/06-testing/README.md` | `testing/references/chain-readme.md` |
@@ -120,11 +136,12 @@ dist/plugins/zcode/snail-vibecoding/
 | `chains/02-requirement-analysis/checklist.md` | `gate-review/references/checklists/02-requirement-analysis.md` |
 | `chains/03-technical-design/checklist.md` | `gate-review/references/checklists/03-technical-design.md` |
 | `chains/08-review/checklist-technical-design.md` | `gate-review/references/checklists/03-technical-design-review.md` |
+| `chains/04-prototype-design/checklist.md` | `gate-review/references/checklists/04-prototype-design.md` |
 | `chains/05-development/checklist.md` | `gate-review/references/checklists/05-development.md` |
 | `chains/08-review/checklist-code-development.md` | `gate-review/references/checklists/05-development-review.md` |
 | `chains/06-testing/checklist.md` | `gate-review/references/checklists/06-testing.md` |
-| `templates/00-索引.md` | 六个产出文档技能的 `references/templates/00-索引.md` |
-| `adapters/zcode/templates/*` | 七个 `SKILL.md`、七个命令、插件 README |
+| `templates/00-索引.md` | 七个产出文档 / 原型技能的 `references/templates/00-索引.md` |
+| `adapters/zcode/templates/*` | 八个 `SKILL.md`、八个命令、插件 README |
 
 ## 本地安装（验证用）
 
@@ -137,13 +154,14 @@ dist/plugins/zcode/snail-vibecoding/
    - 熟悉模块 / 业务功能：`/snail-module auth`
    - 分析需求：`/snail-requirement REQ-20261214-01 订单导出`
    - 设计技术方案：`/snail-design REQ-20261214-01 订单导出`
+   - 设计需求原型：`/snail-prototype REQ-20261214-01 订单导出`（或简单需求描述；HTML 或 Vue + 静态 mock 数据）
    - 实现代码：`/snail-develop docs/snail-vibecoding/03-technical-design/REQ-20261214-01-订单导出.md`（或直接给简单需求描述；代码即产出物，不产出文档）
    - 设计并执行测试：`/snail-test REQ-20261214-01 订单导出`（默认仅产出测试用例由人自行执行；人明确授权并提供环境 / 账号权限 / 操作边界后 AI 才执行测试）
-   - 审核上游产出物：**新开任务/会话**后输入 `/snail-review docs/snail-vibecoding/02-requirement-analysis/REQ-20261214-01-订单导出.md`、`/snail-review docs/snail-vibecoding/03-technical-design/REQ-20261214-01-订单导出.md`、`/snail-review docs/snail-vibecoding/06-testing/REQ-20261214-01-订单导出.md` 或 `/snail-review 代码 REQ-20261214-01 <基线 commit..目标 commit>`
+   - 审核上游产出物：**新开任务/会话**后输入 `/snail-review docs/snail-vibecoding/02-requirement-analysis/REQ-20261214-01-订单导出.md`、`/snail-review docs/snail-vibecoding/03-technical-design/REQ-20261214-01-订单导出.md`、`/snail-review docs/snail-vibecoding/04-prototype-design/REQ-20261214-01-订单导出/`、`/snail-review docs/snail-vibecoding/06-testing/REQ-20261214-01-订单导出.md` 或 `/snail-review 代码 REQ-20261214-01 <基线 commit..目标 commit>`
 
 ## 校验
 
-`npm test` 已覆盖：manifest 字段合法、目录名与 name 一致、七个技能与七个命令存在、声明组件存在、技能 frontmatter 正确、references 齐全、命令绑定技能、marketplace 条目与版本一致、产物无绝对路径。
+`npm test` 已覆盖：manifest 字段合法、目录名与 name 一致、八个技能与八个命令存在、声明组件存在、技能 frontmatter 正确、references 齐全、命令绑定技能、marketplace 条目与版本一致、产物无绝对路径。
 
 真实安装与运行属于人工 UI 步骤，安装前状态记为"结构校验通过，安装未验证"；安装后可用验收指南中的行为用例复核。
 

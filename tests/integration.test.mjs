@@ -23,7 +23,7 @@ const EXPECTED_CHAINS = [
   '01-onboarding',
   '02-requirement-analysis',
   '03-technical-design',
-  '04-demo-design',
+  '04-prototype-design',
   '05-development',
   '06-testing',
   '07-delivery',
@@ -205,6 +205,107 @@ test('03 技术方案设计内容随集成包分发', () => {
 
   const index = readFileSync(join(bundleDir, 'templates', '00-索引.md'), 'utf8');
   assert.ok(index.includes('2.4 技术方案设计文档'), '索引模板缺少 2.4 技术方案设计文档');
+});
+
+test('04 需求原型设计内容随集成包分发', () => {
+  const chainDir = join(bundleDir, 'chains', '04-prototype-design');
+  assert.ok(existsSync(join(chainDir, 'README.md')), '缺少 04 需求原型设计链路文档');
+  assert.ok(existsSync(join(chainDir, 'checklist.md')), '缺少 04 门禁清单');
+  assert.deepEqual(
+    readdirSync(join(chainDir, 'templates')).sort(),
+    ['HTML原型.html', '原型说明.md'].sort(),
+    '04 产出物模板不完整',
+  );
+
+  const chain = readFileSync(join(chainDir, 'README.md'), 'utf8');
+  for (const keyword of [
+    '04-prototype-design/',
+    'docs/snail-vibecoding/README.md',
+    '不得写入 `.snail-vibecoding/`',
+    '需求原型设计',
+    'HTML',
+    'Vue',
+    '静态 mock 数据',
+    '不发起真实网络请求',
+    '不接真实后端',
+    '标准模式',
+    '轻量模式',
+    '输入准入',
+    '02 需求分析',
+    '03 技术方案',
+    '项目源码',
+    'package.json',
+    '技术栈',
+    '不得脱离 03 技术方案与项目既有技术栈',
+    '未写清楚',
+    '退回 03',
+    '简单需求',
+    '超范围',
+    '阻塞 04',
+    '对话式确认',
+    '会话提问',
+    '问题',
+    '选项',
+    '用户直接输入',
+    '不得代答',
+    '本次需求原型设计是否完成',
+    '弹出确认',
+    '未完成',
+    '2.6 需求原型',
+    'templates/原型说明.md',
+    'templates/HTML原型.html',
+    'checklist.md',
+  ]) {
+    assert.ok(chain.includes(keyword), `04 链路缺少：${keyword}`);
+  }
+
+  const checklist = readFileSync(join(chainDir, 'checklist.md'), 'utf8');
+  const rows = [...checklist.matchAll(/^\| (\d+) \|/gm)].map((match) => Number(match[1]));
+  assert.deepEqual(rows.slice(0, 10), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], '04 门禁检查项不是 10 项');
+  for (const keyword of [
+    '输入准入',
+    '形态选型',
+    'HTML 形态规范',
+    'Vue 形态规范',
+    '静态 mock 数据规范',
+    '对话式确认',
+    '问题',
+    '选项',
+    '用户自己输入',
+    '不得代答',
+    '本次需求原型设计是否完成',
+    '阻塞 04',
+    '2.6 需求原型',
+  ]) {
+    assert.ok(checklist.includes(keyword), `04 门禁清单缺少：${keyword}`);
+  }
+
+  const template = readFileSync(join(chainDir, 'templates', '原型说明.md'), 'utf8');
+  for (const keyword of [
+    '文档元信息',
+    '原型形态',
+    '形态选型理由',
+    '静态 mock',
+    '12.1 对话确认记录',
+    '12.2 审核项目与逐项确认',
+    '12.3 人最终确认',
+    '本次需求原型设计是否完成',
+    '未完成内容与返工记录',
+    '需求原型设计闭环',
+    '变更记录',
+  ]) {
+    assert.ok(template.includes(keyword), `04 原型说明模板缺少：${keyword}`);
+  }
+
+  const html = readFileSync(join(chainDir, 'templates', 'HTML原型.html'), 'utf8');
+  for (const keyword of ['<!DOCTYPE html>', 'MOCK_DATA', '静态 mock', '禁止发起真实网络请求']) {
+    assert.ok(html.includes(keyword), `04 HTML 模板缺少：${keyword}`);
+  }
+
+  const index = readFileSync(join(bundleDir, 'templates', '00-索引.md'), 'utf8');
+  for (const keyword of ['2.6 需求原型', '04-prototype-design/', 'HTML / Vue', '原型形态']) {
+    assert.ok(index.includes(keyword), `索引模板缺少 04 需求原型登记：${keyword}`);
+  }
 });
 
 test('05 代码开发内容随集成包分发', () => {

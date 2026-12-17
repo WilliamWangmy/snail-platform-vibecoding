@@ -40,6 +40,14 @@ const EXPECTED_SKILLS = {
     'templates/00-索引.md',
     'templates/技术方案.md',
   ],
+  'prototype-design': [
+    'red-lines.md',
+    'chain-readme.md',
+    'checklist.md',
+    'templates/00-索引.md',
+    'templates/原型说明.md',
+    'templates/HTML原型.html',
+  ],
   development: [
     'red-lines.md',
     'chain-readme.md',
@@ -63,6 +71,7 @@ const EXPECTED_SKILLS = {
     'checklists/02-requirement-analysis.md',
     'checklists/03-technical-design.md',
     'checklists/03-technical-design-review.md',
+    'checklists/04-prototype-design.md',
     'checklists/05-development.md',
     'checklists/05-development-review.md',
     'checklists/06-testing.md',
@@ -74,6 +83,7 @@ const EXPECTED_COMMANDS = {
   'snail-module': 'module-onboarding',
   'snail-requirement': 'requirement-analysis',
   'snail-design': 'technical-design',
+  'snail-prototype': 'prototype-design',
   'snail-develop': 'development',
   'snail-test': 'testing',
   'snail-review': 'gate-review',
@@ -266,6 +276,45 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
       }
     }
 
+    if (skillName === 'prototype-design') {
+      for (const keyword of [
+        '需求原型',
+        'HTML',
+        'Vue',
+        '标准模式',
+        '轻量模式',
+        '02 需求分析',
+        '03 技术方案',
+        '简单需求',
+        '项目源码',
+        'package.json',
+        '技术栈',
+        '不得脱离 03 技术方案与项目既有技术栈',
+        '未写清楚',
+        '退回 03',
+        '静态 mock',
+        '不得发起真实网络请求',
+        '不接真实后端',
+        '对话式确认',
+        '会话提问',
+        '问题',
+        '选项',
+        '用户自己输入',
+        '不得代答',
+        '自行假设',
+        '默认选择',
+        '待确认',
+        '本次需求原型设计是否完成',
+        '弹出确认',
+        '未完成',
+        '2.6 需求原型',
+        'HTML 原型',
+        '不得写入',
+      ]) {
+        assert.ok(skill.includes(keyword), `prototype-design 技能缺少要求：${keyword}`);
+      }
+    }
+
     if (skillName === 'development') {
       for (const keyword of [
         '代码开发',
@@ -398,6 +447,8 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '需求方案',
         '全栈技术开发',
         '03-technical-design-review.md',
+        '04 需求原型设计',
+        '04 专属清单',
         '事实',
         '业务',
         '可靠',
@@ -505,6 +556,33 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '技术方案闭环',
       ]) {
         assert.ok(command.includes(keyword), `snail-design 命令缺少要求：${keyword}`);
+      }
+    }
+    if (commandName === 'snail-prototype') {
+      for (const keyword of [
+        '需求原型',
+        'HTML',
+        'Vue',
+        '简单需求',
+        '03 技术方案',
+        '项目源码',
+        'package.json',
+        '技术栈',
+        '不得脱离 03 技术方案与项目技术栈',
+        '未写清楚',
+        '静态 mock',
+        '不得发起真实网络请求',
+        '对话式确认',
+        '会话提问',
+        '选项',
+        '用户自己输入',
+        '本次需求原型设计是否完成',
+        '弹出确认',
+        '未完成',
+        '2.6 需求原型',
+        '04-prototype-design',
+      ]) {
+        assert.ok(command.includes(keyword), `snail-prototype 命令缺少要求：${keyword}`);
       }
     }
     if (commandName === 'snail-develop') {
@@ -628,6 +706,8 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
       assert.ok(command.includes('内存泄漏'), 'snail-review 命令缺少内存泄漏核查要求');
       assert.ok(command.includes('不修改被审代码'), 'snail-review 命令缺少代码开发审核不改代码约束');
       assert.ok(command.includes('2.3 审核记录'), 'snail-review 命令缺少代码开发审核索引登记');
+      assert.ok(command.includes('04 需求原型设计'), 'snail-review 命令缺少 04 需求原型审核清单');
+      assert.ok(command.includes('04 专属清单'), 'snail-review 命令缺少 04 专属清单要求');
     }
   }
 

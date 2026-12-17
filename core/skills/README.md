@@ -9,7 +9,7 @@ skills/
 ├── 01-onboarding/
 ├── 02-requirement-analysis/
 ├── 03-technical-design/
-├── 04-demo-design/
+├── 04-prototype-design/
 ├── 05-development/
 ├── 06-testing/
 ├── 07-delivery/
