@@ -1,8 +1,8 @@
-# {{PLUGIN_NAME}}
+# {{PLUGIN_DISPLAY_NAME}}
 
 {{PLUGIN_DESCRIPTION}}
 
-版本：`{{VERSION}}`
+插件标识：`{{PLUGIN_NAME}}` · 版本：`{{VERSION}}`
 
 ## 组件
 

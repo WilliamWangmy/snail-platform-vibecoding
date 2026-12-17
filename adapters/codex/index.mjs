@@ -83,7 +83,7 @@ export async function build({ coreDir, outDir, log }) {
   // 4. 项目级 / 仓库级 marketplace（source.path 相对仓库根 dist/plugins/codex）
   const repositoryMarketplace = {
     name: MARKETPLACE_NAME,
-    interface: { displayName: 'Snail Platform' },
+    interface: { displayName: 'SnailFlow' },
     plugins: [
       {
         name: PLUGIN_NAME,
@@ -103,7 +103,7 @@ export async function build({ coreDir, outDir, log }) {
   // 5. 个人级 marketplace 模板（复制到 ~/.agents/plugins/marketplace.json 使用）
   const personalMarketplace = {
     name: MARKETPLACE_NAME,
-    interface: { displayName: 'Snail Platform' },
+    interface: { displayName: 'SnailFlow' },
     plugins: [
       {
         name: PLUGIN_NAME,

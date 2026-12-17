@@ -27,7 +27,14 @@ import {
 } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PLUGIN_DESCRIPTION, PLUGIN_NAME, readPluginVersion } from '../adapters/_shared/content.mjs';
+import {
+  PLUGIN_DESCRIPTION,
+  PLUGIN_DESCRIPTION_EN,
+  PLUGIN_NAME,
+  PLUGIN_TITLE_EN,
+  PLUGIN_TITLE_ZH,
+  readPluginVersion,
+} from '../adapters/_shared/content.mjs';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const distPluginsRoot = join(repoRoot, 'dist', 'plugins');
@@ -125,22 +132,22 @@ function buildDshIndex({ version, commit, timestamp, repoUrl }) {
   return {
     format: 1,
     title: {
-      en: 'Snail VibeCoding',
-      zh: '蜗牛人机协同研发平台',
+      en: PLUGIN_TITLE_EN,
+      zh: PLUGIN_TITLE_ZH,
     },
     description: {
-      en: 'Rule-governed coding workflows and skills: onboarding, requirements, technical design, prototyping, development, testing, delivery, and review.',
+      en: PLUGIN_DESCRIPTION_EN,
       zh: PLUGIN_DESCRIPTION,
     },
     plugins: [
       {
         name: PLUGIN_NAME,
         title: {
-          en: 'Snail VibeCoding',
-          zh: '蜗牛人机协同研发平台',
+          en: PLUGIN_TITLE_EN,
+          zh: PLUGIN_TITLE_ZH,
         },
         description: {
-          en: 'Rule-governed coding workflows and skills for onboarding, requirements, design, prototyping, development, testing, delivery, and review.',
+          en: PLUGIN_DESCRIPTION_EN,
           zh: PLUGIN_DESCRIPTION,
         },
         author: 'snail-platform-vibecoding',
@@ -239,11 +246,11 @@ function main() {
           source: `./plugins/zcode/${PLUGIN_NAME}`,
           version,
           description: PLUGIN_DESCRIPTION,
-          displayName: 'Snail VibeCoding',
-          displayName_i18n: { 'zh-CN': '蜗牛人机协同研发平台' },
+          displayName: PLUGIN_TITLE_EN,
+          displayName_i18n: { 'zh-CN': PLUGIN_TITLE_ZH },
           description_i18n: {
             'zh-CN':
-              '五条红线 + 独立链路工作流，提供项目概览、模块/业务功能熟悉、需求分析、技术方案设计、需求原型设计、代码开发、测试、交付与独立审核（文档、原型、代码与交付方案）',
+              '面向 AI 编程的人机协同研发工作流平台：五条红线 + 八条可安装研发链路（项目熟悉、需求分析、技术方案设计、需求原型设计、代码开发、测试、交付、独立审核）',
           },
           category: 'developer-tools',
         },
@@ -253,7 +260,7 @@ function main() {
     // 4. 根目录 Codex 仓库级 marketplace（GitHub 仓库桌面端导入 / 本地复制共用）
     writeJson(join(outDir, '.agents', 'plugins', 'marketplace.json'), {
       name: CODEX_MARKETPLACE_NAME,
-      interface: { displayName: 'Snail Platform' },
+      interface: { displayName: 'SnailFlow' },
       plugins: [
         {
           name: PLUGIN_NAME,

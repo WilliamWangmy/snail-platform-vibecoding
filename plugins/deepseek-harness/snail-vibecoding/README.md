@@ -1,8 +1,8 @@
-# snail-vibecoding
+# SnailFlow · 蜗牛智研
 
-人机协同研发平台：五条红线、独立链路工作流与产出物模板，提供项目概览、模块/业务功能熟悉、需求分析、技术方案设计、需求原型设计、代码开发、测试、交付与独立审核（文档、原型、代码与交付方案）。
+蜗牛智研（SnailFlow）：面向 AI 编程的人机协同研发工作流平台。以五条红线为约束，把项目熟悉、需求分析、技术方案设计、需求原型设计、代码开发、测试、交付与独立审核沉淀为可安装的 AI 技能，让每一步协作有流程、有依据、有门禁。
 
-版本：`0.15.4`
+插件标识：`snail-vibecoding` · 版本：`0.15.5`
 
 ## 组件
 
@@ -42,7 +42,7 @@ Deepseek Harness 桌面端支持以**本地目录插件**（bundle）安装：`p
 1. `npm run build:plugin`，确认 `dist/plugins/deepseek-harness/snail-vibecoding/` 已生成；
 2. 打开 Deepseek Harness Desktop → **Plugins → Add plugin**；
 3. 选择插件目录：`<本仓库>/dist/plugins/deepseek-harness/snail-vibecoding`（包含 `package.json` 与 `cordis.patch.yml` 的目录，**选择 `snail-vibecoding` 这一层**）；
-4. 在插件列表中确认 **Snail VibeCoding / 蜗牛人机协同研发平台** 已安装并启用；
+4. 在插件列表中确认 **SnailFlow · 蜗牛智研** 已安装并启用；
 5. 新开会话，在 `/` 面板确认 9 个技能已加载。
 
 ### 备用方式：仅手动拷贝技能（不使用插件）

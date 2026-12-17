@@ -20,6 +20,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   PLUGIN_DESCRIPTION,
+  PLUGIN_DISPLAY_NAME,
   PLUGIN_NAME,
   buildPluginReadme,
   readPluginVersion,
@@ -42,7 +43,7 @@ export async function build({ coreDir, outDir, log }) {
   const manifest = {
     name: PLUGIN_NAME,
     version,
-    displayName: '蜗牛人机协同研发平台',
+    displayName: PLUGIN_DISPLAY_NAME,
     description: PLUGIN_DESCRIPTION,
     author: { name: 'snail-platform-vibecoding' },
     license: 'MIT',

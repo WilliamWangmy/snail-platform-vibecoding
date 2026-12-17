@@ -16,8 +16,13 @@ export const sharedSkillTemplatesRoot = join(sharedTemplatesRoot, 'skills');
 export const sharedCommandTemplatesRoot = join(sharedTemplatesRoot, 'commands');
 
 export const PLUGIN_NAME = 'snail-vibecoding';
+export const PLUGIN_DISPLAY_NAME = 'SnailFlow · 蜗牛智研';
+export const PLUGIN_TITLE_EN = 'SnailFlow';
+export const PLUGIN_TITLE_ZH = '蜗牛智研';
 export const PLUGIN_DESCRIPTION =
-  '人机协同研发平台：五条红线、独立链路工作流与产出物模板，提供项目概览、模块/业务功能熟悉、需求分析、技术方案设计、需求原型设计、代码开发、测试、交付与独立审核（文档、原型、代码与交付方案）。';
+  '蜗牛智研（SnailFlow）：面向 AI 编程的人机协同研发工作流平台。以五条红线为约束，把项目熟悉、需求分析、技术方案设计、需求原型设计、代码开发、测试、交付与独立审核沉淀为可安装的 AI 技能，让每一步协作有流程、有依据、有门禁。';
+export const PLUGIN_DESCRIPTION_EN =
+  'SnailFlow is a human–AI collaborative development workflow platform for AI coding tools. Built on five non-negotiable guardrails, it packages onboarding, requirements, technical design, prototyping, development, testing, delivery, and independent review into installable skills, so every step is structured, evidence-based, and gated.';
 
 /**
  * 技能定义：每个技能独立目录，references 全部来自 core/（唯一事实源）。
@@ -365,6 +370,7 @@ export function buildComponentTable({ includeCommands = false } = {}) {
 export function buildPluginReadme({ version, adapterPath, usageText, includeCommands = false }) {
   return render(readText(join(sharedTemplatesRoot, 'plugin-readme.md')), {
     PLUGIN_NAME,
+    PLUGIN_DISPLAY_NAME,
     PLUGIN_DESCRIPTION,
     VERSION: version,
     COMPONENT_TABLE: buildComponentTable({ includeCommands }),

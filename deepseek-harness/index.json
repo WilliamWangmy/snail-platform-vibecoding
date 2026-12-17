@@ -1,23 +1,23 @@
 {
   "format": 1,
   "title": {
-    "en": "Snail VibeCoding",
-    "zh": "蜗牛人机协同研发平台"
+    "en": "SnailFlow",
+    "zh": "蜗牛智研"
   },
   "description": {
-    "en": "Rule-governed coding workflows and skills: onboarding, requirements, technical design, prototyping, development, testing, delivery, and review.",
-    "zh": "人机协同研发平台：五条红线、独立链路工作流与产出物模板，提供项目概览、模块/业务功能熟悉、需求分析、技术方案设计、需求原型设计、代码开发、测试、交付与独立审核（文档、原型、代码与交付方案）。"
+    "en": "SnailFlow is a human–AI collaborative development workflow platform for AI coding tools. Built on five non-negotiable guardrails, it packages onboarding, requirements, technical design, prototyping, development, testing, delivery, and independent review into installable skills, so every step is structured, evidence-based, and gated.",
+    "zh": "蜗牛智研（SnailFlow）：面向 AI 编程的人机协同研发工作流平台。以五条红线为约束，把项目熟悉、需求分析、技术方案设计、需求原型设计、代码开发、测试、交付与独立审核沉淀为可安装的 AI 技能，让每一步协作有流程、有依据、有门禁。"
   },
   "plugins": [
     {
       "name": "snail-vibecoding",
       "title": {
-        "en": "Snail VibeCoding",
-        "zh": "蜗牛人机协同研发平台"
+        "en": "SnailFlow",
+        "zh": "蜗牛智研"
       },
       "description": {
-        "en": "Rule-governed coding workflows and skills for onboarding, requirements, design, prototyping, development, testing, delivery, and review.",
-        "zh": "人机协同研发平台：五条红线、独立链路工作流与产出物模板，提供项目概览、模块/业务功能熟悉、需求分析、技术方案设计、需求原型设计、代码开发、测试、交付与独立审核（文档、原型、代码与交付方案）。"
+        "en": "SnailFlow is a human–AI collaborative development workflow platform for AI coding tools. Built on five non-negotiable guardrails, it packages onboarding, requirements, technical design, prototyping, development, testing, delivery, and independent review into installable skills, so every step is structured, evidence-based, and gated.",
+        "zh": "蜗牛智研（SnailFlow）：面向 AI 编程的人机协同研发工作流平台。以五条红线为约束，把项目熟悉、需求分析、技术方案设计、需求原型设计、代码开发、测试、交付与独立审核沉淀为可安装的 AI 技能，让每一步协作有流程、有依据、有门禁。"
       },
       "author": "snail-platform-vibecoding",
       "homepage": "https://github.com/WilliamWangmy/snail-platform-vibecoding",
@@ -27,12 +27,12 @@
       },
       "versions": [
         {
-          "version": "0.15.4",
-          "publishTimestamp": 1797489599,
+          "version": "0.15.5",
+          "publishTimestamp": 1797492722,
           "source": {
             "type": "git",
             "url": "https://github.com/WilliamWangmy/snail-platform-vibecoding",
-            "commit": "9cdeffd658904333b9364aa254dbc8496f3a7095",
+            "commit": "8bac00fa214b8f68170355dc1b0e97d50a8a2be6",
             "path": "plugins/deepseek-harness/snail-vibecoding"
           }
         }
