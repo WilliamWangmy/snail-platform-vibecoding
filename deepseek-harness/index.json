@@ -5,8 +5,8 @@
     "zh": "蜗牛智研"
   },
   "description": {
-    "en": "SnailFlow is a human–AI collaborative development workflow platform for AI coding tools. Built on five non-negotiable guardrails, it packages onboarding, requirements, technical design, prototyping, development, testing, delivery, and independent review into installable skills, so every step is structured, evidence-based, and gated.",
-    "zh": "蜗牛智研（SnailFlow）：面向 AI 编程的人机协同研发工作流平台。以五条红线为约束，把项目熟悉、需求分析、技术方案设计、需求原型设计、代码开发、测试、交付与独立审核沉淀为可安装的 AI 技能，让每一步协作有流程、有依据、有门禁。"
+    "en": "SnailFlow is a human–AI collaborative development workflow platform for AI coding tools. Built on five non-negotiable guardrails, it packages onboarding, requirements, technical design, prototyping, development, testing, delivery, and independent review into installable skills, and provides a full serial R&D pipeline where the human only supplies the requirement, reviews, and decides while AI orchestrates isolated stage and review agents. Available for ZCode, Deepseek Harness, Qoder CN, and Codex desktop.",
+    "zh": "蜗牛智研（SnailFlow）：面向 AI 编程的人机协同研发工作流平台。以五条红线为约束，把项目熟悉、需求分析、技术方案设计、需求原型设计、代码开发、测试、交付与独立审核沉淀为可安装的 AI 技能，并提供完整研发串行流水线：人只需输入需求与做关键审核 / 决策，AI 自动编排各阶段与独立评审 Agent；已适配 ZCode、Deepseek Harness、Qoder CN、Codex 桌面端。"
   },
   "plugins": [
     {
@@ -16,8 +16,8 @@
         "zh": "蜗牛智研"
       },
       "description": {
-        "en": "SnailFlow is a human–AI collaborative development workflow platform for AI coding tools. Built on five non-negotiable guardrails, it packages onboarding, requirements, technical design, prototyping, development, testing, delivery, and independent review into installable skills, so every step is structured, evidence-based, and gated.",
-        "zh": "蜗牛智研（SnailFlow）：面向 AI 编程的人机协同研发工作流平台。以五条红线为约束，把项目熟悉、需求分析、技术方案设计、需求原型设计、代码开发、测试、交付与独立审核沉淀为可安装的 AI 技能，让每一步协作有流程、有依据、有门禁。"
+        "en": "SnailFlow is a human–AI collaborative development workflow platform for AI coding tools. Built on five non-negotiable guardrails, it packages onboarding, requirements, technical design, prototyping, development, testing, delivery, and independent review into installable skills, and provides a full serial R&D pipeline where the human only supplies the requirement, reviews, and decides while AI orchestrates isolated stage and review agents. Available for ZCode, Deepseek Harness, Qoder CN, and Codex desktop.",
+        "zh": "蜗牛智研（SnailFlow）：面向 AI 编程的人机协同研发工作流平台。以五条红线为约束，把项目熟悉、需求分析、技术方案设计、需求原型设计、代码开发、测试、交付与独立审核沉淀为可安装的 AI 技能，并提供完整研发串行流水线：人只需输入需求与做关键审核 / 决策，AI 自动编排各阶段与独立评审 Agent；已适配 ZCode、Deepseek Harness、Qoder CN、Codex 桌面端。"
       },
       "author": "snail-platform-vibecoding",
       "homepage": "https://github.com/WilliamWangmy/snail-platform-vibecoding",
@@ -28,11 +28,11 @@
       "versions": [
         {
           "version": "0.16.0",
-          "publishTimestamp": 1797497552,
+          "publishTimestamp": 1797499586,
           "source": {
             "type": "git",
             "url": "https://github.com/WilliamWangmy/snail-platform-vibecoding",
-            "commit": "26d08b0d266683d8cee4e0939f7e0174d5e28f0f",
+            "commit": "3e72996f6e52edf30c1429eee7e7bd71a004248d",
             "path": "plugins/deepseek-harness/snail-vibecoding"
           }
         }

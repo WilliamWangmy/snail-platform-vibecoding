@@ -57,7 +57,6 @@ export async function build({ coreDir, outDir, log }) {
     coreDir,
     pluginDir,
     skillsDir: 'skills',
-    version,
     log,
     extraFiles: [
       {

@@ -8,20 +8,20 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const sharedRoot = dirname(fileURLToPath(import.meta.url));
-export const adaptersRoot = resolve(sharedRoot, '..');
-export const repoRoot = resolve(adaptersRoot, '..');
-export const sharedTemplatesRoot = join(sharedRoot, 'templates');
-export const defaultCoreDir = join(repoRoot, 'core');
+const sharedRoot = dirname(fileURLToPath(import.meta.url));
+const adaptersRoot = resolve(sharedRoot, '..');
+const repoRoot = resolve(adaptersRoot, '..');
+const sharedTemplatesRoot = join(sharedRoot, 'templates');
+const defaultCoreDir = join(repoRoot, 'core');
 
 export const PLUGIN_NAME = 'snail-vibecoding';
 export const PLUGIN_DISPLAY_NAME = 'SnailFlow · 蜗牛智研';
 export const PLUGIN_TITLE_EN = 'SnailFlow';
 export const PLUGIN_TITLE_ZH = '蜗牛智研';
 export const PLUGIN_DESCRIPTION =
-  '蜗牛智研（SnailFlow）：面向 AI 编程的人机协同研发工作流平台。以五条红线为约束，把项目熟悉、需求分析、技术方案设计、需求原型设计、代码开发、测试、交付与独立审核沉淀为可安装的 AI 技能，让每一步协作有流程、有依据、有门禁。';
+  '蜗牛智研（SnailFlow）：面向 AI 编程的人机协同研发工作流平台。以五条红线为约束，把项目熟悉、需求分析、技术方案设计、需求原型设计、代码开发、测试、交付与独立审核沉淀为可安装的 AI 技能，并提供完整研发串行流水线：人只需输入需求与做关键审核 / 决策，AI 自动编排各阶段与独立评审 Agent；已适配 ZCode、Deepseek Harness、Qoder CN、Codex 桌面端。';
 export const PLUGIN_DESCRIPTION_EN =
-  'SnailFlow is a human–AI collaborative development workflow platform for AI coding tools. Built on five non-negotiable guardrails, it packages onboarding, requirements, technical design, prototyping, development, testing, delivery, and independent review into installable skills, so every step is structured, evidence-based, and gated.';
+  'SnailFlow is a human–AI collaborative development workflow platform for AI coding tools. Built on five non-negotiable guardrails, it packages onboarding, requirements, technical design, prototyping, development, testing, delivery, and independent review into installable skills, and provides a full serial R&D pipeline where the human only supplies the requirement, reviews, and decides while AI orchestrates isolated stage and review agents. Available for ZCode, Deepseek Harness, Qoder CN, and Codex desktop.';
 
 /** 解析 frontmatter 中的标量值（支持双引号 JSON 字符串、单引号字符串与普通文本）。 */
 function parseScalar(rawValue, label) {
@@ -46,7 +46,7 @@ function parseScalar(rawValue, label) {
  * 解析简单 YAML frontmatter（仅支持本平台使用的标量键值与对象列表）。
  * 返回 { data, body }，body 去掉 frontmatter 后紧跟的一个空行并保证以换行结尾。
  */
-export function parseFrontmatter(markdown, label = '文档') {
+function parseFrontmatter(markdown, label = '文档') {
   const normalized = String(markdown).replace(/\r\n/g, '\n');
   const match = normalized.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
   if (!match) {
@@ -112,7 +112,7 @@ export function parseFrontmatter(markdown, label = '文档') {
  * 从 core/skills/<链路>/*.md 加载全部技能定义。
  * 每个技能定义包含工具无关的 frontmatter 元信息与技能正文，references 全部指向 core/ 内文件。
  */
-export function loadSkills(coreDir = defaultCoreDir) {
+function loadSkills(coreDir = defaultCoreDir) {
   const skillsRoot = join(coreDir, 'skills');
   if (!existsSync(skillsRoot)) {
     throw new Error(`缺少技能目录：${skillsRoot}`);
@@ -185,7 +185,7 @@ export function loadSkills(coreDir = defaultCoreDir) {
  * 从 core/skills/commands/*.md 加载全部命令模板。
  * 命令按绑定技能的 order 排序，保证各适配器命令顺序一致。
  */
-export function loadCommands(coreDir = defaultCoreDir) {
+function loadCommands(coreDir = defaultCoreDir) {
   const skills = loadSkills(coreDir);
   const skillOrder = new Map(skills.map((skill) => [skill.name, skill.order]));
   const commandsRoot = join(coreDir, 'skills', 'commands');
@@ -240,7 +240,7 @@ export function readText(path) {
 }
 
 /** 渲染 {{KEY}} 占位符，缺值立即报错。 */
-export function render(template, values) {
+function render(template, values) {
   return template.replace(/\{\{(\w+)\}\}/g, (match, key) => {
     if (!(key in values)) {
       throw new Error(`模板占位符未提供值：${match}`);
@@ -250,7 +250,7 @@ export function render(template, values) {
 }
 
 /** 复制必需的核心内容，缺失立即报错。 */
-export function copyRequired(source, target) {
+function copyRequired(source, target) {
   if (!existsSync(source)) {
     throw new Error(`缺少核心内容：${source}`);
   }
@@ -263,7 +263,7 @@ export function readPluginVersion() {
 }
 
 /** 渲染单个技能的 SKILL.md（所有工具共用 Agent Skills 格式）。 */
-export function renderSkill(skill) {
+function renderSkill(skill) {
   return `---\nname: ${skill.name}\ndescription: ${skill.description}\n---\n\n${skill.body}`;
 }
 
@@ -275,7 +275,6 @@ export function writeSkills({
   coreDir = defaultCoreDir,
   pluginDir,
   skillsDir = 'skills',
-  version,
   log,
   extraFiles = [],
 }) {
@@ -289,7 +288,7 @@ export function writeSkills({
       copyRequired(join(coreDir, ref.from), join(refsDir, ref.to));
     }
 
-    writeFileSync(join(skillDir, 'SKILL.md'), renderSkill(skill, version), 'utf8');
+    writeFileSync(join(skillDir, 'SKILL.md'), renderSkill(skill), 'utf8');
     log?.(`技能：${skill.name}`);
   }
 
@@ -327,7 +326,7 @@ function toQoderCommand(markdown, skillName) {
 }
 
 /** 渲染单个命令文件内容。mode: zcode | qoder */
-export function renderCommand(command, { mode, version }) {
+function renderCommand(command, { mode, version }) {
   const renderedBody = render(command.body, {
     PLUGIN_NAME,
     PLUGIN_DESCRIPTION,
@@ -367,7 +366,7 @@ export function writeCommands({ coreDir = defaultCoreDir, pluginDir, mode, versi
 }
 
 /** 生成插件 README 的组件表（全部技能 + 可选命令）。 */
-export function buildComponentTable({ includeCommands = false, coreDir = defaultCoreDir } = {}) {
+function buildComponentTable({ includeCommands = false, coreDir = defaultCoreDir } = {}) {
   const rows = ['| 组件 | 名称 | 说明 |', '| --- | --- | --- |'];
   for (const skill of loadSkills(coreDir)) {
     rows.push(`| 技能 | \`${skill.name}\` | ${skill.summary} |`);

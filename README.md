@@ -1,6 +1,6 @@
 # snail-platform-vibecoding
 
-面向 AI 辅助编程的**人机协同研发平台**：一套工具无关的规则、流程与资产，可**直接集成进任意项目**，也可**转换为 ZCode / Deepseek Harness / Qoder CN / Codex 的桌面端插件或技能包**安装使用。
+面向 AI 辅助编程的**人机协同研发平台**：一套工具无关的规则、流程与资产，可**直接集成进任意项目**，也可**转换为 ZCode / Deepseek Harness / Qoder CN / Codex 的桌面端插件或技能包**安装使用；内置**完整研发串行流水线**（人只输入需求、AI 自动编排阶段与独立评审 Agent、人只做审核与决策）。
 
 > 核心原则：**人驱动 AI、人 + AI 共同审核** —— 人负责目标设定、上下文供给、关键决策、最终把关；AI 负责信息整理、方案生成、代码产出、测试验证、交付上线。
 >
@@ -37,7 +37,7 @@ git clone <本仓库> && cd snail-platform-vibecoding
 npm run build:integration
 ```
 
-产物：`dist/integration/.snail-vibecoding/`（`rules/ chains/ skills/ templates/` + 入口 `README.md`）。
+产物：`dist/integration/.snail-vibecoding/`（`rules/ chains/ pipelines/ skills/ templates/` + 入口 `README.md`）。
 
 ### 2. 拷贝到目标项目
 
@@ -53,7 +53,8 @@ npm run build:integration
 执行任何开发任务前，先阅读 `.snail-vibecoding/README.md`，并遵守：
 1. `rules/red-lines.md` 的五条红线（强制）；
 2. `chains/` 中当前环节的输入、产出物与门禁要求（各环节独立使用，无需按序执行）；
-3. `templates/` 与各环节 `templates/` 的产出物模板。
+3. `pipelines/` 的完整研发串行流水线协议（人只输入需求、AI 自动编排、人只做审核与决策时遵循）；
+4. `templates/` 与各环节 `templates/` 的产出物模板。
 ```
 
 ### 4. 验证接入

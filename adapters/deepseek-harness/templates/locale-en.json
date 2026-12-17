@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "SnailFlow",
-    "description": "Human–AI collaborative development workflow platform with five guardrails and eight installable engineering chains."
+    "description": "Human–AI collaborative development workflow platform: five guardrails, eight installable engineering chains, and a full serial R&D pipeline where the human only supplies the requirement, reviews, and decides."
   }
 }
