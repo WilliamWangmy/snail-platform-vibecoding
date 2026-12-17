@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "SnailFlow",
-    "description": "Human–AI collaborative development workflow platform: five guardrails, eight installable engineering chains, and a full serial R&D pipeline where the human only supplies the requirement, reviews, and decides."
+    "description": "SnailFlow is a tool-agnostic R&D workflow platform for AI coding tools with 10 installable skills covering eight chains—project onboarding, requirements analysis, technical design, prototype design, development, testing, delivery, and independent review—plus a full serial R&D pipeline (requirements analysis → requirements review → technical design → design review → coding → code review → testing → delivery). Five guardrails keep AI grounded, honest, and in-scope; checklist-driven gates, per-round audit records, and traceable documents and indexes make every step evidence-based. Each stage and each review round runs in an isolated agent, and rejected work returns to the original stage agent for rework, so the human only handles key reviews, decisions, and delivery approval. Works with ZCode, Deepseek Harness, Qoder CN, and Codex desktop, adapting automatically to L1 full automation / L2 semi-automation / L3 task-card fallback based on host capabilities."
   }
 }

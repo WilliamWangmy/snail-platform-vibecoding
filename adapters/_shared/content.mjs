@@ -19,9 +19,9 @@ export const PLUGIN_DISPLAY_NAME = 'SnailFlow · 蜗牛智研';
 export const PLUGIN_TITLE_EN = 'SnailFlow';
 export const PLUGIN_TITLE_ZH = '蜗牛智研';
 export const PLUGIN_DESCRIPTION =
-  '蜗牛智研（SnailFlow）：面向 AI 编程的人机协同研发工作流平台。以五条红线为约束，把项目熟悉、需求分析、技术方案设计、需求原型设计、代码开发、测试、交付与独立审核沉淀为可安装的 AI 技能，并提供完整研发串行流水线：人只需输入需求与做关键审核 / 决策，AI 自动编排各阶段与独立评审 Agent；已适配 ZCode、Deepseek Harness、Qoder CN、Codex 桌面端。';
+  '蜗牛智研（SnailFlow）是一套面向 AI 编程的工具无关研发流程平台，内置 10 个可安装技能：覆盖项目熟悉、需求分析、技术方案设计、需求原型设计、代码开发、测试、交付与独立审核 8 条链路，并提供完整研发串行流水线（需求分析 → 需求评审 → 技术方案 → 方案评审 → 编码 → 代码审核 → 测试 → 交付）。以五条红线约束 AI 行为，强制按清单门禁、按轮输出审核记录、产出可追溯文档与索引；每个阶段与每轮评审使用独立 Agent，评审不通过自动回到原阶段返工，人只负责关键审核、决策与交付确认。支持 ZCode、Deepseek Harness、Qoder CN、Codex 桌面端，按宿主能力自动适配 L1 完整自动 / L2 半自动 / L3 任务卡模式。';
 export const PLUGIN_DESCRIPTION_EN =
-  'SnailFlow is a human–AI collaborative development workflow platform for AI coding tools. Built on five non-negotiable guardrails, it packages onboarding, requirements, technical design, prototyping, development, testing, delivery, and independent review into installable skills, and provides a full serial R&D pipeline where the human only supplies the requirement, reviews, and decides while AI orchestrates isolated stage and review agents. Available for ZCode, Deepseek Harness, Qoder CN, and Codex desktop.';
+  'SnailFlow is a tool-agnostic R&D workflow platform for AI coding tools with 10 installable skills covering eight chains—project onboarding, requirements analysis, technical design, prototype design, development, testing, delivery, and independent review—plus a full serial R&D pipeline (requirements analysis → requirements review → technical design → design review → coding → code review → testing → delivery). Five guardrails keep AI grounded, honest, and in-scope; checklist-driven gates, per-round audit records, and traceable documents and indexes make every step evidence-based. Each stage and each review round runs in an isolated agent, and rejected work returns to the original stage agent for rework, so the human only handles key reviews, decisions, and delivery approval. Works with ZCode, Deepseek Harness, Qoder CN, and Codex desktop, adapting automatically to L1 full automation / L2 semi-automation / L3 task-card fallback based on host capabilities.';
 
 /** 解析 frontmatter 中的标量值（支持双引号 JSON 字符串、单引号字符串与普通文本）。 */
 function parseScalar(rawValue, label) {

@@ -1,210 +1,236 @@
-# snail-platform-vibecoding
+# SnailFlow · 蜗牛智研（snail-platform-vibecoding）
 
-面向 AI 辅助编程的**人机协同研发平台**：一套工具无关的规则、流程与资产，可**直接集成进任意项目**，也可**转换为 ZCode / Deepseek Harness / Qoder CN / Codex 的桌面端插件或技能包**安装使用；内置**完整研发串行流水线**（人只输入需求、AI 自动编排阶段与独立评审 Agent、人只做审核与决策）。
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Node.js >= 18](https://img.shields.io/badge/Node.js-%3E%3D18-339933?logo=node.js&logoColor=white)](#环境要求)
+[![Skills](https://img.shields.io/badge/skills-10-blue)](#核心特性)
+[![Tools](https://img.shields.io/badge/tools-ZCode%20%7C%20Deepseek%20Harness%20%7C%20Qoder%20CN%20%7C%20Codex-blueviolet)](#支持的桌面端工具)
 
-> 核心原则：**人驱动 AI、人 + AI 共同审核** —— 人负责目标设定、上下文供给、关键决策、最终把关；AI 负责信息整理、方案生成、代码产出、测试验证、交付上线。
+面向 AI 编程的**人机协同研发平台**：一套工具无关的规则、流程、技能与模板资产，可直接集成进任意项目，也可转换为 **ZCode / Deepseek Harness / Qoder CN / Codex** 桌面端插件使用。
+
+平台内置**完整研发串行流水线**：人只需输入需求并做关键审核 / 决策，AI 自动编排各阶段与独立评审 Agent，将需求分析 → 需求评审 → 技术方案 → 方案评审 → 编码 → 代码审核 → 测试 → 交付串成端到端研发闭环。
+
+> 核心原则：**人驱动 AI、人 + AI 共同审核** —— 人负责目标设定、上下文供给、关键决策与最终把关；AI 负责信息整理、方案生成、代码产出、测试验证与交付执行。
 >
-> 项目熟悉链路例外：人此时是项目新手，不具备内容审核能力，由 **AI 依据实际代码自审**，人只确认熟悉范围。
+> 平台**不是**运行时系统：不记录流转状态、不替代 CI / 发布工具，而是提供一套让 AI “按流程、有依据、不跑偏”的规则与技能资产。
 
-## 这是什么
+## 目录
 
-平台内容全部维护在 `core/`（工具无关的唯一事实源）：
+- [核心特性](#核心特性)
+- [工作流总览](#工作流总览)
+- [快速开始](#快速开始)
+- [支持的桌面端工具](#支持的桌面端工具)
+- [使用方法](#使用方法)
+- [仓库结构](#仓库结构)
+- [开发与测试](#开发与测试)
+- [文档导航](#文档导航)
+- [贡献指南](#贡献指南)
+- [许可证](#许可证)
+- [当前状态与限制](#当前状态与限制)
 
-| 内容 | 说明 |
-| --- | --- |
-| **规则** | 五条红线：防幻觉、防幻读、防丢上下文、防跳门禁、防代码腐化（[权威定义](core/rules/red-lines.md)） |
-| **链路** | 项目熟悉、需求分析、技术方案设计、需求原型设计、代码开发、测试、交付、审核 —— **各环节独立使用**，审核作为门禁横切各环节 |
-| **技能** | 按链路组织的 AI 技能与提示词资产 |
-| **模板** | 各链路产出物的标准模板 |
+## 核心特性
 
-平台**不是**运行时系统：不记录链路状态、不代替 CI / 发布工具，只提供一套让 AI "按流程、有依据、不跑偏"地工作的规则与资产。
+- **五条红线**：防幻觉、防幻读、防丢失上下文、防跳门禁、防代码腐化，贯穿所有链路与技能（[权威定义](core/rules/red-lines.md)）。
+- **8 条独立研发链路**：项目熟悉、需求分析、技术方案设计、需求原型设计、代码开发、测试、交付、独立审核；既可按需单独使用，也可按需串联。
+- **完整研发串行流水线**：`pipeline` 技能 / `/snail-pipeline` 自动编排 02 需求分析 → 08 需求分析审核 → 03 技术方案设计 → 08 技术方案审核 → 05 代码开发 → 08 代码开发审核 → 06 测试 → 07 交付；每阶段与每轮评审使用独立 Agent，评审不通过回到原阶段 Agent 返工，人只做决策、阶段验收与交付确认。
+- **门禁与可追溯产出物**：清单式门禁、按轮审核记录、对话确认、需求目录 / 全局两级索引、07 交付包；关键结论必须回到源码 / 文档 / 官方文档 / 人确认。
+- **10 个可安装技能 + 命令**：`project-onboarding`、`module-onboarding`、`requirement-analysis`、`technical-design`、`prototype-design`、`development`、`testing`、`delivery`、`gate-review`、`pipeline`，以及对应 `/snail-*` 命令（ZCode / Qoder CN）。
+- **四工具桌面端适配**：同一份 `core/` 唯一事实源自动生成 ZCode、Deepseek Harness、Qoder CN、Codex 插件产物；按宿主能力适配 L1 完整自动 / L2 半自动 / L3 人工任务卡并如实降级。
+- **工具无关 + 零依赖构建**：核心内容为 Markdown + YAML frontmatter；构建脚本仅使用 Node.js 内置模块，自动校验结构、红线、引用与产物一致性。
 
-> **当前状态**：01 项目熟悉、02 需求分析、03 技术方案设计、04 需求原型设计、05 代码开发、06 测试、07 交付、08 审核链路与完整研发串行流水线（`pipeline` 技能 / `/snail-pipeline`，v1.0）已定版；构建链路可用，ZCode、Deepseek Harness、Qoder CN、Codex 桌面端适配器已实现（结构校验通过，真实桌面端安装 / 加载需人工验证；流水线 L1 / L2 / L3 能力映射见 [完整研发串行链路设计](docs/05-完整研发串行链路设计.md)）；技能库与产出物模板均已可用（见文末[当前状态](#当前状态)）。
+## 工作流总览
 
-## 快速开始：方式一 · 项目直连集成
+### 八条独立链路
 
-把平台内容拷贝进目标项目，目标项目中的 AI 在规则与链路约束下工作。
+| 链路 | 作用 | 主要产出 |
+| --- | --- | --- |
+| 01 项目熟悉 | 快速了解项目或指定模块 / 业务功能 | `项目概览.md` / 模块功能熟悉文档（Mermaid 图 + 规则拆表） |
+| 02 需求分析 | 核对现状、拆解功能 / 非功能需求与业务规则，确认阻塞项 | 需求基线、业务流程 / 交互 / 状态图、功能用例点 |
+| 03 技术方案设计 | 调研官方文档 / 开源项目 / 源码，比较候选方案并产出设计 | 技术方案、依据清单、质量属性设计、实施任务 |
+| 04 需求原型设计 | 以 HTML 或 Vue + 静态 mock 数据做页面 / 交互 / 状态原型 | 原型目录（入口 + 静态 mock + 原型 README） |
+| 05 代码开发 | 按技术方案或简单需求实现代码，完成自测与影响确认 | 功能代码 + 必要测试代码（**代码即产出物，不产出文档**） |
+| 06 测试 | 展开需求实现核对、业务流转与代码缺陷、并发 / 压力用例 | 测试用例与测试结果文档（支持父 / 子文档） |
+| 07 交付 | 提交前门禁、交付方案、提交 / MR、按需打包 / 部署 / 回滚 | 交付方案与执行记录 + 交付包复制件 |
+| 08 独立审核 | 独立新会话站在下一个链路视角审核上游产出物 | 按轮审核记录（只写不通过项，不修改历史轮次） |
 
-### 前置条件
+### 完整串行流水线
 
-- Node.js >= 18（仅构建时需要，零第三方依赖）
-- 目标项目使用的 AI 工具支持读取 `AGENTS.md`（ZCode 等支持；否则把下方引导内容放入该工具对应的规则入口）
+```text
+02 需求分析 → 08 需求分析审核 → 03 技术方案设计 → 08 技术方案审核
+→ 05 代码开发 → 08 代码开发审核 → 06 测试 → 07 交付
+```
 
-### 1. 构建集成包
+- 默认不包含 04 需求原型（可按配置插入 03 与 05 之间）；08 测试 / 交付审核按需启用。
+- 每阶段独立阶段 Agent，每轮评审全新独立评审 Agent；评审不通过回原阶段 Agent 返工并新建下一轮审核记录。
+- 总控 Agent 维护 `docs/snail-vibecoding/<需求编号>/00-pipeline/交接卡.md`（最小交接物，不是状态库）；05 结构化交接摘要由总控写入交接卡 05 段。
+- 详细协议、人工门禁与四工具映射见 [完整研发串行链路设计](docs/05-完整研发串行链路设计.md) 与 [`core/pipelines/full-rd.md`](core/pipelines/full-rd.md)。
+
+### 产出物目录
+
+```text
+docs/snail-vibecoding/
+├── README.md                         # 全局索引（2.0 需求目录索引 + 2.1~2.7）
+├── 01-onboarding/                    # 01 项目熟悉（项目级）
+└── <需求编号>/
+    ├── README.md                     # 需求级索引
+    ├── 00-pipeline/交接卡.md          # 流水线模式交接卡（可选）
+    ├── 02-requirement-analysis/
+    ├── 03-technical-design/
+    ├── 04-prototype-design/
+    ├── 06-testing/
+    ├── 07-delivery/
+    └── 08-review/                    # <需求编号>-<审核类型>-第N轮.md
+```
+
+审核按轮分文件（复审新建第 N+1 轮、不修改历史轮次）；05 代码只变更目标项目源码，不产出文档、不更新索引；07 交付包将最终审核通过的文档类产出物复制到 `07-delivery/` 并重命名 `<需求编号>-<链路名>`（05 代码不复制）。
+
+## 快速开始
+
+### 环境要求
+
+- **Node.js >= 18**（仅构建 / 测试时需要，零第三方依赖）
+- 目标项目 AI 工具支持读取 `AGENTS.md`，或使用已适配的桌面端插件
 
 ```bash
-git clone <本仓库> && cd snail-platform-vibecoding
-npm run build:integration
+git clone https://github.com/WilliamWangmy/snail-platform-vibecoding.git
+cd snail-platform-vibecoding
+npm install   # 无需安装依赖，可省略
 ```
 
-产物：`dist/integration/.snail-vibecoding/`（`rules/ chains/ pipelines/ skills/ templates/` + 入口 `README.md`）。
+### 方式一：项目直连集成
 
-### 2. 拷贝到目标项目
+1. 构建集成包：
 
-将 `.snail-vibecoding/` 整个目录拷贝到目标项目**根目录**。
+   ```bash
+   npm run build:integration
+   ```
 
-### 3. 在目标项目接入规则入口
+   产物：`dist/integration/.snail-vibecoding/`（`rules/ chains/ pipelines/ skills/ templates/` + 入口 `README.md`）。
 
-在目标项目的 `AGENTS.md`（或对应工具的规则入口）中追加：
+2. 将 `.snail-vibecoding/` 整个目录拷贝到目标项目**根目录**。
 
-```markdown
-## 人机协同研发平台（.snail-vibecoding）
+3. 在目标项目的 `AGENTS.md`（或对应工具的规则入口）中追加：
 
-执行任何开发任务前，先阅读 `.snail-vibecoding/README.md`，并遵守：
-1. `rules/red-lines.md` 的五条红线（强制）；
-2. `chains/` 中当前环节的输入、产出物与门禁要求（各环节独立使用，无需按序执行）；
-3. `pipelines/` 的完整研发串行流水线协议（人只输入需求、AI 自动编排、人只做审核与决策时遵循）；
-4. `templates/` 与各环节 `templates/` 的产出物模板。
-```
+   ```markdown
+   ## 人机协同研发平台（.snail-vibecoding）
 
-### 4. 验证接入
+   执行任何开发任务前，先阅读 `.snail-vibecoding/README.md`，并遵守：
+   1. `rules/red-lines.md` 的五条红线（强制）；
+   2. `chains/` 中当前环节的输入、产出物与门禁要求（各环节独立使用，无需按序执行）；
+   3. `pipelines/` 的完整研发串行流水线协议（人只输入需求、AI 自动编排、人只做审核与决策时遵循）；
+   4. `templates/` 与各环节 `templates/` 的产出物模板。
+   ```
 
-向 AI 提一个任务，检查它是否做到：先确认当前所处链路 → 结论回到源码 / 文档核实（正文不列依据） → 产出后按门禁清单自检。若 AI 未加载规则，检查 `AGENTS.md` 中的引用路径是否正确。
+4. 验证：向 AI 提一个任务，确认其先确认当前链路 → 回源码 / 文档核实 → 按门禁清单自检。升级时重新构建并覆盖 `.snail-vibecoding/`；该目录为生成物，**不要手工修改**。
 
-### 升级
+### 方式二：桌面端插件安装
 
-重新执行 `npm run build:integration`，用新产物覆盖目标项目的 `.snail-vibecoding/` 即可。该目录是生成物，**不要手工修改**；内容变更一律回到本仓库 `core/`。
+`npm run build:plugin` 将 `core/` 转换为各工具插件包到 `dist/plugins/<tool>/`；`npm run build:github` 生成并同步入库的 GitHub 安装分发产物（`plugins/`、根 `marketplace.json`、`.agents/plugins/marketplace.json`、`deepseek-harness/index.json`）。
 
-## 方式二 · 桌面端插件安装（ZCode / Deepseek Harness / Qoder CN / Codex 已适配）
+| 工具 | 安装方式 | 产物 |
+| --- | --- | --- |
+| **ZCode** | 本地目录 marketplace / GitHub 仓库 marketplace / 手动拷贝技能与命令 | `plugins/zcode/snail-vibecoding/`（10 技能 + 10 命令） |
+| **Deepseek Harness** | 本地目录插件（Plugins → Add plugin）/ GitHub 插件索引 / 手动拷贝技能 | `plugins/deepseek-harness/snail-vibecoding/` |
+| **Qoder CN** | 桌面端导入 ZIP（扩展 → 插件 → 添加插件 → 导入插件）/ 手动拷贝 | `plugins/qoder/snail-vibecoding-<版本>.zip` |
+| **Codex** | 项目级 / 个人级本地 marketplace / GitHub marketplace 导入 / 手动拷贝技能 | `plugins/codex/`（插件目录 + marketplace 模板） |
 
-`npm run build:plugin` 将 `core/` 转换为各工具的桌面端插件 / 技能包产物，输出到 `dist/plugins/<tool>/`；技能与命令定义统一维护在 `core/skills/`，四个适配器共享 `adapters/_shared/` 的渲染与工具格式转换逻辑。当前安装范围以**桌面端界面**为准，不包含各工具 CLI 流程。
+完整安装步骤、验证、更新与卸载见：
 
-> 完整桌面端安装步骤（目录位置、Windows / macOS 写法、验证、更新与卸载）见 [桌面端平台插件安装指南](docs/02-平台插件安装指南.md)。
+- [桌面端平台插件安装指南](docs/02-平台插件安装指南.md)
+- [GitHub 安装指南](docs/03-GitHub安装指南.md)
 
-| 工具 | 状态 |
-| --- | --- |
-| ZCode | ✅ 已实现（结构校验通过；本地目录 marketplace 方式用户已验证）。产物：`dist/plugins/zcode/snail-vibecoding/`（10 个技能 + 10 个命令，含 `pipeline` / `/snail-pipeline` 与本工具 host-profile）；本地 marketplace：[marketplace.json](marketplace.json) |
-| Deepseek Harness | ✅ 已实现（结构校验 + 插件入口功能测试通过）。产物：`dist/plugins/deepseek-harness/snail-vibecoding/`（本地目录插件：`package.json` + `cordis.patch.yml` + `index.js` + 10 个技能 + `locale/` + `icon.svg`；`pipeline` 附带 host-profile） |
-| Qoder CN | ✅ 已实现（结构校验通过）。产物：`dist/plugins/qoder/snail-vibecoding-<版本>.zip`（桌面端导入插件用）与 `dist/plugins/qoder/snail-vibecoding/`（`.qoder-plugin/plugin.json` + 10 个技能 + 10 个命令；`pipeline` 为 L2 半自动 / L3 人工兜底并附 host-profile） |
-| Codex | ✅ 已实现（结构校验通过）。产物：`dist/plugins/codex/`（`.agents/plugins/marketplace.json` + `marketplace-personal.json` + `plugins/snail-vibecoding/`，含双 manifest 与 10 个技能；`pipeline` 附带 host-profile） |
+> Qoder CN 使用流水线前需一次性在 **设置 → 智能体** 按插件 `skills/pipeline/references/qoder-agents/` 中的 7 个模板创建角色智能体并开启「允许指派」，详见 [Qoder CN 适配说明](adapters/qoder/README.md)。
 
-> **桌面端本地安装方式**：ZCode 为本地目录 marketplace（`marketplace.json` 指向本地插件目录，用户已验证）；Deepseek Harness 为单插件目录（**Plugins → Add plugin**）；Qoder CN 为单插件 ZIP（**扩展 → 插件 → 添加插件 → 导入插件**，不支持文件夹）；Codex 为本地 marketplace 文件（项目级 `.agents/plugins/marketplace.json` + `plugins/`，或个人级 `~/.agents/plugins/marketplace.json` + `~/.codex/plugins/`，重启桌面端后在 **Plugins** 安装）。各工具验证状态见 [桌面端平台插件安装指南](docs/02-平台插件安装指南.md)。
+## 支持的桌面端工具
 
-> **GitHub 安装方式（可选）**：本仓库已内置 GitHub 安装分发产物（根 `marketplace.json`、`.agents/plugins/marketplace.json`、`plugins/`、`deepseek-harness/index.json`）。ZCode / Codex 桌面端可添加 GitHub 仓库 `WilliamWangmy/snail-platform-vibecoding`；Deepseek Harness 桌面端添加插件索引源 `https://raw.githubusercontent.com/WilliamWangmy/snail-platform-vibecoding/main/deepseek-harness/index.json`；Qoder CN 桌面端从 GitHub 下载 `plugins/qoder/snail-vibecoding-<版本>.zip` 后导入 ZIP。详见 [GitHub 安装指南](docs/03-GitHub安装指南.md)。
+| 工具 | 流水线能力等级 | 说明 |
+| --- | --- | --- |
+| **ZCode** | L1 完整自动 | 使用 `Agent` / `SendMessage` / `AskUserQuestion` 编排独立阶段 / 评审 Agent，返工可回原阶段 Agent；需关闭“Agent 问题 5 分钟自动继续” |
+| **Deepseek Harness** | L1 完整自动（需桌面端冒烟验证） | 使用 `subagent` / `send_message` / `ask_user_question` / `wait_agent` |
+| **Codex** | L1 完整自动（需目标桌面版本实测） | 显式要求 `spawn_agent` / `send_input` / `resume_agent` / `request_user_input`；不可用时降级 L3 |
+| **Qoder CN** | L2 半自动 + L3 人工兜底 | 自定义智能体 / Agent Team 对话委派；不承诺原会话恢复、每轮独立评审或严格串行 |
 
-### ZCode 安装方式（三选一）
+各工具详细能力映射、标准调用序列与降级方式见插件内 `pipeline` 技能的 `references/host-profile.md`，以及 [完整研发串行链路设计](docs/05-完整研发串行链路设计.md)。
 
-- **方式 A · 本地目录 marketplace（推荐本地）**：拉取本仓库（根 `marketplace.json` 指向入库的 `plugins/zcode/snail-vibecoding/`；若修改了 `core/` / `adapters/`，先执行 `npm run build:github`）→ ZCode **Plugin Marketplace → Add → Add Plugin Marketplace** → 粘贴本仓库根目录 → **Personal → `snail-platform-dev` → `snail-vibecoding` → Install** → 新任务验证 `/snail-requirement REQ-20261214-01 订单导出`。
-- **方式 B · GitHub 仓库 marketplace**：同一入口填写 GitHub 仓库 `WilliamWangmy/snail-platform-vibecoding` → Personal 安装 `snail-vibecoding` → 新任务验证。
-- **方式 C · 手动拷贝技能与命令（不用插件）**：把 `plugins/zcode/snail-vibecoding/skills/*` 拷到 `<目标项目>/.zcode/skills/`（或 `~/.zcode/skills/`、`.agents/skills/`），把 `commands/*.md` 拷到 `<目标项目>/.zcode/commands/`（或 `~/.zcode/commands/`、`.agents/commands/`）→ 新任务验证 `/snail-*` 命令与技能。
+## 使用方法
 
-详细步骤、验证、更新与卸载见 [docs/02 第二节](docs/02-平台插件安装指南.md#二zcode-安装方式)。
+### 触发完整流水线
 
-### Deepseek Harness 安装方式（三选一）
+在已安装插件的 AI 工具中：
 
-- **方式 A · 本地目录插件（推荐本地）**：Deepseek Harness 桌面端 → **Plugins → Add plugin** → 选择 `<本仓库>/plugins/deepseek-harness/snail-vibecoding`（或本地构建后的 `dist/plugins/deepseek-harness/snail-vibecoding`）→ 启用插件 → 新会话验证 `/requirement-analysis REQ-20261214-01 订单导出`。
-- **方式 B · GitHub 插件索引**：设置 → 插件 → 实验性插件开启自定义插件索引 → **Discover → Add index source** 添加 `https://raw.githubusercontent.com/WilliamWangmy/snail-platform-vibecoding/main/deepseek-harness/index.json`（仓库需公开）→ 安装 `snail-vibecoding` → 重启 / 新会话验证。
-- **方式 C · 手动拷贝技能目录（不用插件）**：把 `plugins/deepseek-harness/snail-vibecoding/skills/*` 拷到 `<目标项目>/.agents/skills/`、`~/.agents/skills/`、`.dsh/skills/` 或 `~/.dsh/skills/`（选一处，不要同名副本）→ 新会话验证 `/project-onboarding 整个项目` 等技能。
+- **ZCode**：`/snail-pipeline <需求描述或需求编号>`
+- **Qoder CN**：`/snail-pipeline <需求描述或需求编号>`（按 `host-profile.md` 先在设置中创建角色智能体）
+- **Deepseek Harness**：`/pipeline <需求描述或需求编号>`
+- **Codex**：`$pipeline <需求描述或需求编号>`（或要求“按 pipeline 技能执行完整研发串行流水线”）
 
-详细步骤、验证、更新与卸载见 [docs/02 第三节](docs/02-平台插件安装指南.md#三deepseek-harness-安装方式)。
+支持子指令：`resume <需求编号>`、`status <需求编号>`、`next <需求编号>`、`rework <需求编号>`。
 
-### Qoder CN 安装方式（二选一）
+### 按环节独立使用
 
-- **方式 A · 导入插件 ZIP（推荐）**：来源可从 GitHub 下载 `plugins/qoder/snail-vibecoding-<版本>.zip`，或本地执行 `npm run build:plugin` 后使用 `dist/plugins/qoder/snail-vibecoding-<版本>.zip` → Qoder CN **扩展 → 插件 → 添加插件 → 导入插件** → 选择**单个 ZIP**（不支持文件夹）→ 核对 10 个技能 / 10 个命令后安装并启用 → 新会话在 `/` 面板验证。Qoder CN 桌面端不支持 GitHub / Git URL 直接安装。
-- **方式 B · 手动拷贝技能与命令（不用插件）**：把 `plugins/qoder/snail-vibecoding/skills/*` 拷到 `<目标项目>/.qoder/skills/`（或 `~/.qoder-cn/skills/`、`.agents/skills/`），把 `commands/*.md` 拷到 `<目标项目>/.qoder/commands/`（或 `~/.qoder-cn/commands/`）→ 新会话或重载验证。
+| 场景 | ZCode / Qoder CN 命令 | Deepseek Harness / Codex 技能 |
+| --- | --- | --- |
+| 熟悉整个项目 | `/snail-onboarding 整个项目` | `project-onboarding` |
+| 熟悉模块 / 业务功能 | `/snail-module auth` | `module-onboarding` |
+| 分析需求 | `/snail-requirement REQ-20261214-01 订单导出` | `requirement-analysis` |
+| 设计技术方案 | `/snail-design REQ-20261214-01 订单导出` | `technical-design` |
+| 设计需求原型 | `/snail-prototype REQ-20261214-01 订单导出` | `prototype-design` |
+| 实现代码 | `/snail-develop <03 方案路径或简单需求>` | `development` |
+| 设计 / 执行测试 | `/snail-test REQ-20261214-01 订单导出` | `testing` |
+| 交付 | `/snail-deliver REQ-20261214-01 订单导出` | `delivery` |
+| 独立审核 | `/snail-review <被审对象>`（**新会话**） | `gate-review`（**新会话**） |
 
-详细步骤、验证、更新与卸载见 [docs/02 第四节](docs/02-平台插件安装指南.md#四qoder-cn-安装方式)。
-
-### Codex 安装方式（四选一）
-
-- **方式 A · 项目级本地 marketplace**：
-  - 仓库产物：把 `plugins/codex/snail-vibecoding/` 拷到 `<目标项目>/plugins/codex/snail-vibecoding/`，把根 `.agents/plugins/marketplace.json` 拷到 `<目标项目>/.agents/plugins/marketplace.json`；
-  - 或 dist 产物：把 `dist/plugins/codex/plugins/snail-vibecoding/` 拷到 `<目标项目>/plugins/snail-vibecoding/`，把 `dist/plugins/codex/.agents/plugins/marketplace.json` 拷到 `<目标项目>/.agents/plugins/marketplace.json`；
-  - 若已有 `.agents/plugins/marketplace.json`，合并 `snail-vibecoding` 条目；Codex 桌面端打开项目并重启 → **Plugins → `snail-platform` → Install**。
-- **方式 B · 个人级本地 marketplace**：把 `plugins/codex/snail-vibecoding/` 拷到 `%USERPROFILE%\.codex\plugins\snail-vibecoding\`；把 `plugins/codex/marketplace-personal.json` 复制为 `%USERPROFILE%\.agents\plugins\marketplace.json`（已有则合并条目；本地构建产物使用 `dist/plugins/codex/` 下同名路径）→ 重启 → **Plugins** 安装。
-- **方式 C · GitHub 仓库 marketplace 导入**：在 Codex 桌面端支持 **Import marketplace / 添加市场** 的入口填 Source `https://github.com/WilliamWangmy/snail-platform-vibecoding`、Path 留空（根 `.agents/plugins/marketplace.json`）、Branch 默认 `main` → 导入并安装 `snail-vibecoding`（入口不可用时使用方式 A / B）。
-- **方式 D · 手动拷贝技能（不用 marketplace）**：把 `plugins/codex/snail-vibecoding/skills/*` 拷到 `<目标项目>/.agents/skills/` 或 `~/.agents/skills/` → 新会话用 `/skills` 或 `$requirement-analysis REQ-20261214-01 订单导出` 验证。
-
-详细步骤、验证、更新与卸载见 [docs/02 第五节](docs/02-平台插件安装指南.md#五codex-安装方式)。
-
-> 全部安装方式（含 Windows / macOS 复制命令、验证、更新、卸载与排查）见 [桌面端平台插件安装指南](docs/02-平台插件安装指南.md)；GitHub 分发与索引维护见 [GitHub 安装指南](docs/03-GitHub安装指南.md)。
-
-> 各工具适配细节与官方规范依据见 [adapters/](adapters/README.md)；安装后的行为验收（五条红线用例）见 [验收指南](docs/01-集成与插件生效验收.md)。
-
-## 日常使用：按环节独立使用
-
-八条链路当前是**彼此独立的环节**，可按需单独使用，不存在强制串行编排。
-
-| 环节 | 人做什么 | AI 做什么 | 产出物 |
-| --- | --- | --- | --- |
-| 项目熟悉 | 触发并说明熟悉范围 | 阅读源码与现有文档，产出项目概览或指定模块 / 业务功能的熟悉文档（含 Mermaid 图与规则拆表，不列依据） | 项目概览 / 模块与功能熟悉文档 |
-| 需求分析 | 提出需求、提供上下文；在会话中答复业务阻塞项与待确认业务；最终确认需求分析是否完成 | 阅读源码与文档，分析需求，梳理业务流程与交互过程，拆出功能用例点；在会话中逐项提问并闭环阻塞项 | 需求分析交付物（含业务流程、交互过程）+ 功能用例点 |
-| 技术方案设计 | 确认技术栈与规范；对 AI 提出的选型 / 决策问题做选择或输入；最终确认技术方案是否完成 | AI 先调研官方文档、成熟开源项目与项目源码，结合技术栈与业务做候选方案对比与选型；需要人拍板时会话提问（选项 + 建议，允许选择或输入）；产出含依据清单与质量属性设计的技术方案，人确认后回填 02 技术确认 | 需求技术设计方案（含依据清单） |
-| 需求原型设计 | 确认输入模式、原型形态（HTML / Vue）、页面 / 交互 / mock 范围；答复对话确认问题；最终确认原型是否完成 | 读取 02 需求分析 + 03 技术方案或简单需求描述；**基于 03 技术方案与项目源码 / 配置核实技术栈与 03 未写清细节（不得脱离 03 与项目既有技术栈，不擅自引入未约定依赖）**；按复杂度选择 HTML（单页可直接打开、零构建零安装）或 Vue（工程，沿用项目 Vue 栈；仅 03 与项目均无约定并经人确认时才用 Vue 3 + Vite）；用静态 mock 数据模拟后端，产出页面 / 交互 / 状态原型与原型目录 `README.md`；需要用户确认处以会话对话方式提供问题 + 选项 + 允许输入；完成人 + AI 10 项审核确认与最终确认 | 一个 HTML 文件或一个 Vue 工程（+ 静态 mock 数据 + 原型 README） |
-| 代码开发 | 触发编码、确认输入模式与实现方案、答复阻塞问题、逐项确认代码审核并最终确认 | 读取 03 技术方案或简单需求后按项目编码规范实现功能；注释完善精简；落实可读性 / 复用性 / 可靠性 / 安全性；完成后自测并在会话中完成人 + AI 审核确认；**代码即产出物，不产出文档**；项目要求或人指定时可按 08 第三部分独立代码审核 | 功能代码（含必要测试代码） |
-| 测试 | 确认测试范围、执行模式与结论；自行测试时执行测试；授权 AI 执行时提供环境 / 账号权限 / 操作边界；答复争议点 | 以 02 需求分析、03 技术方案（父 / 子多文档逐份）、05 代码产出物（代码即产出物、无 05 文档：代码范围 + 05 会话交付说明 + 08 审核记录如要求）为输入（轻量模式可用 02 / 人确认验收标准 + 05 轻量需求会话确认），展开三类测试用例（需求实现核对、业务流转与代码缺陷、并发 / 压力测试，含优先级与统计）；支持父 / 子测试文档（父汇总共享 / 跨端 / 追溯，子文档逐项覆盖并独立审核确认，分别登记索引 2.5）；默认仅产出测试用例由人自行执行（用例经确认交付即 06 完成），授权后按用例执行并记录结果 / 缺陷 / 回归；争议点与 05 观察项对话确认；S2 登记索引待审核、S6 确认后更新最终状态 | 测试用例与测试结果文档（`docs/snail-vibecoding/<需求编号>/06-testing/<需求ID>-<需求名称>.md`；父 / 子分别成文） |
-| 交付 | 确认需求等级与交付产出物校验；先确认《交付方案》，再确认执行范围（`仅提交` / `提交并部署`）与授权范围；逐项确认审核并最终确认 | 执行 S0 提交前门禁（标准需求 02 + 03 + 05 + 06、简单需求 05 + 06 全部通过、逐项 + 整体测试通过；不满足拦截，不执行 git / 不生成方案 / 不登记索引）；汇总引用 02 / 03 / 05 代码 / 06 测试编写唯一新写《交付方案》（引用文档、变更摘要、适用性判定、按需的执行脚本 / 备份 / 部署环境 / 回滚方案 / 生产验证）；将各链路最终审核通过版本文档类产出物复制到 `07-delivery/` 并重命名 `<需求编号>-<链路名>`；人确认方案后确认执行范围；执行提交 / MR（默认不自动合并）；提交并部署时按需备份 / 打包 / 部署 / 生产验证 / 回滚；按需适用、不强制空填；记录执行证据并更新索引 `2.7` | 交付方案与执行记录（`docs/snail-vibecoding/<需求编号>/07-delivery/<需求ID>-<需求名称>.md`，含引用文档 / 适用性判定 / 两段确认 / 提交 / MR / 按需部署 / 验证 / 回滚证据）+ 交付包复制件（`<需求编号>-需求方案.md` / `<需求编号>-技术方案.md` / `<需求编号>-需求原型/` / `<需求编号>-测试用例.md` / `<需求编号>-交付方案.md`）；仅提交为 MR 交接，提交并部署为可交付版本 |
-| 审核 | 在新会话触发、提供下游链路目标与依据、答复 AI 选项 / 思路、最终确认 | 站在下一个链路视角，在独立新会话按所属链路清单、下一个链路视角与 08 通用清单审核（文档、04 需求原型产出物或 05 代码变更；结合项目源码、官方文档、需求方案与业务），产出审核记录；文档审核人确认通过后反向更新输入文档，需求原型审核 / 代码开发审核人确认通过后更新审核记录并登记索引、不修改原型 / 代码 | 审核记录 + 更新后的输入文档（文档审核）/ 原型审核与代码审核记录及索引登记 |
-
-### 产出物目录与命名规则
-
-- **需求以需求编号流转**：每个需求一个目录 `docs/snail-vibecoding/<需求编号>/`，目录内 `README.md` 记录需求编号、需求名称、需求描述及各链路产出物链接，作为需求级索引；与全局索引 `docs/snail-vibecoding/README.md`（`2.0 需求目录索引` + 2.1~2.7 表）两级并存、同步维护。
-- **各链路产出物目录**：放在需求目录下对应环节文件夹——`02-requirement-analysis/`、`03-technical-design/`、`04-prototype-design/`、`06-testing/`、`07-delivery/`、`08-review/`；05 代码开发只变更目标项目源码、不产出文档；01 项目熟悉为项目级产出，保留在 `docs/snail-vibecoding/01-onboarding/`，不放入需求编号目录。
-- **审核产出命名**：按轮分文件，`08-review/<需求编号>-<审核类型>-第N轮.md`（如 `REQ-20261215-01-需求分析审核-第1轮.md`；审核类型：需求分析审核 / 技术方案审核 / 需求原型审核 / 代码开发审核 / 测试审核 / 交付审核），复审新建第 N+1 轮、不修改历史轮次；01 项目级审核落 `01-onboarding/<对象>-项目熟悉审核-第N轮.md`。
-- **07 交付包复制**：将各链路**最终审核通过版本**的文档类产出物复制到 `07-delivery/` 并重命名为 `<需求编号>-<链路名>`：`<需求编号>-需求方案.md`（02）、`<需求编号>-技术方案.md`（03）、`<需求编号>-需求原型/`（04，如适用）、`<需求编号>-测试用例.md`（06）、`<需求编号>-交付方案.md`（07）；05 代码不复制，以基线 → 目标 commit / 分支 / MR 标识；交付包为只读快照，不修改源文档。
-
-使用规则：
-
-- **每个环节可独立触发**，不依赖其他环节是否执行。例如：可以直接基于已有需求文档做技术方案设计，不必先跑需求分析环节。
-- 环节产出物既可以独立交付，也可以作为其他环节的输入 —— 是否衔接、如何衔接**由人决定**，平台不规定固定串行路径；若需串联，衔接条件、交接物、门禁时点与返工路径见 [链路间衔接与门禁交接设计](docs/04-链路间衔接与门禁交接设计.md)；需要“人只输入需求、由 AI 自动驱动完整链路，人只做审核与决策”时使用流水线模式，见 [完整研发串行链路设计](docs/05-完整研发串行链路设计.md) 与 `pipeline` 技能 / `/snail-pipeline`。
-- 审核门禁针对**当前环节的产出物**执行：产出物未通过门禁，不得用于后续使用。
-- **08 审核必须在与产出物不同的独立新会话中执行**，不得在同一产出会话中自审；**审核必须站在下一个链路的角度**（02 需求分析审核以 03 技术方案设计视角，结合项目技术栈 / 源码 / 业务判断需求方案是否成立；03 技术方案审核以 **全栈技术开发（04 需求原型设计 / 05 代码开发）** 视角，结合项目源码、配置、官方文档、成熟开源项目、需求方案，按**事实 / 业务 / 可靠 / 安全 + 流入编码**专项清单判断技术方案是否成立、需求功能是否可实现、能否直接流入编码；04 需求原型审核以 **05 代码开发** 视角，结合原型文件 / 静态 mock 数据 / 原型 README、02 需求与 03 第 8.2 节，以 04 专属清单（仅作判定标准）核查 HTML / Vue 形态与运行、静态 mock 边界、页面 / 交互覆盖与 05 可消费，不修改原型文件、不覆盖 04 链路内确认；05 代码开发审核以 **06 测试** 视角，结合项目源码 / diff / 配置 / 测试、03 技术方案或轻量需求会话确认、05 会话交付说明，按**业务（是否实现技术方案、业务是否闭环）/ 质量（可靠性、可读性、稳定性）/ 安全（内存泄漏、SQL 注入等安全漏洞）**三个核心维度 + 事实与准入 / 06 测试视角与验证 / 流转与放行专项清单判断代码是否符合方案与需求、是否可测试、验证是否真实）；AI 无法判定或发现问题时向人提供选项 / 思路，由人确认；文档审核在人最终确认通过后反向更新输入文档并标记审核通过，03 技术方案反向更新只追加 `方案版本` / `独立审核（08）` / `审核记录` 字段、递增版本并填 11.2 变更影响，不覆盖 03 第 12.1 / 12.2 / 12.3 与链路内人最终确认；04 需求原型审核不修改原型文件与 02 / 03 文档、不覆盖 04 链路内 S5 / S6 确认，人最终确认通过后仅更新审核记录并登记索引 `2.3 审核记录`（需求 ID / 原型目录 / 入口文件 + 原型 README 版本，所属链路 04）；05 代码开发审核不生成 05 文档、不修改代码与 03 / 02 文档、不覆盖 05 链路内 S5 / S6 确认，人最终确认通过后仅更新审核记录并登记索引 `2.3 审核记录`（代码任务 / 需求方案 ID + 基线 → 目标 commit，所属链路 05），驳回退回 05 返工并提交新 commit 后重新独立审核。
-- **02 需求分析**：出现业务阻塞项或需要人确认的业务时，AI 必须在会话中逐项提问（提供选项 / 思路与建议），人答复后回填并闭环全部待确认项与阻塞项（记录于正文第 12.1 节）；分析完成后，AI 在当前会话总结整个需求、列出全部产出物路径并请人确认，随后弹出确认「本次需求分析是否完成」——确认完成即置已通过并闭环（第 12.3 节），未完成则请用户输入未完成内容并返回修改；产出物按实际需求包含业务流程与交互过程，不适用时写明原因。
-- **03 技术方案设计**：先校验 02 输入准入；AI 必须先调研官方文档、成熟开源项目与项目源码，结合项目技术栈和业务输出技术方案、候选方案对比与依据清单；所有关键结论标注 `SRC / DOC / OSS / HUMAN` 依据编号（不得凭空捏造，无法核实标 `[待确认]` 并提问）；需要人确认 / 拍板的技术事项在会话中逐项提问（2~4 个选项 / 思路 + 建议，人可选择或直接输入），所有 03 阻塞项闭环；方案覆盖功能完整性、可用性、可靠性、安全性等质量属性；完成后在当前会话总结技术方案与全部产出物路径并弹出确认「本次技术方案设计是否完成」，确认完成则回填 02 技术确认并闭环；未人最终确认前不得作为 04 / 05 输入。
-- **04 需求原型设计**：支持 02 需求分析 + 03 技术方案（标准模式）与简单需求描述（轻量模式，双方冲突以 02 / 03 为准；超范围提供转 02 / 03、拆分、人确认简化选项）；**原型设计过程必须基于 03 技术方案与项目源码 / 配置：03 未写清楚的页面 / 交互 / 样式 / 数据 / 技术栈细节必须读取项目源码 / 配置 / 既有页面与组件核实，不得凭经验编造；技术栈（Vue 版本 / 构建工具 / 路由 / 状态管理 / UI 组件库 / 样式 / 依赖）不得脱离 03 与项目既有技术栈，不得擅自引入未约定框架 / 组件库 / 构建工具 / 依赖；03 与项目源码冲突或无法确认时须对话确认或退回 03**；按复杂度与选型规则产出**一个 HTML 文件**（简单需求 / 单页面，零构建零安装可直接打开）或**一个 Vue 工程**（页面复杂、多页面 / 复杂交互 / 组件复用；沿用项目 Vue 栈，仅 03 与项目均无约定并经人确认时才用 Vue 3 + Vite），两种形态均使用**静态 mock 数据模拟后端**（不发起真实网络请求、不接真实后端 / 数据库 / 真实鉴权，脱敏假数据，无凭据 / 生产数据）；**原型设计过程中凡涉及需要用户确认的地方（输入范围、HTML / Vue 选型、页面 / 交互 / mock 口径、需求 / 方案冲突、偏差与限制、视觉 / 权限表现、验证限制等）必须在会话中以对话方式逐项提问：说明问题与背景 / 影响，给出 2~4 个选项 / 思路 + AI 建议，允许用户直接输入自定义方案**；人答复后回填并记录原型 `README.md` 第 12.1 节，未闭环确认项不得进入 S5 / S6 或置已通过；S0~S6 含输入准入、形态 / 范围确认、原型实现与静态 mock、运行验证、S5 10 项清单人 + AI 审核确认、S6 会话总结 / 全部产出物路径 / 弹出确认「本次需求原型设计是否完成」/ 未完成返工闭环；产出 `docs/snail-vibecoding/<需求编号>/04-prototype-design/<需求ID>-<需求名称>/`（HTML 或 Vue 工程 + 原型目录 `README.md`，不另产独立 Markdown 文档），更新需求索引与全局索引 `2.0 需求目录索引` / 04 行 / `2.6 需求原型` 表；项目要求或人指定时可按 08 第四部分在独立新会话审核原型；不得修改 02 / 03 文档、不做真实接口联调与测试执行。
-- **05 代码开发**：支持完整 03 技术方案与简单需求描述两种输入；技术方案模式先校验 03 下游准入与 `阻塞 05`，轻量需求模式先确认需求理解、范围、验收标准与实现方案（超范围提供转 03 / 拆分 / 人确认选项）；编码前确认实现方案，遵循项目编码规范（无规范按通用规范并在会话说明），**修改任何代码前核对代码上下文关联与前后业务影响；共享接口 / 类型 / 配置 / 白名单 / 脱敏名单 / 公共组件改动先全仓检索调用方 / 实现方 / 前后端消费者并形成影响清单，有影响或情况不明确必须暂停并以提问方式由人确认（提供选项并允许用户自己输入），人未明确答复前保持暂停，不得猜测继续**，**强制多语言注释完善精简（每个类 / 方法 / 函数 / 事件处理 / 类型字段 / 关键参数 / 关键行与复杂逻辑，不得只有文件头注释）**，**同域重复逻辑 2 处及以上优先提取共享工具 / composable / support 类**，**按受影响端验证矩阵真实自测（后端受影响模块编译 / 测试、管理端 / 移动端 typecheck / lint、迁移脚本检查、共享改动覆盖所有受影响端，不得只跑少量纯逻辑单测）**，落实可读性、复用性、可靠性、安全性；完成后 10 项清单人 + AI 审核确认、S6 会话总结（复述影响清单与验证矩阵结果）与「本次代码开发是否完成」弹出确认；**代码即产出物，不产出任何文档、不更新索引、不落状态记录**（旧模板索引 `05-development/` 行不影响 05 交付），默认不提交 / 打包 / 发布；项目要求或人指定时可按 08 第三部分在独立新会话执行代码开发审核（覆盖两种输入模式、不覆盖 05 链路内确认，审核记录由 08 产出并登记索引 `2.3 审核记录`，06 / 07 使用前若项目要求还须 08 审核通过且被审 commit 与当前代码基线一致）。
-- **06 测试**：以 02 需求分析、03 技术方案（父 / 子多文档逐份）、05 代码产出物（代码即产出物、无 05 文档：代码范围 + 05 会话交付说明 + 08 审核记录如要求）为输入（轻量模式可用 02 / 人确认验收标准 + 05 轻量需求会话确认），S0 先校验输入准入与版本 / commit / 工作区锚定；展开三类测试用例——**需求实现核对**（需求 ↔ 技术方案 ↔ 代码行为）、**业务流转与代码缺陷**（bug、业务流转正常、业务闭环）、**并发 / 压力测试**（02 非功能需求或 03 第 7 节有并发 / 性能 / 容量要求时必测，无要求写明不适用依据，指标缺失或口径不清须对话确认，不得编造阈值；三类表均含优先级列、4.4 统计与表一致）；**父 / 子测试文档**——父文档只含共享 / 跨端 / 综合并发 / 汇总与第 9 节关联测试文档与追溯，子文档逐项覆盖自身 FR / UC / AC / 03 8.4，各自独立完成 12.2 / 12.3 并分别登记索引 2.5，子文档 12.1 可引用父 12.1 已闭环共享确认并列出相关条目，跨文档统计一致、总用例 = 父 + 各子不重复、TC ID 不冲突；**05 无文档输入与观察项**——不得要求 05 补文档或以无 05 文档判准入不满足；05 已知问题 / 代码观察项 / 偏差按对话确认归属并记录，不静默改写预期；**仅产出测试用例（人自行执行）** 模式下用例经人确认后状态置 `测试用例已交付（待人工执行）`，06 链路即完成，不访问环境、不索要账号密码、不执行测试、不得写成已通过（第 3 节可写人自行准备的环境前置条件，不含凭据、不构成授权）；**授权 AI 执行** 模式下 S0 须由人明确授权测试环境、账号权限、测试数据与操作边界、时间窗口，AI 按用例执行并记录真实结果与证据，缺陷退回 05 / 03 / 02 并回归，不修改 05 代码 / 02 / 03 文档、不伪造结果，**账号密码 / Token / 密钥不写入文档 / 索引 / 仓库 / 日志 / 截图**；编写与执行中的争议点须在会话中逐项向人提问（2~4 个选项 / 思路 + 建议，允许用户自己输入）并记录第 12.1 节；S2 成文登记索引 `2.5` 父 / 子文档状态 `待审核` 并更新 06 行 / 阅读指南；S5 按 10 项清单人 + AI 审核确认（第 10 项为预核对，不代填 S6 确认）；S6 当前会话总结测试、列出全部产出物路径（父 / 子全部）并弹出确认「本次测试是否完成」，确认完成后写入 12.3、更新最终状态与索引 2.5 最终状态并闭环，未完成则输入未完成内容返工；产出 `docs/snail-vibecoding/<需求编号>/06-testing/<需求ID>-<需求名称>.md`（12 节含第 9 节关联测试文档与追溯）；未人最终确认前不得作为 07 输入。
-- **07 交付**：先执行 S0 提交前门禁——判定需求等级（标准需求 = 02 需求分析 + 03 技术方案 + 05 代码 + 06 测试用例；简单需求 = 05 代码 + 06 测试用例，最小交付维度 = 代码 + 测试；08 审核如项目要求；04 原型可选）；必需产出物齐全且全部通过、06 逐项测试用例与整体测试结论均通过（模式 A 须人确认已执行通过 / 验收通过）、05 S5 / S6 确认通过、代码 = 已测试 / 已审核代码，任一不满足输出《交付拦截清单》并停止（**不执行任何 git 操作、不生成正式交付方案、不登记索引**）；`已通过（带条件）` 仅限上游 / 验收条件且 owner / 截止时间明确并经人确认，阻塞交付本身的条件拦截；门禁通过后 AI 基于代码 / 02 / 03 / 06 汇总编写**唯一新写交付物《交付方案》**（其余产出物只引用不复制），人先确认交付方案（`确认通过 / 驳回 / 待确认`），通过后再由人确认执行范围（`仅提交` / `提交并部署`）；交付方案包含引用文档、变更摘要、适用性判定、按需的执行脚本（如需备份先备份并校验；需要脚本且涉及回滚时回滚脚本必备）、部署环境（Docker / K8s / Jenkins / 服务器等，按需且已提供）、回滚方案、生产验证、执行顺序、执行结果、风险 / 变更记录、两段确认与 10 项审核确认；**执行脚本 / 备份 / 部署环境 / 回滚方案 / 生产验证按需求适用性判定，不适用写原因、不强制；仅提交不要求部署信息 / 回滚方案 / 脚本，无脚本需求不要求执行脚本；适用性不明确须对话确认，只有适用且不满足才拦截**；提交规范、默认不自动合并、生产 / 破坏性操作逐项人确认、凭据不落盘；S0~S6 含两段确认、S5 10 项人 + AI 审核确认、S6 会话总结 / 全部产出物路径 / 弹出确认「本次交付是否完成」/ 未完成返工；产出 `docs/snail-vibecoding/<需求编号>/07-delivery/<需求ID>-<需求名称>.md`，并在 `07-delivery/` 按 `<需求编号>-<链路名>` 复制最终审核通过版本文档类产出物组成交付包（05 代码不复制），索引新增 `2.7 交付方案 / 交付记录`；1 份模板 + 10 项门禁清单；项目要求或人指定时可按 08 第五部分在独立新会话审核（站上线 / 验收视角，不修改交付方案 / 不覆盖 07 链路内确认，通过后仅更新审核记录并登记索引 2.3）。
-- **并行子 Agent 执行**：各链路在不影响事实准确性、产出物一致性、门禁与人工确认的前提下，互不影响的独立子任务优先用多个子 Agent 并行（如按前端 / 后端 / 数据库表拆分 1B 梳理、05 影响面与各端验证并行、08 按审核维度 / 文档并行核查），由主 Agent 合并复核、统一产出并完成确认；共享写入、编号 / 统计 / 契约分配、对话确认、人逐项 / 最终确认、S5 / S6、提交 / 部署 / 回滚保持串行；工具不支持子 Agent 时按拆分顺序执行并如实说明，不得虚构并行结果；约定见 [并行子 Agent 执行约定](core/rules/parallel-agents.md)。
-- 门禁由常驻规则 + 检查清单（文档形式）执行，平台不保留流转状态库；08 审核记录作为链路交付物随产出物保存。
-
-> 表中先后顺序（项目熟悉 → … → 交付）仅为逻辑参考，不代表必须按序执行。各环节的细化设计见 [`core/chains/`](core/chains/README.md)；若需串联，衔接条件、交接物与门禁时点见 [链路间衔接与门禁交接设计](docs/04-链路间衔接与门禁交接设计.md)。
+> 08 审核必须在独立新会话执行；各链路也可以在流水线模式下自动派发独立阶段 / 评审 Agent。
 
 ## 仓库结构
 
-```
-core/                    # 工具无关的唯一事实源
-├── rules/               # 角色分工、五条红线
-├── chains/              # 八条链路定义（01-onboarding ~ 08-review）
-├── skills/              # AI 技能与提示词资产
-└── templates/           # 跨链路通用产出物模板
-adapters/                # 工具适配层（zcode、deepseek-harness、qoder、codex；_shared 为共享内容与模板）
-scripts/                 # 构建与转换脚本（零依赖 Node.js）
-tests/                   # 自动化验收测试（node:test）
-dist/                    # 本地构建产物（git 忽略）
-plugins/                 # GitHub 安装分发产物（由 npm run build:github 生成并入库）
-marketplace.json         # ZCode marketplace（生成，指向 plugins/zcode/snail-vibecoding）
-.agents/plugins/         # Codex 仓库级 marketplace（生成，指向 plugins/codex/snail-vibecoding）
-deepseek-harness/        # Deepseek Harness 插件索引 index.json（生成，GitHub raw 索引源）
-.github/workflows/       # 测试与 DSH 索引自动更新工作流
-docs/                    # 平台自身设计文档
+```text
+.
+├── core/                        # 工具无关的唯一事实源
+│   ├── rules/                   # 五条红线、并行子 Agent 约定
+│   ├── chains/                  # 01~08 八条链路定义、清单与模板
+│   ├── pipelines/               # 完整研发串行流水线协议、清单与任务卡模板
+│   ├── skills/                  # 10 个技能定义 + 10 个命令模板
+│   └── templates/               # 跨链路通用模板（全局索引、需求索引）
+├── adapters/                    # 工具适配层：zcode / deepseek-harness / qoder / codex + _shared
+├── scripts/                     # 零依赖 Node.js 构建脚本
+├── tests/                       # node:test 自动化验收测试
+├── docs/                        # 平台设计、安装、验收与流水线文档
+├── plugins/                     # GitHub 安装分发产物（生成并入库，禁止手改）
+├── marketplace.json             # ZCode marketplace（生成）
+├── .agents/plugins/             # Codex 仓库级 marketplace（生成）
+├── deepseek-harness/index.json  # Deepseek Harness 插件索引（生成）
+├── AGENTS.md                    # 本仓库 AI 常驻工作规则
+└── package.json
 ```
 
-## 常用命令
+## 开发与测试
+
+### 常用命令
 
 ```bash
-npm run build              # 构建全部（集成包 + 各工具插件，输出 dist/）
-npm run build:integration  # 只构建项目集成包
-npm run build:plugin       # 只构建各工具插件包
-npm run build:github       # 生成 GitHub 安装分发产物（plugins/、根 marketplace、DSH 索引）并同步入库
-npm test                   # 自动化验收测试
+npm run build              # 构建集成包 + 各工具插件（输出 dist/）
+npm run build:integration  # 仅构建项目集成包
+npm run build:plugin       # 仅构建各工具插件
+npm run build:github       # 构建并同步 GitHub 分发产物（plugins/、marketplace、DSH 索引）
+npm test                   # 运行自动化验收测试
 ```
 
-## 验收测试
+### 自动化测试
 
-`npm test` 验证集成包的结构、红线完整性、目标项目接线、构建可复现性；技能资产用例校验 `core/skills/` 的 10 个技能定义 / 10 个命令模板、引用映射与集成包分发，以及四个适配器产物来源于 `core/skills/`；模板资产用例校验 `core/templates/00-索引.md`（2.1~2.7 表齐全）、各链路专属模板齐全与 05 无模板约定及集成包分发；链路用例校验 01 项目熟悉、02 需求分析、03 技术方案设计、04 需求原型设计、05 代码开发、06 测试、07 交付与 08 审核链路（含第二部分技术方案审核、第三部分代码开发审核、第四部分需求原型审核、第五部分交付审核）的链路文档、模板（如有）与门禁清单；插件用例会构建并校验 ZCode / Deepseek Harness / Qoder / Codex 四个适配器的产物：ZCode 的 manifest、十个技能与十个命令及 marketplace 一致性；Deepseek Harness 的本地目录插件（`package.json`、`cordis.patch.yml`、入口 `index.js` 注册技能提供者的功能测试、`locale` / 图标与内置 10 个技能）；Qoder CN 的 `.qoder-plugin/plugin.json`、技能、Qoder 格式命令与桌面端导入 ZIP（根目录 `.qoder-plugin/plugin.json`、10 技能、10 命令）；Codex 的双 manifest、项目级 / 个人级本地 marketplace 与技能；未实现的适配器仍会被如实提示。
+`npm test` 基于 Node.js 内置 `node:test`，覆盖：
 
-插件用例还会校验 GitHub 安装分发产物：根 `marketplace.json`、`.agents/plugins/marketplace.json`、`plugins/{zcode,codex,deepseek-harness,qoder}` 与当前构建一致，`deepseek-harness/index.json` 格式 / 版本 / Git 来源 commit 合法，Qoder CN 导入 ZIP 已入库。
+- 集成包结构、红线完整性、目标项目接线与构建可复现性；
+- `core/skills/` 的 10 个技能 / 10 个命令、引用映射与各适配器渲染一致性；
+- 01~08 链路、模板与门禁清单，以及流水线协议 / 清单 / 任务卡模板 / `pipeline` 技能；
+- ZCode、Deepseek Harness、Qoder CN、Codex 四个适配器产物与 `host-profile.md`；
+- GitHub 分发产物（`marketplace.json`、`plugins/`、`deepseek-harness/index.json`、Qoder CN ZIP）与当前构建一致。
 
-自动化测试只能证明"包内容与接线正确"，**不能证明某个 AI 工具会自动加载规则**。真实生效验收（新会话提问、五条红线的行为用例）见 [集成与插件生效验收指南](docs/01-集成与插件生效验收.md)。
+自动化测试只证明“包内容与接线正确”，真实桌面端加载与行为需按 [集成与插件生效验收指南](docs/01-集成与插件生效验收.md) 人工验证。
 
-## 维护与扩展
+### 修改与构建约定
 
-### 修改平台内容
-
-只改 `core/`，然后重新构建；**禁止手工修改 `dist/` 产物**，否则多副本漂移会直接违反"防幻读"红线。
-
-GitHub 安装分发产物（`plugins/`、根 `marketplace.json`、`.agents/plugins/marketplace.json`、`deepseek-harness/index.json`）同样由脚本生成：版本号递增后执行 `npm run build:github` 并提交更新；`npm test` 会校验入库产物与当前构建一致。Deepseek Harness 索引的 `source.commit` 由 `.github/workflows/update-dsh-index.yml` 在推送后自动刷新（或本地 `npm run build:github -- --index-only --commit "$(git rev-parse HEAD)"` 后提交）。详见 [GitHub 安装指南](docs/03-GitHub安装指南.md)。
+- **唯一事实源是 `core/` 与 `adapters/`**：禁止手工修改 `dist/`、`plugins/`、根 `marketplace.json`、`.agents/plugins/marketplace.json` 与 `deepseek-harness/index.json`；修改后执行 `npm run build` / `npm run build:github` 并运行 `npm test`。
+- 新增工具适配：在 `adapters/<tool>/` 添加 `README.md` 与导出 `build({ coreDir, outDir, log })` 的 `index.mjs`，复用 `adapters/_shared/content.mjs`，并在 `tests/plugin.test.mjs` 增加结构校验；具体规范见 [`adapters/README.md`](adapters/README.md)。
+- 修改核心规则 / 模板 / 技能后，同步更新相关链路文档、适配器产物与测试；废弃内容须显式标记并说明替代项。
 
 ### 版本号迭代规则
 
@@ -213,60 +239,43 @@ GitHub 安装分发产物（`plugins/`、根 `marketplace.json`、`.agents/plugi
 | 位 | 含义 | 规则 | 示例 |
 | --- | --- | --- | --- |
 | 第一位 | 项目版本迭代 | 整个项目定版 / 大版本迭代时递增 | `1.12.1 → 2.12.1` |
-| 第二位 | 链路迭代 | 新增链路或链路级迭代时递增 | 新增测试链路：`0.11.x → 0.12.0`，其重复修改 `0.12.1` |
+| 第二位 | 链路迭代 | 新增链路 / 编排能力或链路级迭代时递增 | 新增测试链路：`0.11.x → 0.12.0` |
 | 第三位 | 同一链路迭代 | 同一链路内重复修改 / 修复，只递增第三位 | 编码链路修改：`0.11.0 → 0.11.1` |
 
-- 同一链路连续小改不递增第二位；只有新增 / 替换链路时才递增第二位；项目整体定版才递增第一位。
+- 同一链路连续小改不递增第二位；只有新增 / 替换链路或编排能力时才递增第二位；项目整体定版才递增第一位。
 - 链路文档自身的链路版本（如 05 链路 `v1.1`）与项目 / 插件版本独立记录，按各链路变更记录维护。
 - 插件内容变更后按上述规则提升版本号，ZCode 才会将其识别为可更新版本。
 
-### 新增工具适配
+## 文档导航
 
-1. 核实目标工具官方规范后，新建 `adapters/<tool>/README.md`：记录官方规范来源、产物结构与内容映射关系；
-2. 新建 `adapters/<tool>/index.mjs`：导出 `build({ coreDir, outDir, log })`，复用 `adapters/_shared/content.mjs` 读取 `core/skills/` 的技能 / 命令定义与渲染、README 生成工具，适配器只提供自己的 manifest 与安装 / 使用说明片段；
-3. 执行 `npm run build:plugin` 验证产物，并在 `tests/plugin.test.mjs` 补充结构校验。
+- 平台设计：[项目定位与总体设计](docs/00-项目定位与总体设计.md)
+- 流水线：[完整研发串行链路设计](docs/05-完整研发串行链路设计.md)
+- 链路衔接：[链路间衔接与门禁交接设计](docs/04-链路间衔接与门禁交接设计.md)
+- 安装：[桌面端平台插件安装指南](docs/02-平台插件安装指南.md) · [GitHub 安装指南](docs/03-GitHub安装指南.md)
+- 验收：[集成与插件生效验收指南](docs/01-集成与插件生效验收.md)
+- 适配器：[adapters/README.md](adapters/README.md)
+- 链路定义：[项目熟悉](core/chains/01-onboarding/README.md) · [需求分析](core/chains/02-requirement-analysis/README.md) · [技术方案](core/chains/03-technical-design/README.md) · [需求原型](core/chains/04-prototype-design/README.md) · [代码开发](core/chains/05-development/README.md) · [测试](core/chains/06-testing/README.md) · [交付](core/chains/07-delivery/README.md) · [审核](core/chains/08-review/README.md)
+- 规则：[五条红线](core/rules/red-lines.md) · [并行子 Agent 约定](core/rules/parallel-agents.md) · [AGENTS.md](AGENTS.md)
+- 技能与模板：[core/skills/README.md](core/skills/README.md) · [core/templates/README.md](core/templates/README.md)
 
-> `adapters/` 下以下划线开头的目录（如 `_shared`）为共享资源，构建脚本不会将其当作工具适配器。
+## 贡献指南
 
-> 实现前必须先核实目标工具的官方插件规范，不得臆测目录结构与字段。
+欢迎通过 Issue 反馈问题、提出需求，或通过 Pull Request 贡献改进：
 
-## 相关文档
+1. 开始前先阅读 [`AGENTS.md`](AGENTS.md) 与 [`core/rules/red-lines.md`](core/rules/red-lines.md)，遵循五条红线与链路门禁约定；
+2. 只修改 `core/`、`adapters/`、`scripts/`、`tests/` 与文档等源文件，不手工修改生成产物；
+3. 修改后执行 `npm run build`、`npm run build:github`（如涉及插件内容 / 版本 / 分发产物）与 `npm test`，确保全部通过；
+4. 提交 PR 时说明变更动机、影响范围、测试结果与文档更新；涉及链路 / 规则 / 模板变更时同步更新对应链路文档、技能、适配器与测试；
+5. 不要在仓库中提交账号、Token、密钥或任何敏感信息。
 
-- [项目定位与总体设计](docs/00-项目定位与总体设计.md)
-- [链路间衔接与门禁交接设计](docs/04-链路间衔接与门禁交接设计.md)
-- [集成与插件生效验收指南](docs/01-集成与插件生效验收.md)
-- [桌面端平台插件安装指南（ZCode / Deepseek Harness / Qoder CN / Codex）](docs/02-平台插件安装指南.md)
-- [GitHub 安装指南（桌面端）](docs/03-GitHub安装指南.md)
-- [项目熟悉链路（1A 概览）](core/chains/01-onboarding/README.md)
-- [项目熟悉链路（1B 模块 / 业务功能）](core/chains/01-onboarding/module-onboarding.md)
-- [需求分析链路](core/chains/02-requirement-analysis/README.md)
-- [技术方案设计链路](core/chains/03-technical-design/README.md)
-- [需求原型设计链路（04）](core/chains/04-prototype-design/README.md)
-- [代码开发链路](core/chains/05-development/README.md)
-- [测试链路](core/chains/06-testing/README.md)
-- [交付链路（07）](core/chains/07-delivery/README.md)
-- [审核链路（08）](core/chains/08-review/README.md)
-- [AI 工作规则（AGENTS.md）](AGENTS.md)
-- [五条红线权威定义](core/rules/red-lines.md)
+## 许可证
 
-## 当前状态
+本项目采用 [MIT License](LICENSE) 开源，Copyright (c) 2026 William.Wangmy。
 
-| 模块 | 状态 | 说明 |
-| --- | --- | --- |
-| `core/rules/` | ✅ 可用 | 五条红线权威定义、并行子 Agent 执行约定（`parallel-agents.md`）；技能统一引用 `references/parallel-agents.md` |
-| `core/chains/` | ✅ 可用 | **01 项目熟悉、02 需求分析、03 技术方案设计、04 需求原型设计、05 代码开发、06 测试、07 交付、08 审核已定版**：01 含 1A / 1B，2 份模板 + 两套门禁清单；02 含需求基线、功能用例点、业务流程与交互过程（按实际需求）、父/子需求拆分、业务阻塞项会话提问闭环、会话总结 / 产出物路径确认 / 完成确认闭环、门禁分级与人 + AI 审核最终确认，1 份模板 + 10 项门禁清单；03 含 02 输入准入、AI 技术调研（官方文档 / 成熟开源项目）与候选方案对比、`SRC / DOC / OSS / HUMAN` 依据清单（禁止编造）、功能完整性 / 可用性 / 可靠性 / 安全性等质量属性设计、对话式提问（选项 + 允许输入）、会话总结 / 产出物路径确认 / 完成确认、02 技术确认回填、`方案版本` / `独立审核（08）` / `审核记录` 字段衔接，1 份模板 + 10 项门禁清单；**04 含 02 + 03 标准模式与简单需求轻量模式、HTML / Vue 选型规则（简单单页用 HTML 零构建可直接打开，复杂页面用 Vue 工程）、基于 03 技术方案与项目源码 / 配置核实技术栈与实现细节（03 未写清处读项目源码，技术栈不脱离 03 与项目技术栈）、静态 mock 数据模拟后端（不接真实后端 / 数据库、不发起真实网络请求）、页面 / 交互 / 状态与 mock 映射、需要用户确认处在会话中对话提问（问题 + 2~4 选项 + 允许输入）并记录第 12.1 节、S0~S6 与 10 项清单人 + AI 审核确认、S6 会话总结 / 产出物路径 / 弹出确认「本次需求原型设计是否完成」/ 未完成返工、产出 `04-prototype-design/<需求ID>-<需求名称>/`（HTML 或 Vue 工程 + 原型 README）、索引 2.6 需求原型表，2 份模板 + 10 项门禁清单**；**05 含 03 技术方案与简单需求描述双输入模式（技术方案模式校验 03 下游准入与 `阻塞 05`，轻量需求模式确认需求 / 实现方案、超范围提供转 03 / 拆分 / 人确认选项）、编码前方案确认、**代码上下文关联与影响确认（改前核对前后业务 / 调用方 / 相邻逻辑；共享接口 / 类型 / 配置 / 白名单 / 脱敏名单 / 公共组件改动先全仓检索调用方 / 实现方 / 前后端消费者并形成影响清单，有影响或情况不明确必须暂停并以提问方式提供选项、允许用户自己输入，人未明确答复前保持暂停，不得猜测继续；S6 复述影响清单与确认结果）**、项目编码规范优先（无规范按通用规范并在会话说明）、**多语言注释完善精简（每个类 / 方法 / 函数 / 事件处理 / 字段 / 关键参数 / 关键行与复杂逻辑，不得只有文件头注释）**、**同域重复逻辑 2 处及以上优先提取共享工具 / composable / support 类**、**受影响端验证矩阵（后端受影响模块编译 / 测试、管理端 / 移动端 typecheck / lint、迁移脚本检查、共享改动覆盖所有受影响端，不得只跑少量纯逻辑单测）**、可读性 / 复用性 / 可靠性 / 安全性、开发自测真实性、10 项清单人 + AI 审核确认、S6 会话总结 / 弹出确认 / 未完成返工，代码即产出物、不产出任何文档 / 不更新索引 / 不落状态记录（旧模板 `05-development/` 行不影响 05 交付），无模板 + 10 项门禁清单，项目要求或人指定时按 08 第三部分独立代码审核**；**06 含 02 需求分析 / 03 技术方案（父 / 子多文档逐份）/ 05 代码（代码即产出物、无 05 文档：代码范围 + 05 会话交付说明 + 08 审核记录如要求）输入与准入（标准 / 轻量）、版本 commit / 工作区锚定、三类测试用例（需求实现核对：需求 ↔ 技术方案 ↔ 代码行为；业务流转与代码缺陷：bug、业务流转正常、业务闭环；并发 / 压力测试：有并发 / 性能要求时必测、无要求写明不适用依据、指标缺失须对话确认；三类表含优先级列与 4.4 统计一致）、父 / 子测试文档（父文档共享 / 跨端 / 汇总与第 9 节关联追溯，子文档逐项覆盖并独立完成 12.2 / 12.3、分别登记索引 2.5，跨文档统计一致、总用例不重复、TC ID 不冲突）、05 观察项 / 偏差对话确认并记录、仅产出测试用例（人自行执行，用例交付即 06 完成；第 3 节环境前置条件不含凭据）与授权 AI 执行（人提供环境 / 账号密码 / 操作边界，AI 按用例执行并记录真实结果与证据、缺陷退回 05 / 03 / 02 并回归、凭据不落盘）两种模式、争议点对话确认、S5 10 项人 + AI 审核确认（第 10 项为预核对）、S6 会话总结 / 产出物路径 / 弹出确认「本次测试是否完成」/ 未完成返工、S2 登记索引待审核 / S6 确认后更新最终状态、产出 06-testing 文档（12 节含第 9 节关联测试文档与追溯）并按父 / 子更新索引 2.5 表，1 份模板 + 10 项门禁清单**；**07 含需求等级（标准 02 + 03 + 05 + 06 / 简单 05 + 06）、S0 提交前门禁与拦截（必需产出物齐全、全部通过、逐项 + 整体测试通过、代码一致）、唯一新写《交付方案》并引用 02 / 03 / 05 代码 / 06 测试、适用性判定（执行脚本 / 备份 / 部署环境 / 回滚方案 / 生产验证按需适用，不强制空填；仅提交不要求部署 / 回滚 / 脚本；如需备份先备份、需要脚本且涉及回滚时回滚脚本必备）、两段确认（先确认交付方案再确认 `仅提交` / `提交并部署`）、提交 / MR（默认不自动合并）、按需打包 / 部署 / 生产验证 / 回滚、S5 10 项人 + AI 审核确认、S6 会话总结 / 弹出确认「本次交付是否完成」/ 未完成返工、索引 `2.7 交付方案 / 交付记录`，1 份模板 + 10 项门禁清单**；08 含下一个链路视角审核（02 按 03 技术方案设计视角、03 按 04/05 全栈技术开发视角、04 按 05 代码开发视角、05 按 06 测试视角、06 按 07 交付视角、07 按上线 / 验收视角）、**第二部分技术方案审核（事实 / 业务 / 可靠 / 安全 + 流入编码专项清单）**、**第三部分代码开发审核（业务 / 质量 / 安全三个核心维度 + 事实与准入 / 06 测试视角与验证 / 流转与放行专项清单）**、**第四部分需求原型审核（04 专属清单 + 05 代码开发视角；不修改原型 / 不覆盖 04 链路内确认，仅更新审核记录并登记索引 2.3）**、**第五部分交付审核（07 专属清单 + 交付审核专项清单 + 上线 / 验收视角；不修改交付方案 / 代码 / 上游文档、不覆盖 07 链路内确认，仅更新审核记录并登记索引 2.3）**、独立新会话人 + AI 审核、对话式确认、审核记录模板与 10 项通用清单；文档审核人确认通过后反向更新输入文档（03 不覆盖第 12 节链路内确认），代码开发审核不修改代码 / 文档、不覆盖 05 链路内确认，仅更新审核记录并登记索引 `2.3 审核记录` |
-| `core/skills/` | ✅ 可用 | 10 个技能定义（01~08 链路含 1A / 1B + `pipeline` 流水线总控）与 10 个命令模板（工具无关 Markdown + frontmatter，名称 / 描述 / 引用映射 / 正文）；随集成包分发，各工具适配器从本目录渲染 `SKILL.md` 与命令；`pipeline` 另由适配器补充本工具 `host-profile.md` |
-| `core/templates/` | ✅ 可用 | 跨链路通用模板：全局索引 `00-索引.md`（`2.0 需求目录索引` + 2.1~2.7 各链路索引表）、需求索引 `需求目录README.md`（需求目录 `README.md`，记录需求编号 / 名称 / 描述及各链路产出物链接）；链路专属模板位于各链路 `templates/` 内（05 代码开发无模板，代码即产出物）；跨链路通用模板准入标准见 `core/templates/README.md` |
-| `scripts/build-integration.mjs` | ✅ 可用 | 生成 `.snail-vibecoding/` 集成包 |
-| `scripts/build-plugin.mjs` | ✅ 可用 | 适配器缺失时如实跳过，跳过 `_` 开头的共享目录，不伪造产物 |
-| `scripts/build-github.mjs` | ✅ 可用 | 生成并同步 GitHub 安装分发产物（`plugins/`、根 `marketplace.json`、`.agents/plugins/marketplace.json`、`deepseek-harness/index.json`）；`npm run build:github` |
-| `adapters/_shared` | ✅ 可用 | 读取 `core/skills/` 的共享加载与渲染逻辑、工具格式转换、插件 README 公共模板与 ZIP 生成器（非工具适配器） |
-| 根 GitHub 分发产物 | ✅ 可用 | `marketplace.json`、`.agents/plugins/marketplace.json`、`plugins/{zcode,codex,deepseek-harness,qoder}/`、`deepseek-harness/index.json`；由 `npm run build:github` 生成并入库 |
-| `adapters/zcode` | ✅ 结构校验通过 | 生成 ZCode 插件（10 个技能 + 10 个命令 + 本地 marketplace + pipeline host-profile）；真实安装需在 UI 完成 |
-| `adapters/deepseek-harness` | ✅ 结构校验 + 插件入口功能测试通过 | 生成 Deepseek Harness 本地目录插件（`package.json` + `cordis.patch.yml` + `index.js` + `skills/` + `locale/` + `icon.svg`）；真实安装需在 DSH 验证 |
-| `adapters/qoder` | ✅ 结构校验通过 | 生成 Qoder CN 桌面端导入 ZIP（`snail-vibecoding-<版本>.zip`）与插件目录（`.qoder-plugin/plugin.json` + 10 个技能 + 10 个命令 + pipeline host-profile）；真实导入需在 Qoder CN 验证 |
-| `adapters/codex` | ✅ 结构校验通过 | 生成 Codex 桌面端本地 marketplace（`.agents/plugins/marketplace.json` + `marketplace-personal.json`）与插件（双 manifest + 10 个技能 + pipeline host-profile）；真实安装需在 Codex 桌面端验证 |
+## 当前状态与限制
 
-## 环境要求
-
-Node.js >= 18，无第三方依赖。
+- **当前版本**：`0.16.0`；01~08 八条链路、完整研发串行流水线（`pipeline` / `/snail-pipeline`）、10 个技能与 10 个命令模板均已定版可用。
+- **适配状态**：ZCode、Deepseek Harness、Qoder CN、Codex 桌面端适配器已实现并通过结构与产物校验；真实桌面端安装与行为需按验收指南人工确认。
+- **能力边界**：Qoder CN 桌面端仅提供 L2 半自动 / L3 人工任务卡；ZCode / Deepseek Harness / Codex 的 L1 自动编排以当前宿主实际暴露的工具为准，不可用时必须如实降级。
+- **安全边界**：测试环境、账号权限与生产发布凭据须由人授权或提供，不得写入文档 / 交接卡 / 仓库 / 日志 / 截图；宿主权限审批无法绕过。
+- 完整待决项、变更记录与设计依据见 [项目定位与总体设计](docs/00-项目定位与总体设计.md) 与各链路 / 流水线文档。
