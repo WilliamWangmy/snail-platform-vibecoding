@@ -42,7 +42,7 @@ const repoRoot = resolve(adapterRoot, '..', '..');
 
 const PLUGIN_NAME = 'snail-vibecoding';
 const PLUGIN_DESCRIPTION =
-  '人机协同研发平台：五条红线、独立链路工作流与产出物模板，提供项目概览、模块/业务功能熟悉、需求分析、技术方案设计、代码开发与独立审核。';
+  '人机协同研发平台：五条红线、独立链路工作流与产出物模板，提供项目概览、模块/业务功能熟悉、需求分析、技术方案设计、代码开发与独立审核（文档与代码）。';
 
 /**
  * 技能定义：每个技能独立目录，references 全部来自 core/（唯一事实源）。
@@ -104,7 +104,7 @@ const SKILLS = [
   {
     name: 'development',
     description:
-      '按 snail-vibecoding 代码开发链路实现需求代码：支持完整 03 技术方案或简单需求描述两种输入，先核对准入与现状并确认实现方案，再按项目编码规范（无规范按通用规范）编码；共享契约改动先全仓检索并形成影响清单交人确认；多语言注释完善精简（每个类/方法/函数/字段，不得只有文件头注释）；同域重复逻辑 2 处及以上提取复用；按受影响端验证矩阵真实自测（后端编译/测试、前端 typecheck/lint、迁移检查，不得只跑少量纯逻辑单测）；完成人 + AI 代码审核确认与最终确认闭环；代码即产出物，不产出任何文档。当用户要求按技术方案实现代码、开发功能或写需求代码时使用。',
+      '按 snail-vibecoding 代码开发链路实现需求代码：支持完整 03 技术方案或简单需求描述两种输入，先核对准入与现状并确认实现方案，再按项目编码规范（无规范按通用规范）编码；共享契约改动先全仓检索并形成影响清单交人确认；多语言注释完善精简（每个类/方法/函数/字段，不得只有文件头注释）；同域重复逻辑 2 处及以上提取复用；按受影响端验证矩阵真实自测（后端编译/测试、前端 typecheck/lint、迁移检查，不得只跑少量纯逻辑单测）；完成人 + AI 代码审核确认与最终确认闭环；代码即产出物，不产出任何文档；项目要求或人指定时可按 08 第三部分独立代码审核。当用户要求按技术方案实现代码、开发功能或写需求代码时使用。',
     template: 'SKILL-development.md',
     references: [
       { from: 'rules/red-lines.md', to: 'red-lines.md' },
@@ -115,7 +115,7 @@ const SKILLS = [
   {
     name: 'gate-review',
     description:
-      '按 snail-vibecoding 审核链路对上游产出物执行人 + AI 独立审核：必须站在下一个链路（下游）视角，结合项目源码、官方文档、需求方案与业务，按所属链路专属清单、下一个链路视角与 08 通用清单在独立新会话中逐项核查，无法判定或发现问题时对话式向人提供选项/思路，产出审核记录，并在人最终确认通过后反向更新输入文档。当用户要求审核已产出文档、复核门禁或准备下游输入时使用。',
+      '按 snail-vibecoding 审核链路对上游产出物（文档或 05 代码开发代码变更）执行人 + AI 独立审核：必须站在下一个链路（下游）视角（03 技术方案审核站在 04/05 全栈技术开发视角，05 代码开发审核站在 06 测试视角，按业务 / 质量 / 安全三个核心维度），结合项目源码、配置、官方文档、需求方案、代码 diff、测试与业务，按所属链路专属清单、专项清单、下一个链路视角与 08 通用清单在独立新会话中逐项核查，无法判定或发现问题时对话式向人提供选项/思路，产出审核记录；文档审核在人最终确认通过后反向更新输入文档，代码开发审核不修改代码 / 文档、不覆盖 05 链路内确认，人确认通过后更新审核记录并登记索引 2.3。当用户要求审核已产出文档、审核代码变更、复核门禁或准备下游输入时使用。',
     template: 'SKILL-review.md',
     references: [
       { from: 'rules/red-lines.md', to: 'red-lines.md' },
@@ -128,6 +128,8 @@ const SKILLS = [
       { from: 'chains/02-requirement-analysis/checklist.md', to: 'checklists/02-requirement-analysis.md' },
       { from: 'chains/03-technical-design/checklist.md', to: 'checklists/03-technical-design.md' },
       { from: 'chains/08-review/checklist-technical-design.md', to: 'checklists/03-technical-design-review.md' },
+      { from: 'chains/05-development/checklist.md', to: 'checklists/05-development.md' },
+      { from: 'chains/08-review/checklist-code-development.md', to: 'checklists/05-development-review.md' },
     ],
   },
 ];

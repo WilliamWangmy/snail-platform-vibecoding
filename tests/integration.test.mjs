@@ -256,13 +256,15 @@ test('05 代码开发内容随集成包分发', () => {
     '本次代码开发是否完成',
     '弹出确认',
     '未完成',
-    '08 代码开发审核当前暂未建设',
+    '第三部分：代码开发审核（05）',
+    '不修改代码',
+    '不覆盖本链路 S5 / S6 确认',
   ]) {
     assert.ok(chain.includes(keyword), `05 链路缺少：${keyword}`);
   }
 
   const checklist = readFileSync(join(chainDir, 'checklist.md'), 'utf8');
-  for (const keyword of ['输入模式', '上下文关联与影响确认', '用户自己输入', '索引口径', '不得只有文件头注释', '同域兄弟文件', '影响清单', '验证矩阵', '受影响端', '迁移脚本', '不得只跑少量纯逻辑单测', '注释', '编码规范', '可读性', '复用性', '可靠性', '安全性', '最终确认', '本次代码开发是否完成', '不产出任何文档']) {
+  for (const keyword of ['输入模式', '上下文关联与影响确认', '用户自己输入', '索引口径', '不得只有文件头注释', '同域兄弟文件', '影响清单', '验证矩阵', '受影响端', '迁移脚本', '不得只跑少量纯逻辑单测', '注释', '编码规范', '可读性', '复用性', '可靠性', '安全性', '最终确认', '本次代码开发是否完成', '不产出任何文档', '08 代码开发审核（05）衔接', '不覆盖 05 链路内 S5 / S6 确认']) {
     assert.ok(checklist.includes(keyword), `05 门禁清单缺少：${keyword}`);
   }
 
@@ -279,6 +281,10 @@ test('08 审核链路内容随集成包分发', () => {
     existsSync(join(chainDir, 'checklist-technical-design.md')),
     '缺少 03 技术方案审核专项清单',
   );
+  assert.ok(
+    existsSync(join(chainDir, 'checklist-code-development.md')),
+    '缺少 05 代码开发审核专项清单',
+  );
 
   const chain = readFileSync(join(chainDir, 'README.md'), 'utf8');
   assert.ok(chain.includes('08-review/'), '08 链路未声明审核记录目录');
@@ -289,6 +295,9 @@ test('08 审核链路内容随集成包分发', () => {
   for (const keyword of ['第二部分：技术方案审核（03）', '全栈技术开发', '事实', '业务', '可靠', '安全', 'SQL 注入']) {
     assert.ok(chain.includes(keyword), `08 链路缺少技术方案审核要求：${keyword}`);
   }
+  for (const keyword of ['第三部分：代码开发审核（05）', '06 测试', 'checklist-code-development.md', '05 专属清单', '业务', '质量', '安全', '业务是否闭环', '可读性', '稳定性', '内存泄漏', 'SQL 注入', '事实与准入', '需求与方案覆盖', '代码质量与防腐化', '06 测试视角与验证', '流转与放行', '技术方案模式', '轻量需求模式', '不修改被审代码', '2.3 审核记录']) {
+    assert.ok(chain.includes(keyword), `08 链路缺少代码开发审核要求：${keyword}`);
+  }
 
   const technicalChecklist = readFileSync(
     join(chainDir, 'checklist-technical-design.md'),
@@ -296,6 +305,14 @@ test('08 审核链路内容随集成包分发', () => {
   );
   for (const keyword of ['事实', '业务', '可靠', '安全', '流入编码', 'SQL 注入']) {
     assert.ok(technicalChecklist.includes(keyword), `03 技术方案审核专项清单缺少：${keyword}`);
+  }
+
+  const codeChecklist = readFileSync(
+    join(chainDir, 'checklist-code-development.md'),
+    'utf8',
+  );
+  for (const keyword of ['事实与准入', '需求与方案覆盖', '代码质量与防腐化', '可靠', '安全', '业务闭环', '可读性', '稳定性', '内存泄漏', '06 测试视角', '流转与放行', 'SQL 注入', 'XSS', 'CSRF', 'SSRF', '验证矩阵', '不得只跑少量纯逻辑单测', '独立新会话']) {
+    assert.ok(codeChecklist.includes(keyword), `05 代码开发审核专项清单缺少：${keyword}`);
   }
 
   const template = readFileSync(join(chainDir, 'templates', '审核记录.md'), 'utf8');
@@ -306,6 +323,10 @@ test('08 审核链路内容随集成包分发', () => {
   assert.ok(template.includes('修订：'), '08 模板缺少修订');
   assert.ok(template.includes('不使用多表格'), '08 模板缺少不使用多表格要求');
   assert.ok(template.includes('对话确认记录'), '08 模板缺少对话确认记录');
+  assert.ok(template.includes('被审对象类型'), '08 模板缺少被审对象类型');
+  assert.ok(template.includes('代码任务'), '08 模板缺少代码任务字段');
+  assert.ok(template.includes('05 链路内确认摘要'), '08 模板缺少 05 链路内确认摘要');
+  assert.ok(template.includes('checklist-code-development.md'), '08 模板缺少代码开发审核专项清单说明');
   assert.ok(!/\|\s*-{3,}\s*\|/.test(template), '08 模板不应使用表格');
 
   const index = readFileSync(join(bundleDir, 'templates', '00-索引.md'), 'utf8');

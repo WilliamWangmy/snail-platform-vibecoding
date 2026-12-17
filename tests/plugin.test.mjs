@@ -56,6 +56,8 @@ const EXPECTED_SKILLS = {
     'checklists/02-requirement-analysis.md',
     'checklists/03-technical-design.md',
     'checklists/03-technical-design-review.md',
+    'checklists/05-development.md',
+    'checklists/05-development-review.md',
   ],
 };
 
@@ -351,6 +353,27 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '不使用多表格',
         '反向更新',
         '确认通过',
+        '05 代码开发',
+        '05 专属清单',
+        '05-development-review.md',
+        '06 测试',
+        '代码开发审核',
+        '业务',
+        '质量',
+        '安全',
+        '事实与准入',
+        '需求与方案覆盖',
+        '代码质量与防腐化',
+        '业务闭环',
+        '可读性',
+        '稳定性',
+        '内存泄漏',
+        'SQL 注入',
+        '验证矩阵',
+        '上下文',
+        '注释',
+        '不修改被审代码',
+        '2.3 审核记录',
       ]) {
         assert.ok(skill.includes(keyword), `gate-review 技能缺少要求：${keyword}`);
       }
@@ -492,6 +515,16 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
       assert.ok(command.includes('03-technical-design-review.md'), 'snail-review 命令缺少 03 技术方案审核专项清单');
       assert.ok(command.includes('全栈技术开发'), 'snail-review 命令缺少全栈技术开发视角');
       assert.ok(command.includes('SQL 注入'), 'snail-review 命令缺少安全漏洞核查');
+      assert.ok(command.includes('05-development.md'), 'snail-review 命令缺少 05 专属清单');
+      assert.ok(command.includes('05-development-review.md'), 'snail-review 命令缺少 05 代码开发审核专项清单');
+      assert.ok(command.includes('06 测试'), 'snail-review 命令缺少 05 代码开发审核的 06 测试视角');
+      assert.ok(command.includes('代码开发审核'), 'snail-review 命令缺少代码开发审核流程');
+      assert.ok(command.includes('业务'), 'snail-review 命令缺少业务审核维度');
+      assert.ok(command.includes('质量'), 'snail-review 命令缺少质量审核维度');
+      assert.ok(command.includes('安全'), 'snail-review 命令缺少安全审核维度');
+      assert.ok(command.includes('内存泄漏'), 'snail-review 命令缺少内存泄漏核查要求');
+      assert.ok(command.includes('不修改被审代码'), 'snail-review 命令缺少代码开发审核不改代码约束');
+      assert.ok(command.includes('2.3 审核记录'), 'snail-review 命令缺少代码开发审核索引登记');
     }
   }
 

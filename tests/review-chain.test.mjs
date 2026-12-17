@@ -10,6 +10,7 @@ const readmePath = join(chainDir, 'README.md');
 const checklistPath = join(chainDir, 'checklist.md');
 const templatePath = join(chainDir, 'templates', '审核记录.md');
 const technicalChecklistPath = join(chainDir, 'checklist-technical-design.md');
+const codeChecklistPath = join(chainDir, 'checklist-code-development.md');
 const indexPath = join(root, 'core', 'templates', '00-索引.md');
 
 function readNormalized(path) {
@@ -326,5 +327,153 @@ test('08 审核清单引用技术方案审核专项清单并明确 03 口径', (
     'SQL 注入',
   ]) {
     assert.ok(content.includes(keyword), `08 通用清单缺少技术方案审核口径：${keyword}`);
+  }
+});
+
+test('08 第三部分代码开发审核包含 06 测试视角、两种输入模式与不修改代码约束', () => {
+  const content = readNormalized(readmePath);
+  for (const keyword of [
+    '第三部分：代码开发审核（05）',
+    '06 测试',
+    'checklist-code-development.md',
+    '05 专属清单',
+    '业务',
+    '质量',
+    '安全',
+    '业务是否闭环',
+    '可读性',
+    '稳定性',
+    '内存泄漏',
+    'SQL 注入',
+    '事实与准入',
+    '需求与方案覆盖',
+    '代码质量与防腐化',
+    '06 测试视角与验证',
+    '流转与放行',
+    '技术方案模式',
+    '轻量需求模式',
+    '基线 commit',
+    '目标 commit',
+    '05 会话交付摘要',
+    '不修改被审代码',
+    '不覆盖 05 链路内确认',
+    '2.3 审核记录',
+    '不修改代码',
+    '重新独立审核',
+    '06 / 07',
+    '通过（带条件）',
+    '当前代码基线一致',
+    '文件 / 符号 / 行号',
+  ]) {
+    assert.ok(content.includes(keyword), `08 链路文档缺少代码开发审核要求：${keyword}`);
+  }
+});
+
+test('08 代码开发审核专项清单存在并覆盖事实、一致、质量、可靠、安全、测试与放行', () => {
+  assert.ok(existsSync(codeChecklistPath), '缺少 05 代码开发审核专项清单');
+  const content = readNormalized(codeChecklistPath);
+  const headings = [...content.matchAll(/^## (.+)$/gm)].map((match) => match[1]);
+  for (const heading of headings) {
+    assert.ok(heading.length > 0, '代码开发审核专项清单章节标题为空');
+  }
+  for (const keyword of [
+    '事实与准入',
+    '需求与方案覆盖',
+    '代码质量与防腐化',
+    '可靠',
+    '安全',
+    '业务闭环',
+    '可读性',
+    '稳定性',
+    '内存泄漏',
+    '资源泄漏',
+    '06 测试视角',
+    '流转与放行',
+    '技术方案模式',
+    '轻量需求模式',
+    '基线 commit',
+    '目标 commit',
+    '05 会话交付摘要',
+    '未编造',
+    '注释',
+    '同域兄弟文件',
+    '2 处及以上',
+    '影响清单',
+    'SQL 注入',
+    'XSS',
+    'CSRF',
+    'SSRF',
+    '敏感数据',
+    '密钥',
+    '迁移',
+    '回滚',
+    '验证矩阵',
+    '不得只跑少量纯逻辑单测',
+    '独立新会话',
+    '不执行',
+    '不修改被审代码',
+    '文件 / 符号 / 行号',
+    '带条件',
+  ]) {
+    assert.ok(content.includes(keyword), `05 代码开发审核专项清单缺少：${keyword}`);
+  }
+  assert.ok(content.includes('F1'), '专项清单缺少事实与准入检查项');
+  assert.ok(content.includes('B1'), '专项清单缺少需求与方案覆盖检查项');
+  assert.ok(content.includes('Q1'), '专项清单缺少代码质量检查项');
+  assert.ok(content.includes('R1'), '专项清单缺少可靠检查项');
+  assert.ok(content.includes('S1'), '专项清单缺少安全检查项');
+  assert.ok(content.includes('T1'), '专项清单缺少 06 测试视角检查项');
+  assert.ok(content.includes('C1'), '专项清单缺少流转与放行检查项');
+});
+
+test('08 审核记录模板包含代码开发审核字段与定位例外', () => {
+  const content = readNormalized(templatePath);
+  for (const keyword of [
+    '被审对象类型',
+    '审核维度',
+    '代码任务',
+    '基线 commit',
+    '目标 commit',
+    '05 链路内确认摘要',
+    '验证命令与结果',
+    'checklist-code-development.md',
+    '05 代码开发审核专项',
+    '业务 / 质量 / 安全',
+    '内存泄漏',
+    'SQL 注入',
+    '不修改被审代码',
+    '代码开发审核不修改代码与文档',
+    '文件 / 符号 / 行号',
+    '不覆盖 05',
+    '2.3 审核记录',
+  ]) {
+    assert.ok(content.includes(keyword), `08 模板缺少代码开发审核字段或约束：${keyword}`);
+  }
+});
+
+test('08 通用清单包含代码开发审核口径并引用专项清单', () => {
+  const content = readNormalized(checklistPath);
+  for (const keyword of [
+    'checklist-code-development.md',
+    '05 专属清单',
+    '06 测试',
+    '代码开发审核',
+    '事实与准入',
+    '需求与方案覆盖',
+    '代码质量与防腐化',
+    '06 测试视角与验证',
+    '流转与放行',
+    '不修改代码',
+    '不覆盖 05 链路内确认',
+    '2.3 审核记录',
+  ]) {
+    assert.ok(content.includes(keyword), `08 通用清单缺少代码开发审核口径：${keyword}`);
+  }
+});
+
+test('全局索引模板登记代码开发审核（05）语义且不新增 05 文档行', () => {
+  const content = readNormalized(indexPath);
+  for (const keyword of ['代码任务', '基线 commit → 目标 commit', '不新增 05 文档行', '05 代码开发']) {
+    assert.ok(content.includes(keyword), `索引模板缺少代码开发审核登记语义：${keyword}`);
   }
 });
