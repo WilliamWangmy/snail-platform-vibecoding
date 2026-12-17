@@ -18,7 +18,10 @@ function readNormalized(path) {
 test('03 链路文档声明输出位置、索引、输入准入与下游准入', () => {
   const content = readNormalized(readmePath);
   for (const keyword of [
-    'docs/snail-vibecoding/03-technical-design/',
+    'docs/snail-vibecoding/<需求编号>/03-technical-design/',
+    'docs/snail-vibecoding/<需求编号>/README.md',
+    '2.0 需求目录索引',
+    '需求索引',
     'docs/snail-vibecoding/README.md',
     '不得写入 `.snail-vibecoding/`',
     '一个需求或子需求一份方案文档',
@@ -334,6 +337,8 @@ test('03 门禁清单包含 10 项并覆盖关键维度', () => {
 test('全局索引模板登记 2.4 技术方案设计文档', () => {
   const content = readNormalized(indexPath);
   assert.ok(content.includes('2.4 技术方案设计文档'), '索引模板缺少 2.4 技术方案设计文档');
+  assert.ok(content.includes('2.0 需求目录索引'), '索引模板缺少 2.0 需求目录索引');
+  assert.ok(content.includes('docs/snail-vibecoding/<需求编号>/03-technical-design/'), '索引模板未登记需求编号技术方案目录');
   assert.ok(content.includes('03-technical-design/'), '索引模板未登记技术方案目录');
   assert.ok(content.includes('02 技术确认回填'), '索引模板缺少 02 技术确认回填列');
   assert.ok(content.includes('人最终确认'), '索引模板缺少人最终确认列');

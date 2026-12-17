@@ -18,7 +18,12 @@ function readNormalized(path) {
 test('02 链路文档声明输出位置、索引、门禁与下游准入', () => {
   const content = readNormalized(readmePath);
   for (const keyword of [
-    'docs/snail-vibecoding/02-requirement-analysis/',
+    'docs/snail-vibecoding/<需求编号>/02-requirement-analysis/',
+    'docs/snail-vibecoding/<需求编号>/README.md',
+    '2.0 需求目录索引',
+    '需求编号',
+    '需求名称',
+    '需求描述',
     'docs/snail-vibecoding/README.md',
     '不得写入 `.snail-vibecoding/`',
     '一个需求或子需求一份文档',
@@ -259,6 +264,8 @@ test('02 门禁清单包含阻塞级别与条件通过', () => {
 test('全局索引模板登记 02 需求分析文档', () => {
   const content = readNormalized(indexPath);
   assert.ok(content.includes('2.2 需求分析文档'), '索引模板缺少 2.2 需求分析文档');
+  assert.ok(content.includes('2.0 需求目录索引'), '索引模板缺少 2.0 需求目录索引');
+  assert.ok(content.includes('<需求编号>/README.md'), '索引模板未登记需求目录 README');
   assert.ok(content.includes('02-requirement-analysis/'), '索引模板未登记需求分析目录');
   assert.ok(content.includes('父/子需求'), '索引模板未登记父/子需求拆分');
   assert.ok(content.includes('人最终确认'), '索引模板未登记人最终确认列');

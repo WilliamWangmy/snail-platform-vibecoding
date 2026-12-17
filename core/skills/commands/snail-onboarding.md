@@ -14,5 +14,5 @@ argument-hint: "[熟悉范围，例如：整个项目]"
 
 1. 先读取技能内的 `references/red-lines.md` 与 `references/chain-readme.md`；
 2. 按 S0 步骤与用户确认范围后再开始；
-3. 按 S0~S4 浅层执行，只产出一份《项目概览》，写入目标项目 `docs/snail-vibecoding/01-onboarding/项目概览.md`，并更新 `docs/snail-vibecoding/README.md`；
+3. 按 S0~S4 浅层执行，只产出一份《项目概览》，写入目标项目 `docs/snail-vibecoding/01-onboarding/项目概览.md`，并更新 `docs/snail-vibecoding/README.md`（01 项目熟悉为项目级产出，不放入需求编号目录）；
 4. 按 `references/checklist.md` 自检，门禁未全部通过前不得声称完成。

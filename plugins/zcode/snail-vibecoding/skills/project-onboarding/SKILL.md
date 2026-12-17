@@ -15,6 +15,7 @@ description: 按 snail-vibecoding 项目熟悉链路快速了解整个项目：�
 
 - 正文：`docs/snail-vibecoding/01-onboarding/项目概览.md`（**只产出一份文档**）
 - 索引：`docs/snail-vibecoding/README.md`（首次创建使用 `references/templates/00-索引.md`）
+- 01 项目熟悉为项目级产出，不放入需求编号目录；需求类产出（02~08）按 `docs/snail-vibecoding/<需求编号>/` 分目录管理
 - **禁止写入**项目内 `.snail-vibecoding/` 目录（生成物，升级会覆盖）
 
 ## 产出物模板

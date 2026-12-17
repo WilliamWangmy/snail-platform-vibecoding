@@ -18,7 +18,7 @@ function readNormalized(path) {
 test('06 链路文档声明输出位置、索引、准入与模式', () => {
   const content = readNormalized(readmePath);
   for (const keyword of [
-    'docs/snail-vibecoding/06-testing/',
+    'docs/snail-vibecoding/<需求编号>/06-testing/',
     'docs/snail-vibecoding/README.md',
     '不得写入 `.snail-vibecoding/`',
     '一个需求或子需求一份文档',
@@ -242,6 +242,7 @@ test('全局索引模板登记 2.5 测试用例 / 测试结果与 06 行', () =>
     '2.5 测试用例 / 测试结果',
     '06 测试',
     '06-testing/<需求ID>-<需求名称>.md',
+    '2.0 需求目录索引',
     '测试用例已交付（待人工执行）',
     '仅产出测试用例 / 授权 AI 执行',
     '需要测试用例或测试结果',
@@ -267,6 +268,7 @@ test('06 链路将 05 代码作为唯一产出物且不要求 05 文档', () => 
   }
   assert.ok(readme.includes('代码是唯一产出物，05 不产出任何文档'), '06 链路文档未声明 05 代码是唯一产出物');
   assert.ok(readme.includes('05 代码范围'), '06 链路文档未以代码范围描述 05 输入');
+  assert.ok(readme.includes('docs/snail-vibecoding/<需求编号>/README.md'), '06 链路文档未声明需求索引路径');
   assert.ok(template.includes('05 轻量需求会话确认（会话内确认，不落文档）'), '06 模板未说明 05 轻量需求会话确认不落文档');
   assert.ok(template.includes('关联 05 代码范围'), '06 模板未以代码范围登记 05 输入');
 });
@@ -298,7 +300,9 @@ test('06 模板包含完整 12 节、4.3 优先级列与 S5 预核对口径', ()
     '## 9. 关联测试文档与追溯',
     '测试工具 | 优先级 | 前置条件 / 环境 / 数据',
     'S5 预核对；S6 最终确认见 12.3',
-    'S2 成文同步登记索引',
+    'S2 成文同步更新需求索引',
+    '需求索引',
+    '2.0 需求目录索引',
     '父 / 子多文档',
     '4.3 实际用例行及优先级逐项一致',
   ]) {
@@ -318,7 +322,9 @@ test('06 门禁清单包含父 / 子、05 无文档、索引时机与 S5 预核�
     '索引最终状态',
     '05 观察项与偏差',
     '三类表均含优先级列',
-    '文档头 + 索引实际内容',
+    '文档头 + 需求索引 + 全局索引实际内容',
+    '需求索引',
+    '2.0 需求目录索引',
   ]) {
     assert.ok(checklist.includes(keyword), `06 门禁清单缺少新规则：${keyword}`);
   }

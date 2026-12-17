@@ -20,10 +20,16 @@ function readNormalized(path) {
 test('08 审核链路声明输出位置、索引、独立会话与反向更新', () => {
   const content = readNormalized(readmePath);
   for (const keyword of [
-    'docs/snail-vibecoding/08-review/',
+    'docs/snail-vibecoding/<需求编号>/08-review/',
+    '<需求编号>-<审核类型>-第N轮.md',
+    'REQ-20261215-01-需求分析审核-第1轮.md',
+    'docs/snail-vibecoding/<需求编号>/README.md',
+    '2.0 需求目录索引',
+    '新建第 N+1 轮',
+    '01-onboarding/<对象>-项目熟悉审核-第N轮.md',
     'docs/snail-vibecoding/README.md',
     '不得写入 `.snail-vibecoding/`',
-    '一次审核只产出一份审核记录文档',
+    '一轮审核只产出一份审核记录文档',
     '人 + AI',
     '独立新会话',
     '上游链路产出物',
@@ -93,7 +99,7 @@ test('08 审核记录模板按章节只写不通过项且不使用表格', () =>
     '审核结论',
     '变更记录',
     '审核不通过项',
-    '一次审核只产出一份审核记录文档',
+    '一轮审核只产出一份审核记录文档',
     '1、<被审文档 1 名称>',
     '1.1、<审核不通过项的描述>',
     '2、<被审文档 2 名称>',
@@ -208,7 +214,7 @@ test('08 通用门禁清单声明独立会话与通过后反向更新', () => {
 test('全局索引模板登记 08 审核记录与 2.3 表', () => {
   const content = readNormalized(indexPath);
   assert.ok(content.includes('08-review/'), '索引模板未登记 08-review 目录');
-  assert.ok(content.includes('08-review/审核记录.md'), '索引模板未登记单份审核记录');
+  assert.ok(content.includes('08-review/<需求编号>-<审核类型>-第N轮.md'), '索引模板未登记单份审核记录');
   assert.ok(content.includes('2.3 审核记录'), '索引模板缺少 2.3 审核记录表');
   assert.ok(content.includes('审核状态'), '索引模板缺少审核状态列');
   assert.ok(content.includes('审核结论'), '索引模板缺少审核结论列');

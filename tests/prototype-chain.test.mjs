@@ -29,6 +29,9 @@ test('04 链路文档声明定位、输入模式、HTML / Vue 形态与输出位
   const content = readNormalized(readmePath);
   for (const keyword of [
     '04-prototype-design/',
+    'docs/snail-vibecoding/<需求编号>/README.md',
+    '2.0 需求目录索引',
+    '需求索引',
     'docs/snail-vibecoding/README.md',
     '不得写入 `.snail-vibecoding/`',
     'HTML',
@@ -170,7 +173,7 @@ test('04 HTML 原型模板为可直接打开的静态页面骨架', () => {
 
 test('全局索引模板登记 2.6 需求原型与 04 行', () => {
   const content = readNormalized(indexPath);
-  for (const keyword of ['04 需求原型设计', '04-prototype-design/', '2.6 需求原型', '原型形态', 'HTML / Vue', '待审核']) {
+  for (const keyword of ['04 需求原型设计', '04-prototype-design/', '2.6 需求原型', '原型形态', 'HTML / Vue', '待审核', '2.0 需求目录索引', 'docs/snail-vibecoding/<需求编号>/04-prototype-design/']) {
     assert.ok(content.includes(keyword), `索引模板缺少需求原型登记：${keyword}`);
   }
 });

@@ -800,9 +800,18 @@ test('跨链路通用模板与链路专属模板齐备并随集成包分发', ()
   assert.ok(readme.includes('✅ 可用'), 'core/templates/README.md 状态应为可用');
   assert.ok(readme.includes('跨链路通用模板准入标准'), 'core/templates/README.md 缺少跨链路通用模板准入标准');
   assert.ok(readme.includes('各链路专属模板索引'), 'core/templates/README.md 缺少链路专属模板索引');
+  assert.ok(readme.includes('需求目录README.md'), 'core/templates/README.md 缺少需求目录README.md 模板说明');
+  const requirementTemplate = readFileSync(join(templatesRoot, '需求目录README.md'), 'utf8');
+  for (const keyword of ['需求编号', '需求名称', '需求描述', '<需求编号>-需求方案.md', '<需求编号>-技术方案.md', '<需求编号>-需求原型/', '<需求编号>-测试用例.md', '<需求编号>-交付方案.md']) {
+    assert.ok(requirementTemplate.includes(keyword), `需求目录README.md 缺少：${keyword}`);
+  }
 
   const index = readFileSync(join(templatesRoot, '00-索引.md'), 'utf8');
+  for (const keyword of ['需求编号', '需求名称', '需求描述', '需求目录README.md', '<需求编号>-<审核类型>-第N轮.md', '<需求编号>-需求方案.md', '<需求编号>-技术方案.md', '<需求编号>-需求原型/', '<需求编号>-测试用例.md', '<需求编号>-交付方案.md']) {
+    assert.ok(index.includes(keyword), `全局索引模板缺少产出物规则：${keyword}`);
+  }
   const indexHeadings = [
+    '### 2.0 需求目录索引',
     '### 2.1 模块 / 功能明细文档',
     '### 2.2 需求分析文档',
     '### 2.3 审核记录',

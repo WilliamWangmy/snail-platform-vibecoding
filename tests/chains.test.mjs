@@ -24,6 +24,8 @@ test('01 链路文档声明输出位置与索引约定', () => {
   assert.ok(readme.includes('不得写入 `.snail-vibecoding/`'), '未声明禁止写入集成包目录');
   assert.ok(readme.includes('checklist.md'), '未引用门禁检查清单');
   assert.ok(readme.includes('只产出一份正文文档'), '未声明只产出一份文档');
+  assert.ok(readme.includes('项目级产出'), '未声明 01 为项目级产出');
+  assert.ok(readme.includes('不放入需求编号目录'), '未声明 01 不放入需求编号目录');
 });
 
 test('1A 与 1B 产出物模板齐全', () => {
