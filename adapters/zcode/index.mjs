@@ -27,9 +27,12 @@
  *   │   ├── testing/                 <- 06 测试
  *   │   │   ├── SKILL.md
  *   │   │   └── references/           <- 红线、链路说明、门禁清单、产出物模板
+ *   │   ├── delivery/               <- 07 交付
+ *   │   │   ├── SKILL.md
+ *   │   │   └── references/           <- 红线、链路说明、门禁清单、交付方案模板
  *   │   └── gate-review/             <- 08 审核
  *   │       ├── SKILL.md
- *   │       └── references/           <- 红线、链路说明、通用清单、审核记录模板、01/02/03/04/05/06 专属清单、03 技术方案审核专项清单、05 代码开发审核专项清单
+ *   │       └── references/           <- 红线、链路说明、通用清单、审核记录模板、01/02/03/04/05/06/07 专属清单、03 技术方案 / 05 代码开发 / 07 交付审核专项清单
  *   ├── commands/
  *   │   ├── snail-onboarding.md
  *   │   ├── snail-module.md
@@ -38,6 +41,7 @@
  *   │   ├── snail-prototype.md
  *   │   ├── snail-develop.md
  *   │   ├── snail-test.md
+ *   │   ├── snail-deliver.md
  *   │   └── snail-review.md
  *   └── README.md
  */
@@ -50,7 +54,7 @@ const repoRoot = resolve(adapterRoot, '..', '..');
 
 const PLUGIN_NAME = 'snail-vibecoding';
 const PLUGIN_DESCRIPTION =
-  '人机协同研发平台：五条红线、独立链路工作流与产出物模板，提供项目概览、模块/业务功能熟悉、需求分析、技术方案设计、需求原型设计、代码开发、测试与独立审核（文档、原型与代码）。';
+  '人机协同研发平台：五条红线、独立链路工作流与产出物模板，提供项目概览、模块/业务功能熟悉、需求分析、技术方案设计、需求原型设计、代码开发、测试、交付与独立审核（文档、原型、代码与交付方案）。';
 
 /**
  * 技能定义：每个技能独立目录，references 全部来自 core/（唯一事实源）。
@@ -148,9 +152,22 @@ const SKILLS = [
     ],
   },
   {
+    name: 'delivery',
+    description:
+      '按 snail-vibecoding 交付链路执行交付：先做 S0 提交前门禁（标准需求 02 需求分析 + 03 技术方案 + 05 代码 + 06 测试用例，简单需求 05 代码 + 06 测试用例，必需产出物齐全且全部通过、06 逐项测试 + 整体测试通过、代码 = 已测试 / 已审核代码；不满足输出《交付拦截清单》并停止，不执行 git / 不生成交付方案 / 不登记索引）；通过后 AI 基于代码、需求、技术方案与测试用例汇总引用编写唯一新写交付物《交付方案》（含引用文档、变更摘要、适用性判定、按需的执行脚本 / 备份 / 部署环境 / 回滚方案 / 生产验证等），人先确认交付方案再确认执行范围（仅提交 / 提交并部署）；执行脚本 / 备份 / 部署环境 / 回滚方案 / 生产验证按需求适用性判定，不适用写原因、不强制（仅提交不要求部署 / 回滚 / 脚本）；提交规范与 MR/PR、默认不自动合并、按需打包 / 部署 / 生产验证 / 回滚、凭据不落盘；S5 10 项人 + AI 审核确认、S6 会话总结与最终确认并登记索引 2.7。当用户要求提交代码、创建 MR/PR、编写交付方案、打包部署或交付上线时使用。',
+    template: 'SKILL-delivery.md',
+    references: [
+      { from: 'rules/red-lines.md', to: 'red-lines.md' },
+      { from: 'chains/07-delivery/README.md', to: 'chain-readme.md' },
+      { from: 'chains/07-delivery/checklist.md', to: 'checklist.md' },
+      { from: 'chains/07-delivery/templates/交付方案.md', to: 'templates/交付方案.md' },
+      { from: 'templates/00-索引.md', to: 'templates/00-索引.md' },
+    ],
+  },
+  {
     name: 'gate-review',
     description:
-      '按 snail-vibecoding 审核链路对上游产出物（文档、04 需求原型产出物或 05 代码开发代码变更）执行人 + AI 独立审核：必须站在下一个链路（下游）视角（03 技术方案审核站在 04/05 全栈技术开发视角，04 需求原型审核站在 05 代码开发视角，05 代码开发审核站在 06 测试视角，按业务 / 质量 / 安全三个核心维度），结合项目源码、配置、官方文档、需求方案、原型文件 / 静态 mock 数据、代码 diff、测试与业务，按所属链路专属清单、专项清单、下一个链路视角与 08 通用清单在独立新会话中逐项核查，无法判定或发现问题时对话式向人提供选项/思路，产出审核记录；文档审核在人最终确认通过后反向更新输入文档，需求原型审核 / 代码开发审核不修改原型 / 代码与文档、不覆盖链路内确认，人确认通过后更新审核记录并登记索引 2.3。当用户要求审核已产出文档、审核需求原型、审核代码变更、复核门禁或准备下游输入时使用。',
+      '按 snail-vibecoding 审核链路对上游产出物（文档、04 需求原型产出物、05 代码开发代码变更或 07 交付方案）执行人 + AI 独立审核：必须站在下一个链路（下游）视角（03 技术方案审核站在 04/05 全栈技术开发视角，04 需求原型审核站在 05 代码开发视角，05 代码开发审核站在 06 测试视角，按业务 / 质量 / 安全三个核心维度，07 交付审核站在上线 / 验收视角），结合项目源码、配置、官方文档、需求方案、原型文件 / 静态 mock 数据、代码 diff、测试、交付方案与执行证据 / 业务，按所属链路专属清单、专项清单、下一个链路视角与 08 通用清单在独立新会话中逐项核查，无法判定或发现问题时对话式向人提供选项/思路，产出审核记录；文档审核在人最终确认通过后反向更新输入文档，需求原型审核 / 代码开发审核 / 交付审核不修改原型 / 代码 / 交付方案与文档、不覆盖链路内确认，人确认通过后更新审核记录并登记索引 2.3。当用户要求审核已产出文档、审核需求原型、审核代码变更、审核交付方案、复核门禁或准备下游输入时使用。',
     template: 'SKILL-review.md',
     references: [
       { from: 'rules/red-lines.md', to: 'red-lines.md' },
@@ -167,6 +184,8 @@ const SKILLS = [
       { from: 'chains/05-development/checklist.md', to: 'checklists/05-development.md' },
       { from: 'chains/08-review/checklist-code-development.md', to: 'checklists/05-development-review.md' },
       { from: 'chains/06-testing/checklist.md', to: 'checklists/06-testing.md' },
+      { from: 'chains/07-delivery/checklist.md', to: 'checklists/07-delivery.md' },
+      { from: 'chains/08-review/checklist-delivery.md', to: 'checklists/07-delivery-review.md' },
     ],
   },
 ];
@@ -180,6 +199,7 @@ const COMMANDS = [
   { file: 'snail-prototype.md', template: 'command-prototype.md', skill: 'prototype-design' },
   { file: 'snail-develop.md', template: 'command-develop.md', skill: 'development' },
   { file: 'snail-test.md', template: 'command-test.md', skill: 'testing' },
+  { file: 'snail-deliver.md', template: 'command-deliver.md', skill: 'delivery' },
   { file: 'snail-review.md', template: 'command-review.md', skill: 'gate-review' },
 ];
 

@@ -509,3 +509,60 @@ test('全局索引模板登记代码开发审核（05）语义且不新增 05 �
     assert.ok(content.includes(keyword), `索引模板缺少代码开发审核登记语义：${keyword}`);
   }
 });
+
+test('08 第五部分交付审核包含上线 / 验收视角与不修改交付方案约束', () => {
+  const content = readNormalized(readmePath);
+  for (const keyword of [
+    '第五部分：交付审核（07）',
+    '上线运行 / 验收',
+    'checklist-delivery.md',
+    '07 专属清单',
+    '交付方案',
+    '引用文档',
+    '适用性判定',
+    '两段确认',
+    '生产验证',
+    '回滚',
+    '不修改交付方案',
+    '不覆盖 07 链路内确认',
+    '2.3 审核记录',
+    '重新独立审核',
+  ]) {
+    assert.ok(content.includes(keyword), `08 链路文档缺少交付审核要求：${keyword}`);
+  }
+  const deliveryChecklistPath = join(root, 'core', 'chains', '08-review', 'checklist-delivery.md');
+  assert.ok(existsSync(deliveryChecklistPath), '缺少 07 交付审核专项清单');
+  const deliveryChecklist = readNormalized(deliveryChecklistPath);
+  for (const keyword of [
+    '事实与准入',
+    '交付方案与引用',
+    '两段确认与提交 / MR',
+    '执行证据、生产验证与回滚',
+    '记录、索引与上线 / 验收',
+    '独立新会话',
+    '逐项测试',
+    '整体测试',
+    '按需适用',
+    '不适用',
+    '引用文档',
+    '备份',
+    '回滚脚本',
+    '生产验证',
+    '不修改交付方案',
+    '2.3 审核记录',
+  ]) {
+    assert.ok(deliveryChecklist.includes(keyword), `07 交付审核专项清单缺少：${keyword}`);
+  }
+  const template = readNormalized(templatePath);
+  for (const keyword of [
+    '交付方案',
+    '被审交付方案范围（交付审核）',
+    '07 链路内确认结果（交付审核）',
+    'checklist-delivery.md',
+    '不修改交付方案',
+    '不覆盖 07',
+    '2.3 审核记录',
+  ]) {
+    assert.ok(template.includes(keyword), `08 审核记录模板缺少交付审核字段：${keyword}`);
+  }
+});

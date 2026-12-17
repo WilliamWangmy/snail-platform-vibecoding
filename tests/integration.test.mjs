@@ -477,6 +477,94 @@ test('06 测试内容随集成包分发', () => {
   assert.ok(index.includes('2.5 测试用例 / 测试结果'), '索引模板缺少 2.5 测试用例 / 测试结果表');
 });
 
+test('07 交付链路内容随集成包分发', () => {
+  const chainDir = join(bundleDir, 'chains', '07-delivery');
+  assert.ok(existsSync(join(chainDir, 'README.md')), '缺少 07 交付链路文档');
+  assert.ok(existsSync(join(chainDir, 'checklist.md')), '缺少 07 交付门禁清单');
+  assert.ok(existsSync(join(chainDir, 'templates', '交付方案.md')), '缺少 07 交付方案模板');
+
+  const chain = readFileSync(join(chainDir, 'README.md'), 'utf8');
+  for (const keyword of [
+    '07-delivery/',
+    'docs/snail-vibecoding/README.md',
+    '不得写入 `.snail-vibecoding/`',
+    '标准需求',
+    '简单需求',
+    '02 需求分析',
+    '03 技术方案',
+    '05 代码',
+    '06 测试用例',
+    '最小交付维度 = 代码 + 测试',
+    '提交前门禁',
+    '交付拦截清单',
+    '不执行任何 git 操作',
+    '不生成正式交付方案',
+    '不登记索引',
+    '逐项测试用例',
+    '整体测试结论',
+    '唯一新写交付物',
+    '交付方案',
+    '引用对应的文档',
+    '执行脚本',
+    '备份',
+    '回滚脚本',
+    '部署环境',
+    'Docker',
+    'K8s',
+    'Jenkins',
+    '回滚方案',
+    '生产验证',
+    '适用性判定',
+    '按需适用',
+    '不适用',
+    '仅提交',
+    '提交并部署',
+    '两段人工确认',
+    '确认通过 / 驳回 / 待确认',
+    '本次交付是否完成',
+    '弹出确认',
+    '未完成',
+    '交付闭环',
+    '2.7 交付方案 / 交付记录',
+    'checklist.md',
+    'templates/交付方案.md',
+  ]) {
+    assert.ok(chain.includes(keyword), `07 链路缺少：${keyword}`);
+  }
+
+  const template = readFileSync(join(chainDir, 'templates', '交付方案.md'), 'utf8');
+  for (const keyword of [
+    '文档元信息',
+    '需求等级',
+    '引用文档与交付产出物校验',
+    '交付范围与变更摘要',
+    '适用性判定表',
+    '部署环境（按需）',
+    '执行脚本（按需）',
+    '回滚方案（按需）',
+    '生产验证（按需）',
+    '12.1.1 交付方案确认',
+    '12.1.2 执行范围确认',
+    '12.2 审核项目与逐项确认',
+    '12.3 人最终确认',
+    '本次交付是否完成',
+    '未完成内容与返工记录',
+    '交付闭环',
+  ]) {
+    assert.ok(template.includes(keyword), `07 交付方案模板缺少：${keyword}`);
+  }
+
+  const checklist = readFileSync(join(chainDir, 'checklist.md'), 'utf8');
+  const rows = [...checklist.matchAll(/^\| (\d+) \|/gm)].map((match) => Number(match[1]));
+  assert.deepEqual(rows.slice(0, 10), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], '07 门禁检查项不是 10 项');
+  for (const keyword of ['需求等级判定', '提交前产出物齐全', '唯一新写交付物', '两段确认', '按需', '仅提交', '提交并部署', '2.7', '阻塞 07', '不执行任何 git 操作']) {
+    assert.ok(checklist.includes(keyword), `07 门禁清单缺少：${keyword}`);
+  }
+
+  const index = readFileSync(join(bundleDir, 'templates', '00-索引.md'), 'utf8');
+  assert.ok(index.includes('2.7 交付方案 / 交付记录'), '索引模板缺少 2.7 交付方案 / 交付记录表');
+});
+
 test('08 审核链路内容随集成包分发', () => {
   const chainDir = join(bundleDir, 'chains', '08-review');
   assert.ok(existsSync(join(chainDir, 'README.md')), '缺少 08 审核链路文档');
@@ -489,6 +577,10 @@ test('08 审核链路内容随集成包分发', () => {
   assert.ok(
     existsSync(join(chainDir, 'checklist-code-development.md')),
     '缺少 05 代码开发审核专项清单',
+  );
+  assert.ok(
+    existsSync(join(chainDir, 'checklist-delivery.md')),
+    '缺少 07 交付审核专项清单',
   );
 
   const chain = readFileSync(join(chainDir, 'README.md'), 'utf8');

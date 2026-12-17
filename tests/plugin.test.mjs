@@ -60,6 +60,13 @@ const EXPECTED_SKILLS = {
     'templates/00-索引.md',
     'templates/测试用例.md',
   ],
+  delivery: [
+    'red-lines.md',
+    'chain-readme.md',
+    'checklist.md',
+    'templates/00-索引.md',
+    'templates/交付方案.md',
+  ],
   'gate-review': [
     'red-lines.md',
     'chain-readme.md',
@@ -75,6 +82,8 @@ const EXPECTED_SKILLS = {
     'checklists/05-development.md',
     'checklists/05-development-review.md',
     'checklists/06-testing.md',
+    'checklists/07-delivery.md',
+    'checklists/07-delivery-review.md',
   ],
 };
 
@@ -86,6 +95,7 @@ const EXPECTED_COMMANDS = {
   'snail-prototype': 'prototype-design',
   'snail-develop': 'development',
   'snail-test': 'testing',
+  'snail-deliver': 'delivery',
   'snail-review': 'gate-review',
 };
 
@@ -434,6 +444,76 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
       }
     }
 
+    if (skillName === 'delivery') {
+      for (const keyword of [
+        '交付',
+        '标准需求',
+        '简单需求',
+        '02 需求分析',
+        '03 技术方案',
+        '05 代码',
+        '06 测试',
+        '必需产出物',
+        '最小交付维度 = 代码 + 测试',
+        '提交前门禁',
+        '交付拦截清单',
+        '不执行任何 git 操作',
+        '不生成正式交付方案',
+        '不登记索引',
+        '逐项测试',
+        '整体测试',
+        '已测试 / 已审核代码',
+        '已通过（带条件）',
+        '唯一新写交付物',
+        '交付方案',
+        '引用',
+        '02 / 03 / 05 代码 / 06 测试',
+        '变更摘要',
+        '适用性判定',
+        '按需适用',
+        '不适用',
+        '执行脚本',
+        '备份',
+        '回滚脚本',
+        '部署环境',
+        'Docker',
+        'K8s',
+        '回滚方案',
+        '生产验证',
+        '仅提交',
+        '提交并部署',
+        '两段人工确认',
+        '确认通过 / 驳回 / 待确认',
+        '确认通过前不得执行任何 git / 部署操作',
+        '默认不自动合并',
+        '不直接推送受保护分支',
+        '不 force push',
+        '凭据',
+        '不得写入',
+        '账号密码',
+        'Token',
+        '密钥',
+        '对话式确认',
+        '会话中',
+        '2~4 个选项或思路',
+        '允许用户直接输入',
+        '不得代答',
+        '本次交付是否完成',
+        '弹出确认',
+        '未完成',
+        '2.7 交付方案 / 交付记录',
+        '07-delivery/',
+        'checklist.md',
+        'templates/交付方案.md',
+        '第五部分：交付审核（07）',
+        '不修改交付方案',
+        '不覆盖',
+        '2.3 审核记录',
+      ]) {
+        assert.ok(skill.includes(keyword), `delivery 技能缺少要求：${keyword}`);
+      }
+    }
+
     if (skillName === 'gate-review') {
       for (const keyword of [
         '独立新会话',
@@ -487,6 +567,10 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '注释',
         '不修改被审代码',
         '2.3 审核记录',
+        '交付审核',
+        '上线 / 验收',
+        '交付方案',
+        '07-delivery-review.md',
       ]) {
         assert.ok(skill.includes(keyword), `gate-review 技能缺少要求：${keyword}`);
       }
@@ -680,6 +764,58 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         assert.ok(command.includes(keyword), `snail-test 命令缺少要求：${keyword}`);
       }
     }
+    if (commandName === 'snail-deliver') {
+      for (const keyword of [
+        '交付',
+        '标准需求',
+        '简单需求',
+        '02 需求分析',
+        '03 技术方案',
+        '05 代码',
+        '06 测试',
+        '最小交付维度 = 代码 + 测试',
+        '提交前门禁',
+        '交付拦截清单',
+        '不执行任何 git 操作',
+        '不生成正式交付方案',
+        '不登记索引',
+        '逐项测试',
+        '整体测试',
+        '已通过（带条件）',
+        '唯一新写交付物',
+        '交付方案',
+        '引用',
+        '适用性判定',
+        '按需适用',
+        '不适用',
+        '执行脚本',
+        '备份',
+        '回滚脚本',
+        '部署环境',
+        'Docker',
+        'K8s',
+        '回滚方案',
+        '生产验证',
+        '仅提交',
+        '提交并部署',
+        '两段人工确认',
+        '确认通过 / 驳回 / 待确认',
+        '默认不自动合并',
+        '不直接推送受保护分支',
+        '凭据',
+        '不得写入',
+        '对话式确认',
+        '2~4 个选项 / 思路',
+        '允许用户直接输入',
+        '本次交付是否完成',
+        '弹出确认',
+        '未完成',
+        '2.7 交付方案 / 交付记录',
+        '07-delivery/',
+      ]) {
+        assert.ok(command.includes(keyword), `snail-deliver 命令缺少要求：${keyword}`);
+      }
+    }
     if (commandName === 'snail-review') {
       assert.ok(command.includes('独立新会话'), 'snail-review 命令缺少独立会话要求');
       assert.ok(command.includes('下一个链路'), 'snail-review 命令缺少下一个链路视角要求');
@@ -708,6 +844,8 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
       assert.ok(command.includes('2.3 审核记录'), 'snail-review 命令缺少代码开发审核索引登记');
       assert.ok(command.includes('04 需求原型设计'), 'snail-review 命令缺少 04 需求原型审核清单');
       assert.ok(command.includes('04 专属清单'), 'snail-review 命令缺少 04 专属清单要求');
+      assert.ok(command.includes('上线 / 验收'), 'snail-review 命令缺少 07 交付审核视角');
+      assert.ok(command.includes('交付方案'), 'snail-review 命令缺少 07 交付审核对象');
     }
   }
 

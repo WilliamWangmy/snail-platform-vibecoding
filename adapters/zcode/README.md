@@ -72,9 +72,18 @@ dist/plugins/zcode/snail-vibecoding/
 │   │       └── templates/
 │   │           ├── 00-索引.md
 │   │           └── 测试用例.md
+│   ├── delivery/                   # 07 交付（唯一新写交付方案并引用 02/03/05/06）
+│   │   ├── SKILL.md                # 技能入口（生成）
+│   │   └── references/             # 红线、链路说明、门禁清单、交付方案模板
+│   │       ├── red-lines.md
+│   │       ├── chain-readme.md
+│   │       ├── checklist.md
+│   │       └── templates/
+│   │           ├── 00-索引.md
+│   │           └── 交付方案.md
 │   └── gate-review/                # 08 审核
 │       ├── SKILL.md                # 技能入口（生成）
-│       └── references/             # 红线、链路说明、通用清单、审核记录模板、01/02/03/04/05/06 专属清单、03 技术方案 / 05 代码开发审核专项清单
+│       └── references/             # 红线、链路说明、通用清单、审核记录模板、01/02/03/04/05/06/07 专属清单、03 技术方案 / 05 代码开发 / 07 交付审核专项清单
 │           ├── red-lines.md
 │           ├── chain-readme.md
 │           ├── checklist.md
@@ -87,7 +96,9 @@ dist/plugins/zcode/snail-vibecoding/
 │           │   ├── 04-prototype-design.md
 │           │   ├── 05-development.md
 │           │   ├── 05-development-review.md
-│           │   └── 06-testing.md
+│           │   ├── 06-testing.md
+│           │   ├── 07-delivery.md
+│           │   └── 07-delivery-review.md
 │           └── templates/
 │               ├── 00-索引.md
 │               └── 审核记录.md
@@ -99,6 +110,7 @@ dist/plugins/zcode/snail-vibecoding/
     ├── snail-prototype.md          # /snail-prototype 命令（生成）
     ├── snail-develop.md            # /snail-develop 命令（生成）
     ├── snail-test.md               # /snail-test 命令（生成）
+    ├── snail-deliver.md            # /snail-deliver 命令（生成）
     └── snail-review.md             # /snail-review 命令（生成）
 ```
 
@@ -106,7 +118,7 @@ dist/plugins/zcode/snail-vibecoding/
 
 | `core/` 内容 | 插件产物 |
 | --- | --- |
-| `rules/red-lines.md` | 八个技能的 `references/red-lines.md` |
+| `rules/red-lines.md` | 九个技能的 `references/red-lines.md` |
 | `chains/01-onboarding/README.md` | `project-onboarding/references/chain-readme.md` |
 | `chains/01-onboarding/module-onboarding.md` | `module-onboarding/references/chain-readme.md` |
 | `chains/01-onboarding/checklist.md` | `project-onboarding/references/checklist.md` |
@@ -128,6 +140,9 @@ dist/plugins/zcode/snail-vibecoding/
 | `chains/06-testing/README.md` | `testing/references/chain-readme.md` |
 | `chains/06-testing/checklist.md` | `testing/references/checklist.md` |
 | `chains/06-testing/templates/测试用例.md` | `testing/references/templates/测试用例.md` |
+| `chains/07-delivery/README.md` | `delivery/references/chain-readme.md` |
+| `chains/07-delivery/checklist.md` | `delivery/references/checklist.md` |
+| `chains/07-delivery/templates/交付方案.md` | `delivery/references/templates/交付方案.md` |
 | `chains/08-review/README.md` | `gate-review/references/chain-readme.md` |
 | `chains/08-review/checklist.md` | `gate-review/references/checklist.md` |
 | `chains/08-review/templates/审核记录.md` | `gate-review/references/templates/审核记录.md` |
@@ -140,8 +155,10 @@ dist/plugins/zcode/snail-vibecoding/
 | `chains/05-development/checklist.md` | `gate-review/references/checklists/05-development.md` |
 | `chains/08-review/checklist-code-development.md` | `gate-review/references/checklists/05-development-review.md` |
 | `chains/06-testing/checklist.md` | `gate-review/references/checklists/06-testing.md` |
-| `templates/00-索引.md` | 七个产出文档 / 原型技能的 `references/templates/00-索引.md` |
-| `adapters/zcode/templates/*` | 八个 `SKILL.md`、八个命令、插件 README |
+| `chains/07-delivery/checklist.md` | `gate-review/references/checklists/07-delivery.md` |
+| `chains/08-review/checklist-delivery.md` | `gate-review/references/checklists/07-delivery-review.md` |
+| `templates/00-索引.md` | 八个产出文档 / 原型 / 交付技能的 `references/templates/00-索引.md` |
+| `adapters/zcode/templates/*` | 九个 `SKILL.md`、九个命令、插件 README |
 
 ## 本地安装（验证用）
 
@@ -157,11 +174,12 @@ dist/plugins/zcode/snail-vibecoding/
    - 设计需求原型：`/snail-prototype REQ-20261214-01 订单导出`（或简单需求描述；HTML 或 Vue + 静态 mock 数据）
    - 实现代码：`/snail-develop docs/snail-vibecoding/03-technical-design/REQ-20261214-01-订单导出.md`（或直接给简单需求描述；代码即产出物，不产出文档）
    - 设计并执行测试：`/snail-test REQ-20261214-01 订单导出`（默认仅产出测试用例由人自行执行；人明确授权并提供环境 / 账号权限 / 操作边界后 AI 才执行测试）
-   - 审核上游产出物：**新开任务/会话**后输入 `/snail-review docs/snail-vibecoding/02-requirement-analysis/REQ-20261214-01-订单导出.md`、`/snail-review docs/snail-vibecoding/03-technical-design/REQ-20261214-01-订单导出.md`、`/snail-review docs/snail-vibecoding/04-prototype-design/REQ-20261214-01-订单导出/`、`/snail-review docs/snail-vibecoding/06-testing/REQ-20261214-01-订单导出.md` 或 `/snail-review 代码 REQ-20261214-01 <基线 commit..目标 commit>`
+   - 交付：`/snail-deliver REQ-20261214-01 订单导出`（先过提交前门禁并生成《交付方案》，人确认方案后再确认 `仅提交` / `提交并部署`，按需提交 / MR / 打包 / 部署 / 生产验证 / 回滚并登记索引 2.7）
+   - 审核上游产出物：**新开任务/会话**后输入 `/snail-review docs/snail-vibecoding/02-requirement-analysis/REQ-20261214-01-订单导出.md`、`/snail-review docs/snail-vibecoding/03-technical-design/REQ-20261214-01-订单导出.md`、`/snail-review docs/snail-vibecoding/04-prototype-design/REQ-20261214-01-订单导出/`、`/snail-review docs/snail-vibecoding/06-testing/REQ-20261214-01-订单导出.md`、`/snail-review docs/snail-vibecoding/07-delivery/REQ-20261214-01-订单导出.md` 或 `/snail-review 代码 REQ-20261214-01 <基线 commit..目标 commit>`
 
 ## 校验
 
-`npm test` 已覆盖：manifest 字段合法、目录名与 name 一致、八个技能与八个命令存在、声明组件存在、技能 frontmatter 正确、references 齐全、命令绑定技能、marketplace 条目与版本一致、产物无绝对路径。
+`npm test` 已覆盖：manifest 字段合法、目录名与 name 一致、九个技能与九个命令存在、声明组件存在、技能 frontmatter 正确、references 齐全、命令绑定技能、marketplace 条目与版本一致、产物无绝对路径。
 
 真实安装与运行属于人工 UI 步骤，安装前状态记为"结构校验通过，安装未验证"；安装后可用验收指南中的行为用例复核。
 
