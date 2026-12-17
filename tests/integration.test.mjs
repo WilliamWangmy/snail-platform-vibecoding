@@ -630,6 +630,73 @@ test('08 审核链路内容随集成包分发', () => {
   assert.ok(index.includes('2.3 审核记录'), '索引模板缺少 2.3 审核记录表');
 });
 
+test('并行子 Agent 执行约定覆盖规则、各链路与技能命令', () => {
+  const readText = (path) => readFileSync(path, 'utf8');
+  const rulePath = join(root, 'core', 'rules', 'parallel-agents.md');
+  assert.ok(existsSync(rulePath), '缺少 core/rules/parallel-agents.md');
+  const rule = readText(rulePath);
+  for (const keyword of [
+    '主 Agent 负责制',
+    '只并行真正独立的任务',
+    '按 Agent 能力诚实执行',
+    '不得虚构并行',
+    '合并复核',
+    '强顺序与人工确认保持串行',
+    '可并行与不可并行清单',
+  ]) {
+    assert.ok(rule.includes(keyword), `并行规则缺少：${keyword}`);
+  }
+
+  const chainDocs = [
+    join(root, 'core', 'chains', '01-onboarding', 'README.md'),
+    join(root, 'core', 'chains', '01-onboarding', 'module-onboarding.md'),
+    join(root, 'core', 'chains', '02-requirement-analysis', 'README.md'),
+    join(root, 'core', 'chains', '03-technical-design', 'README.md'),
+    join(root, 'core', 'chains', '04-prototype-design', 'README.md'),
+    join(root, 'core', 'chains', '05-development', 'README.md'),
+    join(root, 'core', 'chains', '06-testing', 'README.md'),
+    join(root, 'core', 'chains', '07-delivery', 'README.md'),
+    join(root, 'core', 'chains', '08-review', 'README.md'),
+  ];
+  for (const file of chainDocs) {
+    const content = readText(file);
+    assert.ok(content.includes('## 并行子 Agent 执行'), `${file} 缺少并行子 Agent 执行章节`);
+    assert.ok(content.includes('core/rules/parallel-agents.md'), `${file} 未引用并行规则`);
+  }
+
+  const moduleOnboarding = readText(join(root, 'core', 'chains', '01-onboarding', 'module-onboarding.md'));
+  for (const keyword of ['前端梳理子 Agent', '后端梳理子 Agent', '数据库表梳理子 Agent', '合并规则', '不并行']) {
+    assert.ok(moduleOnboarding.includes(keyword), `1B 并行梳理示例缺少：${keyword}`);
+  }
+  const onboardingReviews = readText(join(root, 'core', 'chains', '08-review', 'README.md'));
+  for (const keyword of ['事实 / 业务 / 可靠 / 安全', '业务 / 质量 / 安全', '只返回逐项判定', '不直接写审核记录', '人最终确认']) {
+    assert.ok(onboardingReviews.includes(keyword), `08 并行审核约定缺少：${keyword}`);
+  }
+
+  const checklists = [
+    'core/chains/01-onboarding/checklist.md',
+    'core/chains/01-onboarding/checklist-module.md',
+    'core/chains/02-requirement-analysis/checklist.md',
+    'core/chains/03-technical-design/checklist.md',
+    'core/chains/04-prototype-design/checklist.md',
+    'core/chains/05-development/checklist.md',
+    'core/chains/06-testing/checklist.md',
+    'core/chains/07-delivery/checklist.md',
+    'core/chains/08-review/checklist.md',
+    'core/chains/08-review/checklist-technical-design.md',
+    'core/chains/08-review/checklist-code-development.md',
+    'core/chains/08-review/checklist-delivery.md',
+  ];
+  for (const rel of checklists) {
+    const content = readText(join(root, rel));
+    assert.ok(content.includes('## 并行执行检查'), `${rel} 缺少并行执行检查`);
+    assert.ok(content.includes('core/rules/parallel-agents.md'), `${rel} 未引用并行规则`);
+  }
+
+  const buildIntegration = readFileSync(join(root, 'scripts', 'build-integration.mjs'), 'utf8');
+  assert.ok(buildIntegration.includes("['rules', 'chains', 'skills', 'templates']"), '集成包应复制 rules 目录');
+});
+
 test('五条红线完整存在', () => {
   const redLines = readFileSync(join(bundleDir, 'rules', 'red-lines.md'), 'utf8');
   for (const keyword of RED_LINE_KEYWORDS) {

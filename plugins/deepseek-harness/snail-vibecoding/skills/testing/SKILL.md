@@ -12,6 +12,8 @@ description: 按 snail-vibecoding 测试链路为指定需求设计并执行测�
 3. `references/checklist.md` —— 产出后逐项核对的 10 项门禁清单。
 4. `references/templates/测试用例.md` —— 测试用例与测试结果产出物模板与版式要求。
 
+> 并行子 Agent 执行：见 `references/parallel-agents.md`（互不影响的独立子任务优先用多个子 Agent 并行，主 Agent 合并复核并统一产出；门禁、对话确认与人逐项 / 最终确认保持串行；工具不支持时按拆分顺序执行并如实说明）。
+
 ## 产出位置（目标项目内）
 
 - 正文：`docs/snail-vibecoding/<需求编号>/06-testing/<需求ID>-<需求名称>.md`（**一个需求或子需求一份文档**，含测试用例与测试结果；父 / 子需求分别成文 — 父测试文档 + 各子需求测试文档，分别登记、互不替代）

@@ -11,6 +11,8 @@ description: 按 snail-vibecoding 需求分析链路分析需求：核对现状�
 2. `references/chain-readme.md` —— 本链路的目标、需求粒度与拆分、对话式确认、会话总结与闭环确认、业务流程与交互过程、S0~S6 步骤、确认角色与门禁。
 3. `references/checklist.md` —— 产出后逐项核对的 10 项门禁清单。
 
+> 并行子 Agent 执行：见 `references/parallel-agents.md`（互不影响的独立子任务优先用多个子 Agent 并行，主 Agent 合并复核并统一产出；门禁、对话确认与人逐项 / 最终确认保持串行；工具不支持时按拆分顺序执行并如实说明）。
+
 ## 产出位置（目标项目内）
 
 - 正文：`docs/snail-vibecoding/<需求编号>/02-requirement-analysis/<需求ID>-<需求名称>.md`（**一个需求或子需求一份文档**）

@@ -8,6 +8,8 @@ description: "按 snail-vibecoding 代码开发链路实现需求代码：支持
 references:
   - from: rules/red-lines.md
     to: red-lines.md
+  - from: rules/parallel-agents.md
+    to: parallel-agents.md
   - from: chains/05-development/README.md
     to: chain-readme.md
   - from: chains/05-development/checklist.md
@@ -21,6 +23,8 @@ references:
 1. `references/red-lines.md` —— 五条红线，强制生效，不得跳过。
 2. `references/chain-readme.md` —— 本链路的目标、两种输入模式与准入、注释 / 编码规范 / 复用 / 上下文影响清单 / 验证矩阵 / 质量要求、S0~S6 步骤、人机分工、对话式确认与门禁。
 3. `references/checklist.md` —— 编码后逐项核对的 10 项门禁清单。
+
+> 并行子 Agent 执行：见 `references/parallel-agents.md`（互不影响的独立子任务优先用多个子 Agent 并行，主 Agent 合并复核并统一产出；门禁、对话确认与人逐项 / 最终确认保持串行；工具不支持时按拆分顺序执行并如实说明）。
 
 ## 产出位置（目标项目内）
 

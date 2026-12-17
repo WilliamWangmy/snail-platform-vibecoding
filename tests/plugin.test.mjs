@@ -16,6 +16,7 @@ const RED_LINE_KEYWORDS = ['禁止幻觉', '禁止幻读', '禁止丢失上下�
 const EXPECTED_SKILLS = {
   'project-onboarding': [
     'red-lines.md',
+    'parallel-agents.md',
     'chain-readme.md',
     'checklist.md',
     'templates/00-索引.md',
@@ -23,6 +24,7 @@ const EXPECTED_SKILLS = {
   ],
   'module-onboarding': [
     'red-lines.md',
+    'parallel-agents.md',
     'chain-readme.md',
     'checklist.md',
     'templates/00-索引.md',
@@ -30,6 +32,7 @@ const EXPECTED_SKILLS = {
   ],
   'requirement-analysis': [
     'red-lines.md',
+    'parallel-agents.md',
     'chain-readme.md',
     'checklist.md',
     'templates/00-索引.md',
@@ -37,6 +40,7 @@ const EXPECTED_SKILLS = {
   ],
   'technical-design': [
     'red-lines.md',
+    'parallel-agents.md',
     'chain-readme.md',
     'checklist.md',
     'templates/00-索引.md',
@@ -44,6 +48,7 @@ const EXPECTED_SKILLS = {
   ],
   'prototype-design': [
     'red-lines.md',
+    'parallel-agents.md',
     'chain-readme.md',
     'checklist.md',
     'templates/00-索引.md',
@@ -52,11 +57,13 @@ const EXPECTED_SKILLS = {
   ],
   development: [
     'red-lines.md',
+    'parallel-agents.md',
     'chain-readme.md',
     'checklist.md',
   ],
   testing: [
     'red-lines.md',
+    'parallel-agents.md',
     'chain-readme.md',
     'checklist.md',
     'templates/00-索引.md',
@@ -64,6 +71,7 @@ const EXPECTED_SKILLS = {
   ],
   delivery: [
     'red-lines.md',
+    'parallel-agents.md',
     'chain-readme.md',
     'checklist.md',
     'templates/00-索引.md',
@@ -71,6 +79,7 @@ const EXPECTED_SKILLS = {
   ],
   'gate-review': [
     'red-lines.md',
+    'parallel-agents.md',
     'chain-readme.md',
     'checklist.md',
     'templates/00-索引.md',

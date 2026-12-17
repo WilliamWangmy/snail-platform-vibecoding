@@ -8,6 +8,8 @@ description: "按 snail-vibecoding 测试链路为指定需求设计并执行测
 references:
   - from: rules/red-lines.md
     to: red-lines.md
+  - from: rules/parallel-agents.md
+    to: parallel-agents.md
   - from: chains/06-testing/README.md
     to: chain-readme.md
   - from: chains/06-testing/checklist.md
@@ -28,6 +30,8 @@ references:
 2. `references/chain-readme.md` —— 本链路的目标、输入模式与准入、三类测试用例、执行模式与授权、争议点对话确认、S0~S6 步骤、确认角色与门禁。
 3. `references/checklist.md` —— 产出后逐项核对的 10 项门禁清单。
 4. `references/templates/测试用例.md` —— 测试用例与测试结果产出物模板与版式要求。
+
+> 并行子 Agent 执行：见 `references/parallel-agents.md`（互不影响的独立子任务优先用多个子 Agent 并行，主 Agent 合并复核并统一产出；门禁、对话确认与人逐项 / 最终确认保持串行；工具不支持时按拆分顺序执行并如实说明）。
 
 ## 产出位置（目标项目内）
 

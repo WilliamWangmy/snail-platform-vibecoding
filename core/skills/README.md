@@ -60,6 +60,7 @@ references:
 - `summary`：组件表摘要；`description`：技能发现描述；
 - `references`：技能引用的 `core/` 内容与产物路径映射，`from` 必须指向 `core/` 中真实存在的文件；
 - 正文不得包含工具专属的 frontmatter 或占位符（工具格式由适配器渲染生成）。
+- 所有技能统一引用 `rules/parallel-agents.md`（产物 `references/parallel-agents.md`），执行独立子任务时遵循并行子 Agent 执行约定；各链路文档提供本链路可并行拆分示例。
 
 ## 命令模板格式
 

@@ -11,6 +11,8 @@ description: 按 snail-vibecoding 项目熟悉链路快速了解整个项目：�
 2. `references/chain-readme.md` —— 本链路的目标、输入、S0~S4 步骤、产出物与门禁。
 3. `references/checklist.md` —— 产出后逐项自检的门禁清单。
 
+> 并行子 Agent 执行：见 `references/parallel-agents.md`（互不影响的独立子任务优先用多个子 Agent 并行，主 Agent 合并复核并统一产出；门禁、对话确认与人逐项 / 最终确认保持串行；工具不支持时按拆分顺序执行并如实说明）。
+
 ## 产出位置（目标项目内）
 
 - 正文：`docs/snail-vibecoding/01-onboarding/项目概览.md`（**只产出一份文档**）

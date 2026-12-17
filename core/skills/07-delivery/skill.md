@@ -8,6 +8,8 @@ description: "按 snail-vibecoding 交付链路执行交付：先做 S0 提交�
 references:
   - from: rules/red-lines.md
     to: red-lines.md
+  - from: rules/parallel-agents.md
+    to: parallel-agents.md
   - from: chains/07-delivery/README.md
     to: chain-readme.md
   - from: chains/07-delivery/checklist.md
@@ -28,6 +30,8 @@ references:
 2. `references/chain-readme.md` —— 本链路的目标、需求等级与必需产出物、S0 提交前门禁与拦截、唯一新写《交付方案》、按需适用规则、两段确认、S0~S6 步骤、确认角色与门禁。
 3. `references/checklist.md` —— 产出后逐项核对的 10 项门禁清单（必查 / 按需适用）。
 4. `references/templates/交付方案.md` —— 交付方案与执行记录模板（元信息、12 节结构、适用性判定、两段确认、10 项审核确认与最终确认）。
+
+> 并行子 Agent 执行：见 `references/parallel-agents.md`（互不影响的独立子任务优先用多个子 Agent 并行，主 Agent 合并复核并统一产出；门禁、对话确认与人逐项 / 最终确认保持串行；工具不支持时按拆分顺序执行并如实说明）。
 
 ## 产出位置（目标项目内）
 
