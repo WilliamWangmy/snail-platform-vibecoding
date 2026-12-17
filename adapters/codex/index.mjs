@@ -127,6 +127,7 @@ export async function build({ coreDir, outDir, log }) {
       adapterPath: 'codex',
       usageText: readText(join(adapterRoot, 'templates', 'plugin-readme-usage.md')),
       includeCommands: false,
+      coreDir,
     }),
   );
 

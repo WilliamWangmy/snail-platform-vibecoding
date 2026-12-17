@@ -699,3 +699,147 @@ test('产物不含绝对路径等环境相关信息', () => {
   };
   walk(bundleDir);
 });
+
+const CORE_SKILL_DEFINITIONS = [
+  ['01-onboarding', 'project-onboarding.md', 'project-onboarding'],
+  ['01-onboarding', 'module-onboarding.md', 'module-onboarding'],
+  ['02-requirement-analysis', 'skill.md', 'requirement-analysis'],
+  ['03-technical-design', 'skill.md', 'technical-design'],
+  ['04-prototype-design', 'skill.md', 'prototype-design'],
+  ['05-development', 'skill.md', 'development'],
+  ['06-testing', 'skill.md', 'testing'],
+  ['07-delivery', 'skill.md', 'delivery'],
+  ['08-review', 'skill.md', 'gate-review'],
+];
+
+test('core/skills 技能与命令定义完整并随集成包分发', () => {
+  runScript('build-integration.mjs');
+
+  const sourceRoot = join(root, 'core', 'skills');
+  const sourceChains = listDirs(sourceRoot).filter((name) => name !== 'commands');
+  assert.deepEqual(sourceChains, EXPECTED_CHAINS, 'core/skills 链路目录不完整');
+
+  for (const [chain, file, name] of CORE_SKILL_DEFINITIONS) {
+    const sourcePath = join(sourceRoot, chain, file);
+    assert.ok(existsSync(sourcePath), `缺少技能定义：core/skills/${chain}/${file}`);
+
+    const raw = readFileSync(sourcePath, 'utf8').replace(/\r\n/g, '\n');
+    const match = raw.match(/^---\n([\s\S]*?)\n---\n\n?([\s\S]+)$/);
+    assert.ok(match, `技能定义缺少 frontmatter：${chain}/${file}`);
+    const frontmatter = match[1];
+
+    assert.match(frontmatter, /^version: \d+\.\d+$/m, `${name} 缺少 version`);
+    assert.match(frontmatter, /^order: \d+$/m, `${name} 缺少 order`);
+    assert.match(frontmatter, new RegExp(`^name: ${name}$`, 'm'), `${name} 的 name 不正确`);
+    assert.match(frontmatter, new RegExp(`^chain: ${chain}$`, 'm'), `${name} 的 chain 不正确`);
+    assert.match(frontmatter, /^summary: .+$/m, `${name} 缺少 summary`);
+    assert.match(frontmatter, /^description: .+$/m, `${name} 缺少 description`);
+    assert.match(frontmatter, /^references:\n(?:  - from: .+\n    to: .+)/m, `${name} 缺少 references 映射`);
+
+    const froms = [...frontmatter.matchAll(/^  - from: (.+)$/gm)].map((item) => item[1].trim());
+    assert.ok(froms.length > 0, `${name} references 为空`);
+    for (const from of froms) {
+      assert.ok(existsSync(join(root, 'core', from)), `${name} references.from 不存在：${from}`);
+    }
+    assert.ok(match[2].startsWith('# '), `${name} 缺少 Markdown 标题正文`);
+
+    const bundlePath = join(bundleDir, 'skills', chain, file);
+    assert.ok(existsSync(bundlePath), `集成包缺少技能定义：skills/${chain}/${file}`);
+    assert.equal(
+      readFileSync(bundlePath, 'utf8'),
+      readFileSync(sourcePath, 'utf8'),
+      `集成包技能定义与 core 不一致：${chain}/${file}`,
+    );
+  }
+
+  const commandsRoot = join(sourceRoot, 'commands');
+  const commandFiles = readdirSync(commandsRoot)
+    .filter((name) => name.endsWith('.md'))
+    .sort();
+  assert.equal(commandFiles.length, 9, 'core/skills/commands 应有 9 个命令模板');
+  for (const file of commandFiles) {
+    const sourcePath = join(commandsRoot, file);
+    const raw = readFileSync(sourcePath, 'utf8').replace(/\r\n/g, '\n');
+    const match = raw.match(/^---\n([\s\S]*?)\n---\n\n?([\s\S]+)$/);
+    assert.ok(match, `命令模板缺少 frontmatter：${file}`);
+    const frontmatter = match[1];
+    const command = frontmatter.match(/^command: (.+)$/m)?.[1];
+    assert.equal(`${command}.md`, file, `命令 command 字段与文件名不一致：${file}`);
+    assert.match(frontmatter, /^skill: .+$/m, `${file} 缺少 skill`);
+    assert.match(frontmatter, /^summary: .+$/m, `${file} 缺少 summary`);
+    assert.match(frontmatter, /^description: .+$/m, `${file} 缺少 description`);
+    assert.match(frontmatter, /^argument-hint: .+$/m, `${file} 缺少 argument-hint`);
+    assert.ok(existsSync(join(bundleDir, 'skills', 'commands', file)), `集成包缺少命令模板：${file}`);
+  }
+
+  assert.ok(
+    !existsSync(join(root, 'adapters', '_shared', 'templates', 'skills')),
+    '旧的 adapters/_shared/templates/skills 副本应已移除',
+  );
+  assert.ok(
+    !existsSync(join(root, 'adapters', '_shared', 'templates', 'commands')),
+    '旧的 adapters/_shared/templates/commands 副本应已移除',
+  );
+});
+
+const CHAIN_TEMPLATE_FILES = {
+  '01-onboarding': ['项目概览.md', '模块功能熟悉.md'],
+  '02-requirement-analysis': ['需求分析.md'],
+  '03-technical-design': ['技术方案.md'],
+  '04-prototype-design': ['原型说明.md', 'HTML原型.html'],
+  '06-testing': ['测试用例.md'],
+  '07-delivery': ['交付方案.md'],
+  '08-review': ['审核记录.md'],
+};
+
+test('跨链路通用模板与链路专属模板齐备并随集成包分发', () => {
+  runScript('build-integration.mjs');
+
+  const templatesRoot = join(root, 'core', 'templates');
+  const readme = readFileSync(join(templatesRoot, 'README.md'), 'utf8');
+  assert.ok(readme.includes('✅ 可用'), 'core/templates/README.md 状态应为可用');
+  assert.ok(readme.includes('跨链路通用模板准入标准'), 'core/templates/README.md 缺少跨链路通用模板准入标准');
+  assert.ok(readme.includes('各链路专属模板索引'), 'core/templates/README.md 缺少链路专属模板索引');
+
+  const index = readFileSync(join(templatesRoot, '00-索引.md'), 'utf8');
+  const indexHeadings = [
+    '### 2.1 模块 / 功能明细文档',
+    '### 2.2 需求分析文档',
+    '### 2.3 审核记录',
+    '### 2.4 技术方案设计文档',
+    '### 2.5 测试用例 / 测试结果',
+    '### 2.6 需求原型',
+    '### 2.7 交付方案 / 交付记录',
+  ];
+  for (const heading of indexHeadings) {
+    assert.ok(index.includes(heading), `全局索引模板缺少章节：${heading}`);
+  }
+
+  const coreTemplates = readdirSync(templatesRoot).sort();
+  const bundleTemplates = readdirSync(join(bundleDir, 'templates')).sort();
+  assert.deepEqual(bundleTemplates, coreTemplates, '集成包 templates/ 与 core/templates/ 文件清单不一致');
+  for (const name of coreTemplates) {
+    assert.equal(
+      readFileSync(join(bundleDir, 'templates', name), 'utf8'),
+      readFileSync(join(templatesRoot, name), 'utf8'),
+      `集成包 templates/${name} 与 core/templates/${name} 内容不一致`,
+    );
+  }
+
+  for (const [chain, files] of Object.entries(CHAIN_TEMPLATE_FILES)) {
+    for (const file of files) {
+      assert.ok(
+        existsSync(join(root, 'core', 'chains', chain, 'templates', file)),
+        `缺少链路专属模板：core/chains/${chain}/templates/${file}`,
+      );
+      assert.ok(
+        existsSync(join(bundleDir, 'chains', chain, 'templates', file)),
+        `集成包缺少链路专属模板：chains/${chain}/templates/${file}`,
+      );
+    }
+  }
+  assert.ok(
+    !existsSync(join(root, 'core', 'chains', '05-development', 'templates')),
+    '05 代码开发不应有模板目录（代码即产出物）',
+  );
+});

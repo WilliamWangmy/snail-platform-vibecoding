@@ -1,6 +1,17 @@
 ---
-name: {{SKILL_NAME}}
-description: {{SKILL_DESCRIPTION}}
+version: 1.0
+order: 6
+name: development
+chain: 05-development
+summary: "代码开发（05）：支持 03 技术方案或简单需求描述两种输入，先核对准入与现状并确认实现方案，再按项目编码规范（无规范按通用规范）编码；共享契约改动先全仓检索并形成影响清单交人确认；多语言注释完善精简（每个类 / 方法 / 函数 / 字段）；同域重复逻辑 2 处及以上提取复用；按受影响端验证矩阵真实自测；完成人 + AI 审核确认与最终确认闭环；代码即产出物，不产出文档；项目要求或人指定时可按 08 第三部分独立代码审核"
+description: "按 snail-vibecoding 代码开发链路实现需求代码：支持完整 03 技术方案或简单需求描述两种输入，先核对准入与现状并确认实现方案，再按项目编码规范（无规范按通用规范）编码；共享契约改动先全仓检索并形成影响清单交人确认；多语言注释完善精简（每个类/方法/函数/字段，不得只有文件头注释）；同域重复逻辑 2 处及以上提取复用；按受影响端验证矩阵真实自测（后端编译/测试、前端 typecheck/lint、迁移检查，不得只跑少量纯逻辑单测）；完成人 + AI 代码审核确认与最终确认闭环；代码即产出物，不产出任何文档；项目要求或人指定时可按 08 第三部分独立代码审核。当用户要求按技术方案实现代码、开发功能或写需求代码时使用。"
+references:
+  - from: rules/red-lines.md
+    to: red-lines.md
+  - from: chains/05-development/README.md
+    to: chain-readme.md
+  - from: chains/05-development/checklist.md
+    to: checklist.md
 ---
 
 # 代码开发（snail-vibecoding）

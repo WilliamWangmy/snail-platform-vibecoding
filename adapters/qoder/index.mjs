@@ -56,7 +56,7 @@ export async function build({ coreDir, outDir, log }) {
   writeSkills({ coreDir, pluginDir, skillsDir: 'skills', version, log });
 
   // 3. 命令：Qoder 格式（仅 description frontmatter，无 $ARGUMENTS）
-  writeCommands({ pluginDir, mode: 'qoder', version, log });
+  writeCommands({ coreDir, pluginDir, mode: 'qoder', version, log });
 
   // 4. 插件说明
   writeFileSync(
@@ -66,6 +66,7 @@ export async function build({ coreDir, outDir, log }) {
       adapterPath: 'qoder',
       usageText: readText(join(adapterRoot, 'templates', 'plugin-readme-usage.md')),
       includeCommands: true,
+      coreDir,
     }),
   );
 

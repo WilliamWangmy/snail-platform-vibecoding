@@ -1,10 +1,12 @@
 # 03 · GitHub 安装指南（桌面端）
 
 > 用途：说明如何直接通过 GitHub 仓库安装 snail-vibecoding 平台插件（桌面端，当前不含各工具 CLI）。
-> 状态：已生效（对应插件版本 `0.15.5`；GitHub 分发产物由脚本生成并入库，见第六节）。
+> 状态：已生效（对应插件版本 `0.15.7`；GitHub 分发产物由脚本生成并入库，见第六节）。
 > **变更记录**：
 > - 2026-12-17 新建：核实四款桌面端工具的 GitHub 安装支持，新增 GitHub 分发产物（`plugins/`、根 `marketplace.json`、`.agents/plugins/marketplace.json`、`deepseek-harness/index.json`）、构建脚本 `scripts/build-github.mjs` 与 GitHub Actions 索引更新流程
 > - 2026-12-17 插件品牌焕新为 **SnailFlow · 蜗牛智研**，同步索引标题 / 描述、marketplace 展示名与下载示例版本 `0.15.5`
+> - 2026-12-17 `core/skills/` 定版并重建插件与 GitHub 分发产物；下载示例版本更新为 `0.15.6`
+> - 2026-12-17 `core/templates/` 模板资产收口并重建插件与 GitHub 分发产物；下载示例版本更新为 `0.15.7`
 
 ---
 
@@ -55,7 +57,7 @@
 
 Qoder CN 桌面端插件导入只接受单个 ZIP，不支持 GitHub / Git URL 直接安装（当前不使用 CLI）。通过 GitHub 安装的步骤如下：
 
-1. 在 GitHub 仓库 `WilliamWangmy/snail-platform-vibecoding` 中下载最新版本插件包：`plugins/qoder/snail-vibecoding-<版本>.zip`（例如 `snail-vibecoding-0.15.5.zip`）。
+1. 在 GitHub 仓库 `WilliamWangmy/snail-platform-vibecoding` 中下载最新版本插件包：`plugins/qoder/snail-vibecoding-<版本>.zip`（例如 `snail-vibecoding-0.15.7.zip`）。
 2. 打开 Qoder CN → **扩展 → 插件 → 添加插件 → 导入插件**。
 3. 选择下载的 ZIP（不能投递文件夹，也不能一次提交多个安装包）。
 4. 核对包内 9 个技能 / 9 个命令，安装并在 **已安装** 中确认启用。

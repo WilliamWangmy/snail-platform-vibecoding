@@ -55,7 +55,7 @@ ZIP 包含 `.qoder-plugin/plugin.json`、`skills/`、`commands/`（不含 README
 
 ## 内容映射
 
-与 ZCode 适配器同源，全部来自 `adapters/_shared/content.mjs` 的共享定义与模板：
+与 ZCode 适配器同源：技能 / 命令定义来自 `core/skills/`，由 `adapters/_shared/content.mjs` 渲染为 Qoder 格式：
 
 | `core/` 内容 | 插件产物 |
 | --- | --- |
@@ -65,8 +65,8 @@ ZIP 包含 `.qoder-plugin/plugin.json`、`skills/`、`commands/`（不含 README
 | `chains/<链路>/templates/*` | 对应技能的 `references/templates/*`（05 无模板） |
 | `chains/08-review/checklist-*.md` | `gate-review/references/checklists/*` |
 | `templates/00-索引.md` | 产出文档类技能的 `references/templates/00-索引.md` |
-| `adapters/_shared/templates/skills/*` | 九个技能的 `SKILL.md` |
-| `adapters/_shared/templates/commands/*` | 九个 `commands/snail-*.md`（经 Qoder 格式转换：仅保留 `description` frontmatter、替换 `$ARGUMENTS` 为附加文本说明、技能引用写为 `snail-vibecoding:<skill>`） |
+| `core/skills/<链路>/*.md` | 九个技能的定义（名称 / 描述 / 引用映射 / 正文），渲染为九个 `SKILL.md` |
+| `core/skills/commands/*.md` | 九个 `commands/snail-*.md`（经 Qoder 格式转换：仅保留 `description` frontmatter、替换 `$ARGUMENTS` 为附加文本说明、技能引用写为 `snail-vibecoding:<skill>`） |
 | `adapters/_shared/zip.mjs` | `snail-vibecoding-<版本>.zip` 桌面端导入包 |
 
 ## 桌面端安装（验证用）

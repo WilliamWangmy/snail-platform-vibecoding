@@ -9,7 +9,7 @@
  *   ├── commands/snail-*.md
  *   └── README.md
  *
- * 技能 / 命令模板与内容定义位于 adapters/_shared/，由各工具适配器共享。
+ * 技能 / 命令定义位于 core/skills/（唯一事实源），经 adapters/_shared/content.mjs 渲染。
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -52,7 +52,7 @@ export async function build({ coreDir, outDir, log }) {
   writeSkills({ coreDir, pluginDir, skillsDir: 'skills', version, log });
 
   // 3. 命令：每个命令绑定一个技能
-  writeCommands({ pluginDir, mode: 'zcode', version, log });
+  writeCommands({ coreDir, pluginDir, mode: 'zcode', version, log });
 
   // 4. 插件说明
   writeFileSync(
@@ -62,6 +62,7 @@ export async function build({ coreDir, outDir, log }) {
       adapterPath: 'zcode',
       usageText: readText(join(adapterRoot, 'templates', 'plugin-readme-usage.md')),
       includeCommands: true,
+      coreDir,
     }),
   );
 

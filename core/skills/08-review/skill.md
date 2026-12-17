@@ -1,6 +1,43 @@
 ---
-name: {{SKILL_NAME}}
-description: {{SKILL_DESCRIPTION}}
+version: 1.0
+order: 9
+name: gate-review
+chain: 08-review
+summary: "审核（08）：站在下一个链路视角（03 技术方案审核站在 04/05 全栈技术开发视角，按事实 / 业务 / 可靠 / 安全 + 流入编码核查；04 需求原型审核站在 05 代码开发视角；05 代码开发审核站在 06 测试视角，按业务 / 质量 / 安全三个核心维度 + 事实与准入 / 06 测试视角与验证 / 流转与放行核查；07 交付审核站在上线 / 验收视角，核查交付方案 / 引用 / 适用性 / 两段确认 / 执行证据 / 生产验证 / 回滚 / 上线可消费），在独立新会话中由人 + AI 审核上游文档、原型、代码变更或交付方案，产出审核记录；文档审核人确认通过后反向更新输入文档，需求原型 / 代码开发 / 交付审核人确认通过后更新审核记录并登记索引 2.3、不修改原型 / 代码 / 交付方案"
+description: "按 snail-vibecoding 审核链路对上游产出物（文档、04 需求原型产出物、05 代码开发代码变更或 07 交付方案）执行人 + AI 独立审核：必须站在下一个链路（下游）视角（03 技术方案审核站在 04/05 全栈技术开发视角，04 需求原型审核站在 05 代码开发视角，05 代码开发审核站在 06 测试视角，按业务 / 质量 / 安全三个核心维度，07 交付审核站在上线 / 验收视角），结合项目源码、配置、官方文档、需求方案、原型文件 / 静态 mock 数据、代码 diff、测试、交付方案与执行证据 / 业务，按所属链路专属清单、专项清单、下一个链路视角与 08 通用清单在独立新会话中逐项核查，无法判定或发现问题时对话式向人提供选项/思路，产出审核记录；文档审核在人最终确认通过后反向更新输入文档，需求原型审核 / 代码开发审核 / 交付审核不修改原型 / 代码 / 交付方案与文档、不覆盖链路内确认，人确认通过后更新审核记录并登记索引 2.3。当用户要求审核已产出文档、审核需求原型、审核代码变更、审核交付方案、复核门禁或准备下游输入时使用。"
+references:
+  - from: rules/red-lines.md
+    to: red-lines.md
+  - from: chains/08-review/README.md
+    to: chain-readme.md
+  - from: chains/08-review/checklist.md
+    to: checklist.md
+  - from: chains/08-review/templates/审核记录.md
+    to: templates/审核记录.md
+  - from: templates/00-索引.md
+    to: templates/00-索引.md
+  - from: chains/01-onboarding/checklist.md
+    to: checklists/01-onboarding.md
+  - from: chains/01-onboarding/checklist-module.md
+    to: checklists/01-module-onboarding.md
+  - from: chains/02-requirement-analysis/checklist.md
+    to: checklists/02-requirement-analysis.md
+  - from: chains/03-technical-design/checklist.md
+    to: checklists/03-technical-design.md
+  - from: chains/08-review/checklist-technical-design.md
+    to: checklists/03-technical-design-review.md
+  - from: chains/04-prototype-design/checklist.md
+    to: checklists/04-prototype-design.md
+  - from: chains/05-development/checklist.md
+    to: checklists/05-development.md
+  - from: chains/08-review/checklist-code-development.md
+    to: checklists/05-development-review.md
+  - from: chains/06-testing/checklist.md
+    to: checklists/06-testing.md
+  - from: chains/07-delivery/checklist.md
+    to: checklists/07-delivery.md
+  - from: chains/08-review/checklist-delivery.md
+    to: checklists/07-delivery-review.md
 ---
 
 # 审核（snail-vibecoding）

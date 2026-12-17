@@ -1,7 +1,9 @@
 ---
-description: 按 snail-vibecoding 代码开发链路实现需求代码
+command: snail-develop
+skill: development
+summary: "快捷触发代码开发，参数为 03 技术方案文档路径或简单需求描述"
+description: "按 snail-vibecoding 代码开发链路实现需求代码"
 argument-hint: "[03 技术方案文档路径或简单需求描述]"
-skills: {{SKILL_NAME}}
 ---
 
 使用 `{{SKILL_NAME}}` 技能执行代码开发链路。

@@ -1,7 +1,9 @@
 ---
-description: 按 snail-vibecoding 技术方案设计链路为指定需求编写技术方案
+command: snail-design
+skill: technical-design
+summary: "快捷触发技术方案设计，参数为需求 ID 或需求描述"
+description: "按 snail-vibecoding 技术方案设计链路为指定需求编写技术方案"
 argument-hint: "[需求ID或需求描述，例如：REQ-20261214-01 订单导出]"
-skills: {{SKILL_NAME}}
 ---
 
 使用 `{{SKILL_NAME}}` 技能执行技术方案设计。

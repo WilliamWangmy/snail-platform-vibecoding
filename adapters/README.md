@@ -31,7 +31,7 @@ export async function build({ coreDir, outDir, log }) {
 | `qoder`（Qoder CN） | ✅ 已实现（结构校验通过；桌面端导入需人工） | `dist/plugins/qoder/snail-vibecoding-<版本>.zip`（Qoder CN 桌面端导入插件 ZIP）+ `snail-vibecoding/`（`.qoder-plugin/plugin.json` + 9 个技能 + 9 个命令） |
 | `codex` | ✅ 已实现（结构校验通过；桌面端安装需人工） | `dist/plugins/codex/`（`.agents/plugins/marketplace.json` + `marketplace-personal.json` + `plugins/snail-vibecoding/`，含双 manifest + 9 个技能） |
 
-共享定义：`adapters/_shared/` 维护全部技能 / 命令的引用清单、技能入口模板、命令模板、插件 README 公共模板与 ZIP 生成器；各适配器只提供自己的 manifest 生成逻辑与安装 / 使用说明片段。以下划线开头的目录不作为工具适配器（构建脚本自动跳过）。
+共享定义：`adapters/_shared/` 维护读取 `core/skills/` 的加载与渲染逻辑、工具格式转换、插件 README 公共模板与 ZIP 生成器；技能与命令定义统一在 `core/skills/`（唯一事实源），各适配器只提供自己的 manifest 生成逻辑与安装 / 使用说明片段。以下划线开头的目录不作为工具适配器（构建脚本自动跳过）。
 
 > GitHub 安装分发：`npm run build:github`（`scripts/build-github.mjs`）会把各适配器产物同步到入库目录 `plugins/{zcode,codex,deepseek-harness,qoder}/`，并生成根 `marketplace.json`、`.agents/plugins/marketplace.json` 与 `deepseek-harness/index.json`；详见 [GitHub 安装指南](../docs/03-GitHub安装指南.md)。
 

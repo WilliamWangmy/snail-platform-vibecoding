@@ -1,6 +1,21 @@
 ---
-name: {{SKILL_NAME}}
-description: {{SKILL_DESCRIPTION}}
+version: 1.0
+order: 3
+name: requirement-analysis
+chain: 02-requirement-analysis
+summary: "需求分析（02）：核对现状、拆解功能/非功能需求与业务规则、按实际需求梳理业务流程与交互过程，在会话中确认阻塞项，产出需求基线与功能用例点"
+description: "按 snail-vibecoding 需求分析链路分析需求：核对现状、拆解功能/非功能需求与业务规则、按实际需求梳理业务流程与交互过程、在会话中确认业务阻塞项与待确认业务，产出可验收的需求基线与功能用例点。当用户要求分析需求、拆需求、写需求文档或准备技术方案输入时使用。"
+references:
+  - from: rules/red-lines.md
+    to: red-lines.md
+  - from: chains/02-requirement-analysis/README.md
+    to: chain-readme.md
+  - from: chains/02-requirement-analysis/checklist.md
+    to: checklist.md
+  - from: chains/02-requirement-analysis/templates/需求分析.md
+    to: templates/需求分析.md
+  - from: templates/00-索引.md
+    to: templates/00-索引.md
 ---
 
 # 需求分析（snail-vibecoding）

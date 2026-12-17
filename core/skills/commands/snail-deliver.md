@@ -1,7 +1,9 @@
 ---
-description: 按 snail-vibecoding 交付链路执行交付前门禁、编写交付方案、确认后提交 / 部署
+command: snail-deliver
+skill: delivery
+summary: "快捷触发交付，参数为需求 ID / 06 测试文档路径 / 05 代码范围；先过提交前门禁并生成《交付方案》，人确认方案后再确认 `仅提交` / `提交并部署`"
+description: "按 snail-vibecoding 交付链路执行交付前门禁、编写交付方案、确认后提交 / 部署"
 argument-hint: "[需求ID或 06 测试文档路径 / 05 代码范围，例如：REQ-20261214-01 订单导出]"
-skills: {{SKILL_NAME}}
 ---
 
 使用 `{{SKILL_NAME}}` 技能执行交付链路。

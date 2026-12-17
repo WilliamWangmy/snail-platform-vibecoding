@@ -1,7 +1,9 @@
 ---
-description: 按 snail-vibecoding 模块/业务功能熟悉链路梳理指定对象
+command: snail-module
+skill: module-onboarding
+summary: "快捷触发模块 / 业务功能熟悉，参数为对象名称"
+description: "按 snail-vibecoding 模块/业务功能熟悉链路梳理指定对象"
 argument-hint: "[模块或业务功能名称，例如：auth / 订单业务]"
-skills: {{SKILL_NAME}}
 ---
 
 使用 `{{SKILL_NAME}}` 技能执行模块 / 业务功能熟悉。

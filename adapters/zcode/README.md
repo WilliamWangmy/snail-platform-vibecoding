@@ -158,9 +158,8 @@ dist/plugins/zcode/snail-vibecoding/
 | `chains/07-delivery/checklist.md` | `gate-review/references/checklists/07-delivery.md` |
 | `chains/08-review/checklist-delivery.md` | `gate-review/references/checklists/07-delivery-review.md` |
 | `templates/00-索引.md` | 八个产出文档 / 原型 / 交付技能的 `references/templates/00-索引.md` |
-| `adapters/_shared/content.mjs` | 九个技能的引用清单与描述（与 Deepseek Harness / Qoder CN / Codex 适配器共享） |
-| `adapters/_shared/templates/skills/*` | 九个 `SKILL.md` |
-| `adapters/_shared/templates/commands/*` | 九个 `commands/snail-*.md` |
+| `core/skills/<链路>/*.md` | 九个技能的定义（名称 / 描述 / 引用映射 / 正文），由 `adapters/_shared/content.mjs` 渲染为九个 `SKILL.md` |
+| `core/skills/commands/*.md` | 九个 `commands/snail-*.md`（ZCode 格式：description / argument-hint / skills frontmatter + 正文） |
 | `adapters/_shared/templates/plugin-readme.md` + `adapters/zcode/templates/plugin-readme-usage.md` | 插件 `README.md`（公共约束与 ZCode 安装 / 使用说明） |
 
 ## 本地安装（验证用）

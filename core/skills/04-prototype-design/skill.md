@@ -1,6 +1,23 @@
 ---
-name: {{SKILL_NAME}}
-description: {{SKILL_DESCRIPTION}}
+version: 1.0
+order: 5
+name: prototype-design
+chain: 04-prototype-design
+summary: "需求原型设计（04）：以 02 需求分析 + 03 技术方案或简单需求描述为输入，按复杂度与选型规则产出单个 HTML（单页、零构建可直接打开）或 Vue 工程（优先沿用项目 Vue 栈，无则 Vue 3 + Vite）；全部使用静态 mock 数据模拟后端（不发起真实网络请求、不接真实后端）；需要用户确认处在会话中以对话方式提供问题 + 2~4 选项 / 思路 + 建议并允许用户输入；完成 10 项审核确认、S6 最终确认并登记索引 2.6"
+description: "按 snail-vibecoding 需求原型设计链路为指定需求设计 HTML 或 Vue 原型：以 02 需求分析 + 03 技术方案（或简单需求描述）为输入，基于 03 技术方案与项目源码 / 配置核实技术栈与 03 未写清细节（技术栈不脱离 03 与项目既有技术栈，不擅自引入未约定依赖）；按复杂度与选型规则用 HTML（单页、零构建可直接打开）或 Vue 工程（沿用项目 Vue 栈；仅 03 与项目均无约定并经人确认时才用 Vue 3 + Vite）实现页面 / 交互 / 状态原型，全部使用静态 mock 数据模拟后端（不发起真实网络请求、不接真实后端）；原型设计过程中凡涉及需要用户确认的地方必须在会话中以对话方式提供问题、2~4 个选项 / 思路 + 建议并允许用户自己输入，人确认后再继续；产出 `04-prototype-design/<需求ID>-<需求名称>/`（一个 HTML 文件或一个 Vue 工程 + 原型目录 README），完成 10 项审核确认、S6 会话总结与最终确认并登记索引 2.6。当用户要求做需求原型、页面原型、Demo（HTML / Vue）或编码前确认页面交互方向时使用。"
+references:
+  - from: rules/red-lines.md
+    to: red-lines.md
+  - from: chains/04-prototype-design/README.md
+    to: chain-readme.md
+  - from: chains/04-prototype-design/checklist.md
+    to: checklist.md
+  - from: chains/04-prototype-design/templates/原型说明.md
+    to: templates/原型说明.md
+  - from: chains/04-prototype-design/templates/HTML原型.html
+    to: templates/HTML原型.html
+  - from: templates/00-索引.md
+    to: templates/00-索引.md
 ---
 
 # 需求原型设计（04 需求原型设计链路 · snail-vibecoding）

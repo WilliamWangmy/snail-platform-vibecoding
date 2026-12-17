@@ -1,7 +1,9 @@
 ---
-description: 按 snail-vibecoding 测试链路为指定需求编写测试用例并按授权执行测试
+command: snail-test
+skill: testing
+summary: "快捷触发测试，参数为需求 ID 或测试范围"
+description: "按 snail-vibecoding 测试链路为指定需求编写测试用例并按授权执行测试"
 argument-hint: "[需求ID或测试范围，例如：REQ-20261214-01 订单导出]"
-skills: {{SKILL_NAME}}
 ---
 
 使用 `{{SKILL_NAME}}` 技能执行测试。

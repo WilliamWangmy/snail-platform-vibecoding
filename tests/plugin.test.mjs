@@ -1378,3 +1378,86 @@ test('插件构建脚本对未实现适配器如实跳过', () => {
     assert.match(output, new RegExp(`${tool}: 未实现`), `构建脚本未如实报告 ${tool} 未实现`);
   }
 });
+
+test('core/skills 是技能与命令的唯一事实源，四个适配器产物来源于 core', () => {
+  execFileSync(process.execPath, [join(root, 'scripts', 'build-plugin.mjs')], {
+    cwd: root,
+    stdio: 'pipe',
+  });
+
+  const splitFrontmatter = (markdown) => {
+    const match = markdown.replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---\n\n?([\s\S]*)$/);
+    assert.ok(match, '缺少 YAML frontmatter');
+    return { frontmatter: match[1], body: match[2].trim() };
+  };
+
+  const coreSkills = [
+    ['01-onboarding', 'project-onboarding.md', 'project-onboarding'],
+    ['01-onboarding', 'module-onboarding.md', 'module-onboarding'],
+    ['02-requirement-analysis', 'skill.md', 'requirement-analysis'],
+    ['03-technical-design', 'skill.md', 'technical-design'],
+    ['04-prototype-design', 'skill.md', 'prototype-design'],
+    ['05-development', 'skill.md', 'development'],
+    ['06-testing', 'skill.md', 'testing'],
+    ['07-delivery', 'skill.md', 'delivery'],
+    ['08-review', 'skill.md', 'gate-review'],
+  ];
+  const adapterSkillRoots = {
+    zcode: join(pluginsOutRoot, 'zcode', 'snail-vibecoding', 'skills'),
+    'deepseek-harness': join(pluginsOutRoot, 'deepseek-harness', 'snail-vibecoding', 'skills'),
+    qoder: join(pluginsOutRoot, 'qoder', 'snail-vibecoding', 'skills'),
+    codex: join(pluginsOutRoot, 'codex', 'plugins', 'snail-vibecoding', 'skills'),
+  };
+
+  for (const [tool, skillRoot] of Object.entries(adapterSkillRoots)) {
+    for (const [chain, file, name] of coreSkills) {
+      const core = splitFrontmatter(readFileSync(join(root, 'core', 'skills', chain, file), 'utf8'));
+      const generated = splitFrontmatter(readFileSync(join(skillRoot, name, 'SKILL.md'), 'utf8'));
+      assert.equal(
+        generated.body,
+        core.body,
+        `${tool}/${name} 的 SKILL.md 正文未来源于 core/skills/${chain}/${file}`,
+      );
+      assert.match(generated.frontmatter, new RegExp(`^name: ${name}$`, 'm'));
+      assert.match(generated.frontmatter, /^description: .+$/m);
+    }
+  }
+
+  const commandFiles = readdirSync(join(root, 'core', 'skills', 'commands'))
+    .filter((name) => name.endsWith('.md'))
+    .sort();
+  assert.equal(commandFiles.length, 9, 'core/skills/commands 应有 9 个命令模板');
+  for (const file of commandFiles) {
+    const core = splitFrontmatter(readFileSync(join(root, 'core', 'skills', 'commands', file), 'utf8'));
+    const skillName = core.frontmatter.match(/^skill: (.+)$/m)?.[1];
+    assert.ok(skillName, `${file} 缺少 skill`);
+    const expectedBody = core.body.replaceAll('{{SKILL_NAME}}', skillName);
+
+    const zcodeBody = splitFrontmatter(
+      readFileSync(join(pluginsOutRoot, 'zcode', 'snail-vibecoding', 'commands', file), 'utf8'),
+    ).body;
+    assert.equal(zcodeBody, expectedBody, `${file} 的 ZCode 命令正文未来源于 core/skills/commands`);
+
+    const qoderBody = splitFrontmatter(
+      readFileSync(join(pluginsOutRoot, 'qoder', 'snail-vibecoding', 'commands', file), 'utf8'),
+    ).body;
+    assert.ok(
+      qoderBody.includes(`snail-vibecoding:${skillName}`),
+      `${file} 的 Qoder 命令未使用限定技能名`,
+    );
+  }
+
+  const sharedContent = readFileSync(join(root, 'adapters', '_shared', 'content.mjs'), 'utf8');
+  assert.ok(
+    !sharedContent.includes('templates/skills'),
+    'adapters/_shared/content.mjs 不应再引用已删除的技能模板副本',
+  );
+  assert.ok(
+    !sharedContent.includes('templates/commands'),
+    'adapters/_shared/content.mjs 不应再引用已删除的命令模板副本',
+  );
+  assert.ok(
+    !/\bexport const (SKILLS|COMMANDS)\b/.test(sharedContent),
+    '技能 / 命令定义应来自 core/skills，不应硬编码在适配器',
+  );
+});

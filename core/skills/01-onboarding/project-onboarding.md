@@ -1,6 +1,21 @@
 ---
-name: {{SKILL_NAME}}
-description: {{SKILL_DESCRIPTION}}
+version: 1.0
+order: 1
+name: project-onboarding
+chain: 01-onboarding
+summary: "项目熟悉（1A）：产出一份《项目概览》（项目描述、技术栈、项目模块、启动方式）"
+description: "按 snail-vibecoding 项目熟悉链路快速了解整个项目：产出一份项目概览文档（项目描述、技术栈、项目模块、启动方式），让新手能看懂并启动项目。当用户要求熟悉整个项目、了解技术栈、看顶层模块划分或确认启动方式时使用。"
+references:
+  - from: rules/red-lines.md
+    to: red-lines.md
+  - from: chains/01-onboarding/README.md
+    to: chain-readme.md
+  - from: chains/01-onboarding/checklist.md
+    to: checklist.md
+  - from: chains/01-onboarding/templates/项目概览.md
+    to: templates/项目概览.md
+  - from: templates/00-索引.md
+    to: templates/00-索引.md
 ---
 
 # 项目熟悉链路（snail-vibecoding）

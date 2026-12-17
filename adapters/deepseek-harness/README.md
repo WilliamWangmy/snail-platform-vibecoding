@@ -51,7 +51,7 @@ dist/plugins/deepseek-harness/
 
 ## 内容映射
 
-| `core/` / 模板 | 插件产物 |
+| `core/` 内容 / 模板 | 插件产物 |
 | --- | --- |
 | `rules/red-lines.md` | 九个技能的 `references/red-lines.md` |
 | `chains/<链路>/README.md`（01 含 module-onboarding.md） | 对应技能的 `references/chain-readme.md` |
@@ -59,7 +59,7 @@ dist/plugins/deepseek-harness/
 | `chains/<链路>/templates/*` | 对应技能的 `references/templates/*`（05 无模板） |
 | `chains/08-review/checklist-*.md` | `gate-review/references/checklists/*` |
 | `templates/00-索引.md` | 产出文档类技能的 `references/templates/00-索引.md` |
-| `adapters/_shared/templates/skills/*` | 九个技能的 `SKILL.md` |
+| `core/skills/<链路>/*.md` | 九个技能的定义（名称 / 描述 / 引用映射 / 正文），由 `adapters/_shared/content.mjs` 渲染为九个技能的 `SKILL.md` |
 | `adapters/deepseek-harness/templates/index.js` | 插件入口 `index.js`（技能提供者，自包含、仅 Node 内置模块） |
 | `adapters/deepseek-harness/templates/icon.svg` | `icon.svg` |
 | `adapters/deepseek-harness/templates/locale-en.json` / `locale-zh.json` | `locale/en.json` / `locale/zh.json` |

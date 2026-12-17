@@ -1,7 +1,9 @@
 ---
-description: 按 snail-vibecoding 审核链路在独立新会话中审核指定上游产出物（文档、04 需求原型产出物、05 代码变更或 07 交付方案）
+command: snail-review
+skill: gate-review
+summary: "快捷触发审核，参数为被审文档路径、原型目录、代码变更或交付方案；必须在新会话中执行"
+description: "按 snail-vibecoding 审核链路在独立新会话中审核指定上游产出物（文档、04 需求原型产出物、05 代码变更或 07 交付方案）"
 argument-hint: "[被审文档路径或名称；或：04 原型目录路径；或：代码 <需求/方案 ID> <基线 commit..目标 commit>；或：07 交付方案路径，例如 docs/snail-vibecoding/02-requirement-analysis/REQ-20261214-01-订单导出.md]"
-skills: {{SKILL_NAME}}
 ---
 
 使用 `{{SKILL_NAME}}` 技能执行审核链路。

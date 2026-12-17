@@ -1,6 +1,21 @@
 ---
-name: {{SKILL_NAME}}
-description: {{SKILL_DESCRIPTION}}
+version: 1.0
+order: 4
+name: technical-design
+chain: 03-technical-design
+summary: "技术方案设计（03）：AI 先调研官方文档与成熟开源项目，结合项目技术栈与业务产出含依据清单、质量属性设计与下游交接的技术方案；对话式提问由人拍板，最终由人确认是否完成并回填 02 技术确认"
+description: "按 snail-vibecoding 技术方案设计链路为指定需求编写技术方案：先校验 02 需求输入准入，再依据官方文档、成熟开源项目与项目源码调研技术，结合项目技术栈和业务产出技术方案；关键结论标注依据编号（源码/官方文档/开源项目/人确认）并在依据清单可回溯；以对话式提问由人拍板技术决策；覆盖功能完整性、可用性、可靠性、安全性等质量属性；最后总结技术方案与产出物路径，由人最终确认是否完成并可回填 02 技术确认。当用户要求做技术方案、技术设计、技术选型或准备需求原型设计 / 代码开发输入时使用。"
+references:
+  - from: rules/red-lines.md
+    to: red-lines.md
+  - from: chains/03-technical-design/README.md
+    to: chain-readme.md
+  - from: chains/03-technical-design/checklist.md
+    to: checklist.md
+  - from: chains/03-technical-design/templates/技术方案.md
+    to: templates/技术方案.md
+  - from: templates/00-索引.md
+    to: templates/00-索引.md
 ---
 
 # 技术方案设计（snail-vibecoding）

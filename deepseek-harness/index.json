@@ -27,12 +27,12 @@
       },
       "versions": [
         {
-          "version": "0.15.5",
-          "publishTimestamp": 1797492722,
+          "version": "0.15.7",
+          "publishTimestamp": 1797493161,
           "source": {
             "type": "git",
             "url": "https://github.com/WilliamWangmy/snail-platform-vibecoding",
-            "commit": "8bac00fa214b8f68170355dc1b0e97d50a8a2be6",
+            "commit": "e4e14e417ca475304c656a639403e335321180af",
             "path": "plugins/deepseek-harness/snail-vibecoding"
           }
         }

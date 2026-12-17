@@ -1,6 +1,6 @@
 {
   "name": "snail-vibecoding",
-  "version": "0.15.5",
+  "version": "0.15.7",
   "description": "蜗牛智研（SnailFlow）：面向 AI 编程的人机协同研发工作流平台。以五条红线为约束，把项目熟悉、需求分析、技术方案设计、需求原型设计、代码开发、测试、交付与独立审核沉淀为可安装的 AI 技能，让每一步协作有流程、有依据、有门禁。",
   "author": {
     "name": "snail-platform-vibecoding"

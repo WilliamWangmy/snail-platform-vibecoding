@@ -99,6 +99,7 @@ export async function build({ coreDir, outDir, log }) {
       adapterPath: 'deepseek-harness',
       usageText: readText(join(templatesRoot, 'plugin-readme-usage.md')),
       includeCommands: false,
+      coreDir,
     }),
   );
 

@@ -1,6 +1,21 @@
 ---
-name: {{SKILL_NAME}}
-description: {{SKILL_DESCRIPTION}}
+version: 1.0
+order: 2
+name: module-onboarding
+chain: 01-onboarding
+summary: "模块 / 业务功能熟悉（1B）：梳理指定对象的入口、调用链、数据与接口、业务规则，产出含图示与规则拆表的文档"
+description: "按 snail-vibecoding 模块/业务功能熟悉链路梳理指定对象：定位入口，追调用链与数据流，梳理接口、数据、业务规则与边界风险，产出一份《模块/功能熟悉》文档。当用户要求梳理/熟悉某个具体模块或业务功能（如 auth、订单履约）时使用；熟悉整个项目或技术栈请使用 project-onboarding。"
+references:
+  - from: rules/red-lines.md
+    to: red-lines.md
+  - from: chains/01-onboarding/module-onboarding.md
+    to: chain-readme.md
+  - from: chains/01-onboarding/checklist-module.md
+    to: checklist.md
+  - from: chains/01-onboarding/templates/模块功能熟悉.md
+    to: templates/模块功能熟悉.md
+  - from: templates/00-索引.md
+    to: templates/00-索引.md
 ---
 
 # 模块 / 业务功能熟悉（snail-vibecoding）

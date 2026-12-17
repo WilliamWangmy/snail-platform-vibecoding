@@ -49,7 +49,7 @@ dist/plugins/codex/
 
 ## 内容映射
 
-与 ZCode 适配器同源，全部来自 `adapters/_shared/content.mjs` 的共享技能定义与模板：
+与 ZCode 适配器同源：技能定义来自 `core/skills/`，由 `adapters/_shared/content.mjs` 渲染为 Codex 插件格式：
 
 | `core/` 内容 | 插件产物 |
 | --- | --- |
@@ -59,7 +59,7 @@ dist/plugins/codex/
 | `chains/<链路>/templates/*` | 对应技能的 `references/templates/*`（05 无模板） |
 | `chains/08-review/checklist-*.md` | `gate-review/references/checklists/*` |
 | `templates/00-索引.md` | 产出文档类技能的 `references/templates/00-索引.md` |
-| `adapters/_shared/templates/skills/*` | 九个技能的 `SKILL.md` |
+| `core/skills/<链路>/*.md` | 九个技能的定义（名称 / 描述 / 引用映射 / 正文），渲染为九个技能的 `SKILL.md` |
 
 ## 桌面端安装（验证用）
 

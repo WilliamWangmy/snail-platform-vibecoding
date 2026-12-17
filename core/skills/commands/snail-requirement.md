@@ -1,7 +1,9 @@
 ---
-description: 按 snail-vibecoding 需求分析链路分析指定需求
+command: snail-requirement
+skill: requirement-analysis
+summary: "快捷触发需求分析，参数为需求 ID 或需求描述"
+description: "按 snail-vibecoding 需求分析链路分析指定需求"
 argument-hint: "[需求ID或需求描述，例如：REQ-20261214-01 订单导出]"
-skills: {{SKILL_NAME}}
 ---
 
 使用 `{{SKILL_NAME}}` 技能执行需求分析。

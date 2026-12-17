@@ -1,7 +1,9 @@
 ---
-description: 按 snail-vibecoding 项目熟悉链路熟悉当前项目
+command: snail-onboarding
+skill: project-onboarding
+summary: "快捷触发项目概览，参数为熟悉范围"
+description: "按 snail-vibecoding 项目熟悉链路熟悉当前项目"
 argument-hint: "[熟悉范围，例如：整个项目]"
-skills: {{SKILL_NAME}}
 ---
 
 使用 `{{SKILL_NAME}}` 技能执行项目熟悉链路。

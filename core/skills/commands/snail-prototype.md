@@ -1,7 +1,9 @@
 ---
-description: 按 snail-vibecoding 需求原型设计链路为指定需求设计 HTML 或 Vue 原型（静态 mock 数据）
+command: snail-prototype
+skill: prototype-design
+summary: "快捷触发需求原型设计，参数为需求 ID、02 / 03 文档路径或简单需求描述"
+description: "按 snail-vibecoding 需求原型设计链路为指定需求设计 HTML 或 Vue 原型（静态 mock 数据）"
 argument-hint: "[需求ID或 02/03 文档路径或简单需求描述，例如：REQ-20261214-01 订单导出]"
-skills: {{SKILL_NAME}}
 ---
 
 使用 `{{SKILL_NAME}}` 技能执行需求原型设计。
