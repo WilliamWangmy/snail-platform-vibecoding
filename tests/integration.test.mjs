@@ -77,12 +77,15 @@ test('集成包构建成功且结构完整', () => {
   runScript('build-integration.mjs');
 
   assert.ok(existsSync(join(bundleDir, 'README.md')), '缺少集成包入口 README.md');
-  for (const dir of ['rules', 'chains', 'skills', 'templates']) {
+  for (const dir of ['rules', 'chains', 'pipelines', 'skills', 'templates']) {
     assert.ok(isDir(join(bundleDir, dir)), `缺少目录：${dir}/`);
   }
 
   assert.deepEqual(listDirs(join(bundleDir, 'chains')), EXPECTED_CHAINS, '八条环节目录不完整');
   assert.ok(existsSync(join(bundleDir, 'rules', 'red-lines.md')), '缺少 rules/red-lines.md');
+  assert.ok(existsSync(join(bundleDir, 'pipelines', 'full-rd.md')), '缺少 pipelines/full-rd.md');
+  assert.ok(existsSync(join(bundleDir, 'pipelines', 'checklist.md')), '缺少 pipelines/checklist.md');
+  assert.ok(existsSync(join(bundleDir, 'pipelines', 'templates', '交接卡.md')), '缺少 pipelines/templates/交接卡.md');
 
   // 01 链路已细化的内容必须随包分发
   const onboarding = join(bundleDir, 'chains', '01-onboarding');
@@ -694,7 +697,7 @@ test('并行子 Agent 执行约定覆盖规则、各链路与技能命令', () =
   }
 
   const buildIntegration = readFileSync(join(root, 'scripts', 'build-integration.mjs'), 'utf8');
-  assert.ok(buildIntegration.includes("['rules', 'chains', 'skills', 'templates']"), '集成包应复制 rules 目录');
+  assert.ok(buildIntegration.includes("['rules', 'chains', 'pipelines', 'skills', 'templates']"), '集成包应复制 rules / pipelines 目录');
 });
 
 test('五条红线完整存在', () => {
@@ -734,7 +737,7 @@ test('模拟目标项目接入：拷贝 + AGENTS.md 接线后引用全部有效'
   // 4. 引导块中所有被引用的包内路径必须真实存在
   const refs = [...snippet.matchAll(/`([^`]+)`/g)]
     .map((match) => match[1])
-    .filter((ref) => /^(rules|chains|skills|templates)\//.test(ref));
+    .filter((ref) => /^(rules|chains|pipelines|skills|templates)\//.test(ref));
 
   assert.ok(refs.length > 0, '引导块中没有任何包内路径引用');
   for (const ref of refs) {
@@ -777,6 +780,7 @@ const CORE_SKILL_DEFINITIONS = [
   ['06-testing', 'skill.md', 'testing'],
   ['07-delivery', 'skill.md', 'delivery'],
   ['08-review', 'skill.md', 'gate-review'],
+  ['pipeline', 'skill.md', 'pipeline'],
 ];
 
 test('core/skills 技能与命令定义完整并随集成包分发', () => {
@@ -784,7 +788,7 @@ test('core/skills 技能与命令定义完整并随集成包分发', () => {
 
   const sourceRoot = join(root, 'core', 'skills');
   const sourceChains = listDirs(sourceRoot).filter((name) => name !== 'commands');
-  assert.deepEqual(sourceChains, EXPECTED_CHAINS, 'core/skills 链路目录不完整');
+  assert.deepEqual(sourceChains, [...EXPECTED_CHAINS, 'pipeline'].sort(), 'core/skills 链路目录不完整');
 
   for (const [chain, file, name] of CORE_SKILL_DEFINITIONS) {
     const sourcePath = join(sourceRoot, chain, file);
@@ -823,7 +827,7 @@ test('core/skills 技能与命令定义完整并随集成包分发', () => {
   const commandFiles = readdirSync(commandsRoot)
     .filter((name) => name.endsWith('.md'))
     .sort();
-  assert.equal(commandFiles.length, 9, 'core/skills/commands 应有 9 个命令模板');
+  assert.equal(commandFiles.length, 10, 'core/skills/commands 应有 10 个命令模板');
   for (const file of commandFiles) {
     const sourcePath = join(commandsRoot, file);
     const raw = readFileSync(sourcePath, 'utf8').replace(/\r\n/g, '\n');

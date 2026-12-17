@@ -250,7 +250,7 @@ function main() {
           displayName_i18n: { 'zh-CN': PLUGIN_TITLE_ZH },
           description_i18n: {
             'zh-CN':
-              '面向 AI 编程的人机协同研发工作流平台：五条红线 + 八条可安装研发链路（项目熟悉、需求分析、技术方案设计、需求原型设计、代码开发、测试、交付、独立审核）',
+              '面向 AI 编程的人机协同研发工作流平台：五条红线 + 八条可安装研发链路 + 完整研发串行流水线（人只输入需求 → AI 自动编排 → 人只做审核与决策）',
           },
           category: 'developer-tools',
         },

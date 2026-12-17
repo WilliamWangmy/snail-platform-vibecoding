@@ -1,7 +1,8 @@
 # 03 · GitHub 安装指南（桌面端）
 
+> - 2026-12-17 新增完整研发串行流水线（v0.16.0）并同步 GitHub 分发产物：插件描述更新、10 技能 / 10 命令、Qoder CN ZIP 更新为 `snail-vibecoding-0.16.0.zip`。
 > 用途：说明如何直接通过 GitHub 仓库安装 snail-vibecoding 平台插件（桌面端，当前不含各工具 CLI）。
-> 状态：已生效（对应插件版本 `0.15.9`；GitHub 分发产物由脚本生成并入库，见第六节）。
+> 状态：已生效（对应插件版本 `0.16.0`；GitHub 分发产物由脚本生成并入库，见第六节）。
 > **变更记录**：
 > - 2026-12-17 新建：核实四款桌面端工具的 GitHub 安装支持，新增 GitHub 分发产物（`plugins/`、根 `marketplace.json`、`.agents/plugins/marketplace.json`、`deepseek-harness/index.json`）、构建脚本 `scripts/build-github.mjs` 与 GitHub Actions 索引更新流程
 > - 2026-12-17 插件品牌焕新为 **SnailFlow · 蜗牛智研**，同步索引标题 / 描述、marketplace 展示名与下载示例版本 `0.15.5`
@@ -49,7 +50,7 @@
 2. 打开 Deepseek Harness 桌面端 → **设置 → 插件 → 实验性插件**，开启 **自定义插件索引 / Custom plugin indexes**。
 3. 进入插件页的 **发现 / Discover** 标签 → **添加索引源 / Add index source**，粘贴上述索引 URL。
 4. 在发现列表中找到 `snail-vibecoding`（蜗牛智研），点击安装并核对来源确认框中的 Git 仓库、commit 与目录：`plugins/deepseek-harness/snail-vibecoding`。
-5. 重启 Deepseek Harness 或新开会话，在 `/` 面板确认 9 个技能，输入 `/requirement-analysis REQ-20261214-01 订单导出` 验证。
+5. 重启 Deepseek Harness 或新开会话，在 `/` 面板确认 10 个技能，输入 `/requirement-analysis REQ-20261214-01 订单导出` 验证。
 
 > 索引中的 `source.commit` 由 `.github/workflows/update-dsh-index.yml` 在插件变更推送后自动更新为包含 `plugins/deepseek-harness` 的 commit；也支持添加 Git 仓库地址作为索引源（读取默认分支根 `index.json`），两种方式效果一致。
 
@@ -59,10 +60,10 @@
 
 Qoder CN 桌面端插件导入只接受单个 ZIP，不支持 GitHub / Git URL 直接安装（当前不使用 CLI）。通过 GitHub 安装的步骤如下：
 
-1. 在 GitHub 仓库 `WilliamWangmy/snail-platform-vibecoding` 中下载最新版本插件包：`plugins/qoder/snail-vibecoding-<版本>.zip`（例如 `snail-vibecoding-0.15.9.zip`）。
+1. 在 GitHub 仓库 `WilliamWangmy/snail-platform-vibecoding` 中下载最新版本插件包：`plugins/qoder/snail-vibecoding-<版本>.zip`（例如 `snail-vibecoding-0.16.0.zip`）。
 2. 打开 Qoder CN → **扩展 → 插件 → 添加插件 → 导入插件**。
 3. 选择下载的 ZIP（不能投递文件夹，也不能一次提交多个安装包）。
-4. 核对包内 9 个技能 / 9 个命令，安装并在 **已安装** 中确认启用。
+4. 核对包内 10 个技能 / 10 个命令，安装并在 **已安装** 中确认启用。
 5. 新开会话，在 `/` 面板确认插件提供的技能 / 命令可用。
 
 > 也可不使用插件，直接把 GitHub 仓库中的 `plugins/qoder/snail-vibecoding/skills/*` 与 `commands/*.md` 拷贝到项目 `.qoder/skills/`、`.qoder/commands/` 或用户级 `~/.qoder-cn/skills/`、`~/.qoder-cn/commands/`（参考 [桌面端平台插件安装指南](02-平台插件安装指南.md) 第四节）。

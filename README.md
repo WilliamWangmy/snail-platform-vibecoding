@@ -1,6 +1,6 @@
 # snail-platform-vibecoding
 
-面向 AI 辅助编程的**人机协同研发平台**：一套工具无关的规则、流程与资产，可**直接集成进任意项目**，也可**转换为 ZCode / Deepseek Harness / Qoder CN / Codex 的桌面端插件或技能包**安装使用。
+面向 AI 辅助编程的**人机协同研发平台**：一套工具无关的规则、流程与资产，可**直接集成进任意项目**，也可**转换为 ZCode / Deepseek Harness / Qoder CN / Codex 的桌面端插件或技能包**安装使用；内置**完整研发串行流水线**（人只输入需求、AI 自动编排阶段与独立评审 Agent、人只做审核与决策）。
 
 > 核心原则：**人驱动 AI、人 + AI 共同审核** —— 人负责目标设定、上下文供给、关键决策、最终把关；AI 负责信息整理、方案生成、代码产出、测试验证、交付上线。
 >
@@ -19,7 +19,7 @@
 
 平台**不是**运行时系统：不记录链路状态、不代替 CI / 发布工具，只提供一套让 AI "按流程、有依据、不跑偏"地工作的规则与资产。
 
-> **当前状态**：01 项目熟悉、02 需求分析、03 技术方案设计、04 需求原型设计、05 代码开发、06 测试、07 交付与 08 审核链路已定版；构建链路可用，ZCode、Deepseek Harness、Qoder CN、Codex 桌面端适配器已实现（结构校验通过，真实桌面端安装 / 加载需人工验证）；技能库与产出物模板均已可用（见文末[当前状态](#当前状态)）。
+> **当前状态**：01 项目熟悉、02 需求分析、03 技术方案设计、04 需求原型设计、05 代码开发、06 测试、07 交付、08 审核链路与完整研发串行流水线（`pipeline` 技能 / `/snail-pipeline`，v1.0）已定版；构建链路可用，ZCode、Deepseek Harness、Qoder CN、Codex 桌面端适配器已实现（结构校验通过，真实桌面端安装 / 加载需人工验证；流水线 L1 / L2 / L3 能力映射见 [完整研发串行链路设计](docs/05-完整研发串行链路设计.md)）；技能库与产出物模板均已可用（见文末[当前状态](#当前状态)）。
 
 ## 快速开始：方式一 · 项目直连集成
 
@@ -37,7 +37,7 @@ git clone <本仓库> && cd snail-platform-vibecoding
 npm run build:integration
 ```
 
-产物：`dist/integration/.snail-vibecoding/`（`rules/ chains/ skills/ templates/` + 入口 `README.md`）。
+产物：`dist/integration/.snail-vibecoding/`（`rules/ chains/ pipelines/ skills/ templates/` + 入口 `README.md`）。
 
 ### 2. 拷贝到目标项目
 
@@ -53,7 +53,8 @@ npm run build:integration
 执行任何开发任务前，先阅读 `.snail-vibecoding/README.md`，并遵守：
 1. `rules/red-lines.md` 的五条红线（强制）；
 2. `chains/` 中当前环节的输入、产出物与门禁要求（各环节独立使用，无需按序执行）；
-3. `templates/` 与各环节 `templates/` 的产出物模板。
+3. `pipelines/` 的完整研发串行流水线协议（人只输入需求、AI 自动编排、人只做审核与决策时遵循）；
+4. `templates/` 与各环节 `templates/` 的产出物模板。
 ```
 
 ### 4. 验证接入
@@ -72,10 +73,10 @@ npm run build:integration
 
 | 工具 | 状态 |
 | --- | --- |
-| ZCode | ✅ 已实现（结构校验通过；本地目录 marketplace 方式用户已验证）。产物：`dist/plugins/zcode/snail-vibecoding/`（9 个技能 + 9 个命令）；本地 marketplace：[marketplace.json](marketplace.json) |
-| Deepseek Harness | ✅ 已实现（结构校验 + 插件入口功能测试通过）。产物：`dist/plugins/deepseek-harness/snail-vibecoding/`（本地目录插件：`package.json` + `cordis.patch.yml` + `index.js` + 9 个技能 + `locale/` + `icon.svg`） |
-| Qoder CN | ✅ 已实现（结构校验通过）。产物：`dist/plugins/qoder/snail-vibecoding-<版本>.zip`（桌面端导入插件用）与 `dist/plugins/qoder/snail-vibecoding/`（`.qoder-plugin/plugin.json` + 9 个技能 + 9 个命令） |
-| Codex | ✅ 已实现（结构校验通过）。产物：`dist/plugins/codex/`（`.agents/plugins/marketplace.json` + `marketplace-personal.json` + `plugins/snail-vibecoding/`，含双 manifest 与 9 个技能） |
+| ZCode | ✅ 已实现（结构校验通过；本地目录 marketplace 方式用户已验证）。产物：`dist/plugins/zcode/snail-vibecoding/`（10 个技能 + 10 个命令，含 `pipeline` / `/snail-pipeline` 与本工具 host-profile）；本地 marketplace：[marketplace.json](marketplace.json) |
+| Deepseek Harness | ✅ 已实现（结构校验 + 插件入口功能测试通过）。产物：`dist/plugins/deepseek-harness/snail-vibecoding/`（本地目录插件：`package.json` + `cordis.patch.yml` + `index.js` + 10 个技能 + `locale/` + `icon.svg`；`pipeline` 附带 host-profile） |
+| Qoder CN | ✅ 已实现（结构校验通过）。产物：`dist/plugins/qoder/snail-vibecoding-<版本>.zip`（桌面端导入插件用）与 `dist/plugins/qoder/snail-vibecoding/`（`.qoder-plugin/plugin.json` + 10 个技能 + 10 个命令；`pipeline` 为 L2 半自动 / L3 人工兜底并附 host-profile） |
+| Codex | ✅ 已实现（结构校验通过）。产物：`dist/plugins/codex/`（`.agents/plugins/marketplace.json` + `marketplace-personal.json` + `plugins/snail-vibecoding/`，含双 manifest 与 10 个技能；`pipeline` 附带 host-profile） |
 
 > **桌面端本地安装方式**：ZCode 为本地目录 marketplace（`marketplace.json` 指向本地插件目录，用户已验证）；Deepseek Harness 为单插件目录（**Plugins → Add plugin**）；Qoder CN 为单插件 ZIP（**扩展 → 插件 → 添加插件 → 导入插件**，不支持文件夹）；Codex 为本地 marketplace 文件（项目级 `.agents/plugins/marketplace.json` + `plugins/`，或个人级 `~/.agents/plugins/marketplace.json` + `~/.codex/plugins/`，重启桌面端后在 **Plugins** 安装）。各工具验证状态见 [桌面端平台插件安装指南](docs/02-平台插件安装指南.md)。
 
@@ -99,7 +100,7 @@ npm run build:integration
 
 ### Qoder CN 安装方式（二选一）
 
-- **方式 A · 导入插件 ZIP（推荐）**：来源可从 GitHub 下载 `plugins/qoder/snail-vibecoding-<版本>.zip`，或本地执行 `npm run build:plugin` 后使用 `dist/plugins/qoder/snail-vibecoding-<版本>.zip` → Qoder CN **扩展 → 插件 → 添加插件 → 导入插件** → 选择**单个 ZIP**（不支持文件夹）→ 核对 9 个技能 / 9 个命令后安装并启用 → 新会话在 `/` 面板验证。Qoder CN 桌面端不支持 GitHub / Git URL 直接安装。
+- **方式 A · 导入插件 ZIP（推荐）**：来源可从 GitHub 下载 `plugins/qoder/snail-vibecoding-<版本>.zip`，或本地执行 `npm run build:plugin` 后使用 `dist/plugins/qoder/snail-vibecoding-<版本>.zip` → Qoder CN **扩展 → 插件 → 添加插件 → 导入插件** → 选择**单个 ZIP**（不支持文件夹）→ 核对 10 个技能 / 10 个命令后安装并启用 → 新会话在 `/` 面板验证。Qoder CN 桌面端不支持 GitHub / Git URL 直接安装。
 - **方式 B · 手动拷贝技能与命令（不用插件）**：把 `plugins/qoder/snail-vibecoding/skills/*` 拷到 `<目标项目>/.qoder/skills/`（或 `~/.qoder-cn/skills/`、`.agents/skills/`），把 `commands/*.md` 拷到 `<目标项目>/.qoder/commands/`（或 `~/.qoder-cn/commands/`）→ 新会话或重载验证。
 
 详细步骤、验证、更新与卸载见 [docs/02 第四节](docs/02-平台插件安装指南.md#四qoder-cn-安装方式)。
@@ -145,7 +146,7 @@ npm run build:integration
 使用规则：
 
 - **每个环节可独立触发**，不依赖其他环节是否执行。例如：可以直接基于已有需求文档做技术方案设计，不必先跑需求分析环节。
-- 环节产出物既可以独立交付，也可以作为其他环节的输入 —— 是否衔接、如何衔接**由人决定**，平台不规定固定串行路径；若需串联，衔接条件、交接物、门禁时点与返工路径见 [链路间衔接与门禁交接设计](docs/04-链路间衔接与门禁交接设计.md)。
+- 环节产出物既可以独立交付，也可以作为其他环节的输入 —— 是否衔接、如何衔接**由人决定**，平台不规定固定串行路径；若需串联，衔接条件、交接物、门禁时点与返工路径见 [链路间衔接与门禁交接设计](docs/04-链路间衔接与门禁交接设计.md)；需要“人只输入需求、由 AI 自动驱动完整链路，人只做审核与决策”时使用流水线模式，见 [完整研发串行链路设计](docs/05-完整研发串行链路设计.md) 与 `pipeline` 技能 / `/snail-pipeline`。
 - 审核门禁针对**当前环节的产出物**执行：产出物未通过门禁，不得用于后续使用。
 - **08 审核必须在与产出物不同的独立新会话中执行**，不得在同一产出会话中自审；**审核必须站在下一个链路的角度**（02 需求分析审核以 03 技术方案设计视角，结合项目技术栈 / 源码 / 业务判断需求方案是否成立；03 技术方案审核以 **全栈技术开发（04 需求原型设计 / 05 代码开发）** 视角，结合项目源码、配置、官方文档、成熟开源项目、需求方案，按**事实 / 业务 / 可靠 / 安全 + 流入编码**专项清单判断技术方案是否成立、需求功能是否可实现、能否直接流入编码；04 需求原型审核以 **05 代码开发** 视角，结合原型文件 / 静态 mock 数据 / 原型 README、02 需求与 03 第 8.2 节，以 04 专属清单（仅作判定标准）核查 HTML / Vue 形态与运行、静态 mock 边界、页面 / 交互覆盖与 05 可消费，不修改原型文件、不覆盖 04 链路内确认；05 代码开发审核以 **06 测试** 视角，结合项目源码 / diff / 配置 / 测试、03 技术方案或轻量需求会话确认、05 会话交付说明，按**业务（是否实现技术方案、业务是否闭环）/ 质量（可靠性、可读性、稳定性）/ 安全（内存泄漏、SQL 注入等安全漏洞）**三个核心维度 + 事实与准入 / 06 测试视角与验证 / 流转与放行专项清单判断代码是否符合方案与需求、是否可测试、验证是否真实）；AI 无法判定或发现问题时向人提供选项 / 思路，由人确认；文档审核在人最终确认通过后反向更新输入文档并标记审核通过，03 技术方案反向更新只追加 `方案版本` / `独立审核（08）` / `审核记录` 字段、递增版本并填 11.2 变更影响，不覆盖 03 第 12.1 / 12.2 / 12.3 与链路内人最终确认；04 需求原型审核不修改原型文件与 02 / 03 文档、不覆盖 04 链路内 S5 / S6 确认，人最终确认通过后仅更新审核记录并登记索引 `2.3 审核记录`（需求 ID / 原型目录 / 入口文件 + 原型 README 版本，所属链路 04）；05 代码开发审核不生成 05 文档、不修改代码与 03 / 02 文档、不覆盖 05 链路内 S5 / S6 确认，人最终确认通过后仅更新审核记录并登记索引 `2.3 审核记录`（代码任务 / 需求方案 ID + 基线 → 目标 commit，所属链路 05），驳回退回 05 返工并提交新 commit 后重新独立审核。
 - **02 需求分析**：出现业务阻塞项或需要人确认的业务时，AI 必须在会话中逐项提问（提供选项 / 思路与建议），人答复后回填并闭环全部待确认项与阻塞项（记录于正文第 12.1 节）；分析完成后，AI 在当前会话总结整个需求、列出全部产出物路径并请人确认，随后弹出确认「本次需求分析是否完成」——确认完成即置已通过并闭环（第 12.3 节），未完成则请用户输入未完成内容并返回修改；产出物按实际需求包含业务流程与交互过程，不适用时写明原因。
@@ -191,7 +192,7 @@ npm test                   # 自动化验收测试
 
 ## 验收测试
 
-`npm test` 验证集成包的结构、红线完整性、目标项目接线、构建可复现性；技能资产用例校验 `core/skills/` 的 9 个技能定义 / 9 个命令模板、引用映射与集成包分发，以及四个适配器产物来源于 `core/skills/`；模板资产用例校验 `core/templates/00-索引.md`（2.1~2.7 表齐全）、各链路专属模板齐全与 05 无模板约定及集成包分发；链路用例校验 01 项目熟悉、02 需求分析、03 技术方案设计、04 需求原型设计、05 代码开发、06 测试、07 交付与 08 审核链路（含第二部分技术方案审核、第三部分代码开发审核、第四部分需求原型审核、第五部分交付审核）的链路文档、模板（如有）与门禁清单；插件用例会构建并校验 ZCode / Deepseek Harness / Qoder / Codex 四个适配器的产物：ZCode 的 manifest、九个技能与九个命令及 marketplace 一致性；Deepseek Harness 的本地目录插件（`package.json`、`cordis.patch.yml`、入口 `index.js` 注册技能提供者的功能测试、`locale` / 图标与内置 9 个技能）；Qoder CN 的 `.qoder-plugin/plugin.json`、技能、Qoder 格式命令与桌面端导入 ZIP（根目录 `.qoder-plugin/plugin.json`、9 技能、9 命令）；Codex 的双 manifest、项目级 / 个人级本地 marketplace 与技能；未实现的适配器仍会被如实提示。
+`npm test` 验证集成包的结构、红线完整性、目标项目接线、构建可复现性；技能资产用例校验 `core/skills/` 的 10 个技能定义 / 10 个命令模板、引用映射与集成包分发，以及四个适配器产物来源于 `core/skills/`；模板资产用例校验 `core/templates/00-索引.md`（2.1~2.7 表齐全）、各链路专属模板齐全与 05 无模板约定及集成包分发；链路用例校验 01 项目熟悉、02 需求分析、03 技术方案设计、04 需求原型设计、05 代码开发、06 测试、07 交付与 08 审核链路（含第二部分技术方案审核、第三部分代码开发审核、第四部分需求原型审核、第五部分交付审核）的链路文档、模板（如有）与门禁清单；插件用例会构建并校验 ZCode / Deepseek Harness / Qoder / Codex 四个适配器的产物：ZCode 的 manifest、十个技能与十个命令及 marketplace 一致性；Deepseek Harness 的本地目录插件（`package.json`、`cordis.patch.yml`、入口 `index.js` 注册技能提供者的功能测试、`locale` / 图标与内置 10 个技能）；Qoder CN 的 `.qoder-plugin/plugin.json`、技能、Qoder 格式命令与桌面端导入 ZIP（根目录 `.qoder-plugin/plugin.json`、10 技能、10 命令）；Codex 的双 manifest、项目级 / 个人级本地 marketplace 与技能；未实现的适配器仍会被如实提示。
 
 插件用例还会校验 GitHub 安装分发产物：根 `marketplace.json`、`.agents/plugins/marketplace.json`、`plugins/{zcode,codex,deepseek-harness,qoder}` 与当前构建一致，`deepseek-harness/index.json` 格式 / 版本 / Git 来源 commit 合法，Qoder CN 导入 ZIP 已入库。
 
@@ -254,17 +255,17 @@ GitHub 安装分发产物（`plugins/`、根 `marketplace.json`、`.agents/plugi
 | --- | --- | --- |
 | `core/rules/` | ✅ 可用 | 五条红线权威定义、并行子 Agent 执行约定（`parallel-agents.md`）；技能统一引用 `references/parallel-agents.md` |
 | `core/chains/` | ✅ 可用 | **01 项目熟悉、02 需求分析、03 技术方案设计、04 需求原型设计、05 代码开发、06 测试、07 交付、08 审核已定版**：01 含 1A / 1B，2 份模板 + 两套门禁清单；02 含需求基线、功能用例点、业务流程与交互过程（按实际需求）、父/子需求拆分、业务阻塞项会话提问闭环、会话总结 / 产出物路径确认 / 完成确认闭环、门禁分级与人 + AI 审核最终确认，1 份模板 + 10 项门禁清单；03 含 02 输入准入、AI 技术调研（官方文档 / 成熟开源项目）与候选方案对比、`SRC / DOC / OSS / HUMAN` 依据清单（禁止编造）、功能完整性 / 可用性 / 可靠性 / 安全性等质量属性设计、对话式提问（选项 + 允许输入）、会话总结 / 产出物路径确认 / 完成确认、02 技术确认回填、`方案版本` / `独立审核（08）` / `审核记录` 字段衔接，1 份模板 + 10 项门禁清单；**04 含 02 + 03 标准模式与简单需求轻量模式、HTML / Vue 选型规则（简单单页用 HTML 零构建可直接打开，复杂页面用 Vue 工程）、基于 03 技术方案与项目源码 / 配置核实技术栈与实现细节（03 未写清处读项目源码，技术栈不脱离 03 与项目技术栈）、静态 mock 数据模拟后端（不接真实后端 / 数据库、不发起真实网络请求）、页面 / 交互 / 状态与 mock 映射、需要用户确认处在会话中对话提问（问题 + 2~4 选项 + 允许输入）并记录第 12.1 节、S0~S6 与 10 项清单人 + AI 审核确认、S6 会话总结 / 产出物路径 / 弹出确认「本次需求原型设计是否完成」/ 未完成返工、产出 `04-prototype-design/<需求ID>-<需求名称>/`（HTML 或 Vue 工程 + 原型 README）、索引 2.6 需求原型表，2 份模板 + 10 项门禁清单**；**05 含 03 技术方案与简单需求描述双输入模式（技术方案模式校验 03 下游准入与 `阻塞 05`，轻量需求模式确认需求 / 实现方案、超范围提供转 03 / 拆分 / 人确认选项）、编码前方案确认、**代码上下文关联与影响确认（改前核对前后业务 / 调用方 / 相邻逻辑；共享接口 / 类型 / 配置 / 白名单 / 脱敏名单 / 公共组件改动先全仓检索调用方 / 实现方 / 前后端消费者并形成影响清单，有影响或情况不明确必须暂停并以提问方式提供选项、允许用户自己输入，人未明确答复前保持暂停，不得猜测继续；S6 复述影响清单与确认结果）**、项目编码规范优先（无规范按通用规范并在会话说明）、**多语言注释完善精简（每个类 / 方法 / 函数 / 事件处理 / 字段 / 关键参数 / 关键行与复杂逻辑，不得只有文件头注释）**、**同域重复逻辑 2 处及以上优先提取共享工具 / composable / support 类**、**受影响端验证矩阵（后端受影响模块编译 / 测试、管理端 / 移动端 typecheck / lint、迁移脚本检查、共享改动覆盖所有受影响端，不得只跑少量纯逻辑单测）**、可读性 / 复用性 / 可靠性 / 安全性、开发自测真实性、10 项清单人 + AI 审核确认、S6 会话总结 / 弹出确认 / 未完成返工，代码即产出物、不产出任何文档 / 不更新索引 / 不落状态记录（旧模板 `05-development/` 行不影响 05 交付），无模板 + 10 项门禁清单，项目要求或人指定时按 08 第三部分独立代码审核**；**06 含 02 需求分析 / 03 技术方案（父 / 子多文档逐份）/ 05 代码（代码即产出物、无 05 文档：代码范围 + 05 会话交付说明 + 08 审核记录如要求）输入与准入（标准 / 轻量）、版本 commit / 工作区锚定、三类测试用例（需求实现核对：需求 ↔ 技术方案 ↔ 代码行为；业务流转与代码缺陷：bug、业务流转正常、业务闭环；并发 / 压力测试：有并发 / 性能要求时必测、无要求写明不适用依据、指标缺失须对话确认；三类表含优先级列与 4.4 统计一致）、父 / 子测试文档（父文档共享 / 跨端 / 汇总与第 9 节关联追溯，子文档逐项覆盖并独立完成 12.2 / 12.3、分别登记索引 2.5，跨文档统计一致、总用例不重复、TC ID 不冲突）、05 观察项 / 偏差对话确认并记录、仅产出测试用例（人自行执行，用例交付即 06 完成；第 3 节环境前置条件不含凭据）与授权 AI 执行（人提供环境 / 账号密码 / 操作边界，AI 按用例执行并记录真实结果与证据、缺陷退回 05 / 03 / 02 并回归、凭据不落盘）两种模式、争议点对话确认、S5 10 项人 + AI 审核确认（第 10 项为预核对）、S6 会话总结 / 产出物路径 / 弹出确认「本次测试是否完成」/ 未完成返工、S2 登记索引待审核 / S6 确认后更新最终状态、产出 06-testing 文档（12 节含第 9 节关联测试文档与追溯）并按父 / 子更新索引 2.5 表，1 份模板 + 10 项门禁清单**；**07 含需求等级（标准 02 + 03 + 05 + 06 / 简单 05 + 06）、S0 提交前门禁与拦截（必需产出物齐全、全部通过、逐项 + 整体测试通过、代码一致）、唯一新写《交付方案》并引用 02 / 03 / 05 代码 / 06 测试、适用性判定（执行脚本 / 备份 / 部署环境 / 回滚方案 / 生产验证按需适用，不强制空填；仅提交不要求部署 / 回滚 / 脚本；如需备份先备份、需要脚本且涉及回滚时回滚脚本必备）、两段确认（先确认交付方案再确认 `仅提交` / `提交并部署`）、提交 / MR（默认不自动合并）、按需打包 / 部署 / 生产验证 / 回滚、S5 10 项人 + AI 审核确认、S6 会话总结 / 弹出确认「本次交付是否完成」/ 未完成返工、索引 `2.7 交付方案 / 交付记录`，1 份模板 + 10 项门禁清单**；08 含下一个链路视角审核（02 按 03 技术方案设计视角、03 按 04/05 全栈技术开发视角、04 按 05 代码开发视角、05 按 06 测试视角、06 按 07 交付视角、07 按上线 / 验收视角）、**第二部分技术方案审核（事实 / 业务 / 可靠 / 安全 + 流入编码专项清单）**、**第三部分代码开发审核（业务 / 质量 / 安全三个核心维度 + 事实与准入 / 06 测试视角与验证 / 流转与放行专项清单）**、**第四部分需求原型审核（04 专属清单 + 05 代码开发视角；不修改原型 / 不覆盖 04 链路内确认，仅更新审核记录并登记索引 2.3）**、**第五部分交付审核（07 专属清单 + 交付审核专项清单 + 上线 / 验收视角；不修改交付方案 / 代码 / 上游文档、不覆盖 07 链路内确认，仅更新审核记录并登记索引 2.3）**、独立新会话人 + AI 审核、对话式确认、审核记录模板与 10 项通用清单；文档审核人确认通过后反向更新输入文档（03 不覆盖第 12 节链路内确认），代码开发审核不修改代码 / 文档、不覆盖 05 链路内确认，仅更新审核记录并登记索引 `2.3 审核记录` |
-| `core/skills/` | ✅ 可用 | 9 个技能定义（01~08 链路，含 1A / 1B）与 9 个命令模板（工具无关 Markdown + frontmatter，名称 / 描述 / 引用映射 / 正文）；随集成包分发，各工具适配器从本目录渲染 `SKILL.md` 与命令 |
+| `core/skills/` | ✅ 可用 | 10 个技能定义（01~08 链路含 1A / 1B + `pipeline` 流水线总控）与 10 个命令模板（工具无关 Markdown + frontmatter，名称 / 描述 / 引用映射 / 正文）；随集成包分发，各工具适配器从本目录渲染 `SKILL.md` 与命令；`pipeline` 另由适配器补充本工具 `host-profile.md` |
 | `core/templates/` | ✅ 可用 | 跨链路通用模板：全局索引 `00-索引.md`（`2.0 需求目录索引` + 2.1~2.7 各链路索引表）、需求索引 `需求目录README.md`（需求目录 `README.md`，记录需求编号 / 名称 / 描述及各链路产出物链接）；链路专属模板位于各链路 `templates/` 内（05 代码开发无模板，代码即产出物）；跨链路通用模板准入标准见 `core/templates/README.md` |
 | `scripts/build-integration.mjs` | ✅ 可用 | 生成 `.snail-vibecoding/` 集成包 |
 | `scripts/build-plugin.mjs` | ✅ 可用 | 适配器缺失时如实跳过，跳过 `_` 开头的共享目录，不伪造产物 |
 | `scripts/build-github.mjs` | ✅ 可用 | 生成并同步 GitHub 安装分发产物（`plugins/`、根 `marketplace.json`、`.agents/plugins/marketplace.json`、`deepseek-harness/index.json`）；`npm run build:github` |
 | `adapters/_shared` | ✅ 可用 | 读取 `core/skills/` 的共享加载与渲染逻辑、工具格式转换、插件 README 公共模板与 ZIP 生成器（非工具适配器） |
 | 根 GitHub 分发产物 | ✅ 可用 | `marketplace.json`、`.agents/plugins/marketplace.json`、`plugins/{zcode,codex,deepseek-harness,qoder}/`、`deepseek-harness/index.json`；由 `npm run build:github` 生成并入库 |
-| `adapters/zcode` | ✅ 结构校验通过 | 生成 ZCode 插件（9 个技能 + 9 个命令 + 本地 marketplace）；真实安装需在 UI 完成 |
+| `adapters/zcode` | ✅ 结构校验通过 | 生成 ZCode 插件（10 个技能 + 10 个命令 + 本地 marketplace + pipeline host-profile）；真实安装需在 UI 完成 |
 | `adapters/deepseek-harness` | ✅ 结构校验 + 插件入口功能测试通过 | 生成 Deepseek Harness 本地目录插件（`package.json` + `cordis.patch.yml` + `index.js` + `skills/` + `locale/` + `icon.svg`）；真实安装需在 DSH 验证 |
-| `adapters/qoder` | ✅ 结构校验通过 | 生成 Qoder CN 桌面端导入 ZIP（`snail-vibecoding-<版本>.zip`）与插件目录（`.qoder-plugin/plugin.json` + 9 个技能 + 9 个命令）；真实导入需在 Qoder CN 验证 |
-| `adapters/codex` | ✅ 结构校验通过 | 生成 Codex 桌面端本地 marketplace（`.agents/plugins/marketplace.json` + `marketplace-personal.json`）与插件（双 manifest + 9 个技能）；真实安装需在 Codex 桌面端验证 |
+| `adapters/qoder` | ✅ 结构校验通过 | 生成 Qoder CN 桌面端导入 ZIP（`snail-vibecoding-<版本>.zip`）与插件目录（`.qoder-plugin/plugin.json` + 10 个技能 + 10 个命令 + pipeline host-profile）；真实导入需在 Qoder CN 验证 |
+| `adapters/codex` | ✅ 结构校验通过 | 生成 Codex 桌面端本地 marketplace（`.agents/plugins/marketplace.json` + `marketplace-personal.json`）与插件（双 manifest + 10 个技能 + pipeline host-profile）；真实安装需在 Codex 桌面端验证 |
 
 ## 环境要求
 

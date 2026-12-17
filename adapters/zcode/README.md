@@ -118,7 +118,7 @@ dist/plugins/zcode/snail-vibecoding/
 
 | `core/` 内容 | 插件产物 |
 | --- | --- |
-| `rules/red-lines.md` | 九个技能的 `references/red-lines.md` |
+| `rules/red-lines.md` | 十个技能的 `references/red-lines.md` |
 | `chains/01-onboarding/README.md` | `project-onboarding/references/chain-readme.md` |
 | `chains/01-onboarding/module-onboarding.md` | `module-onboarding/references/chain-readme.md` |
 | `chains/01-onboarding/checklist.md` | `project-onboarding/references/checklist.md` |
@@ -158,7 +158,7 @@ dist/plugins/zcode/snail-vibecoding/
 | `chains/07-delivery/checklist.md` | `gate-review/references/checklists/07-delivery.md` |
 | `chains/08-review/checklist-delivery.md` | `gate-review/references/checklists/07-delivery-review.md` |
 | `templates/00-索引.md` | 八个产出文档 / 原型 / 交付技能的 `references/templates/00-索引.md` |
-| `core/skills/<链路>/*.md` | 九个技能的定义（名称 / 描述 / 引用映射 / 正文），由 `adapters/_shared/content.mjs` 渲染为九个 `SKILL.md` |
+| `core/skills/<链路>/*.md` | 十个技能的定义（名称 / 描述 / 引用映射 / 正文），由 `adapters/_shared/content.mjs` 渲染为十个 `SKILL.md` |
 | `core/skills/commands/*.md` | 九个 `commands/snail-*.md`（ZCode 格式：description / argument-hint / skills frontmatter + 正文） |
 | `adapters/_shared/templates/plugin-readme.md` + `adapters/zcode/templates/plugin-readme-usage.md` | 插件 `README.md`（公共约束与 ZCode 安装 / 使用说明） |
 
@@ -185,7 +185,7 @@ dist/plugins/zcode/snail-vibecoding/
 
 ## 校验
 
-`npm test` 已覆盖：manifest 字段合法、目录名与 name 一致、九个技能与九个命令存在、声明组件存在、技能 frontmatter 正确、references 齐全、命令绑定技能、marketplace 条目与版本一致、产物无绝对路径。
+`npm test` 已覆盖：manifest 字段合法、目录名与 name 一致、十个技能与十个命令存在、声明组件存在、技能 frontmatter 正确、references 齐全、命令绑定技能、marketplace 条目与版本一致、产物无绝对路径。
 
 真实安装与运行属于人工 UI 步骤，安装前状态记为"结构校验通过，安装未验证"；安装后可用验收指南中的行为用例复核。
 

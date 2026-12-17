@@ -26,10 +26,10 @@ export async function build({ coreDir, outDir, log }) {
 
 | 工具 | 状态 | 产物 |
 | --- | --- | --- |
-| `zcode` | ✅ 已实现（结构校验通过；安装需人工） | `dist/plugins/zcode/snail-vibecoding/`（9 个技能 + 9 个命令 + 本地 marketplace） |
-| `deepseek-harness` | ✅ 已实现（结构校验 + 插件入口功能测试通过；安装需人工） | `dist/plugins/deepseek-harness/snail-vibecoding/`（DSH 本地目录插件：`package.json` + `cordis.patch.yml` + `index.js` + 9 个技能 + `locale/` + `icon.svg`；支持 DSH Desktop Add plugin / `dsh plugin add <目录>`） |
-| `qoder`（Qoder CN） | ✅ 已实现（结构校验通过；桌面端导入需人工） | `dist/plugins/qoder/snail-vibecoding-<版本>.zip`（Qoder CN 桌面端导入插件 ZIP）+ `snail-vibecoding/`（`.qoder-plugin/plugin.json` + 9 个技能 + 9 个命令） |
-| `codex` | ✅ 已实现（结构校验通过；桌面端安装需人工） | `dist/plugins/codex/`（`.agents/plugins/marketplace.json` + `marketplace-personal.json` + `plugins/snail-vibecoding/`，含双 manifest + 9 个技能） |
+| `zcode` | ✅ 已实现（结构校验通过；安装需人工） | `dist/plugins/zcode/snail-vibecoding/`（10 个技能 + 10 个命令 + 本地 marketplace + pipeline 技能 host-profile） |
+| `deepseek-harness` | ✅ 已实现（结构校验 + 插件入口功能测试通过；安装需人工） | `dist/plugins/deepseek-harness/snail-vibecoding/`（DSH 本地目录插件：`package.json` + `cordis.patch.yml` + `index.js` + 10 个技能 + `locale/` + `icon.svg`（pipeline 技能含 host-profile）；支持 DSH Desktop Add plugin / `dsh plugin add <目录>`） |
+| `qoder`（Qoder CN） | ✅ 已实现（结构校验通过；桌面端导入需人工） | `dist/plugins/qoder/snail-vibecoding-<版本>.zip`（Qoder CN 桌面端导入插件 ZIP）+ `snail-vibecoding/`（`.qoder-plugin/plugin.json` + 10 个技能 + 10 个命令 + pipeline host-profile） |
+| `codex` | ✅ 已实现（结构校验通过；桌面端安装需人工） | `dist/plugins/codex/`（`.agents/plugins/marketplace.json` + `marketplace-personal.json` + `plugins/snail-vibecoding/`，含双 manifest + 10 个技能 + pipeline host-profile） |
 
 共享定义：`adapters/_shared/` 维护读取 `core/skills/` 的加载与渲染逻辑、工具格式转换、插件 README 公共模板与 ZIP 生成器；技能与命令定义统一在 `core/skills/`（唯一事实源），各适配器只提供自己的 manifest 生成逻辑与安装 / 使用说明片段。以下划线开头的目录不作为工具适配器（构建脚本自动跳过）。
 

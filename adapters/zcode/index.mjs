@@ -48,8 +48,20 @@ export async function build({ coreDir, outDir, log }) {
   writeFileSync(join(manifestDir, 'plugin.json'), `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
   log(`manifest：${PLUGIN_NAME}@${version}`);
 
-  // 2. 技能：复制 core/ 引用内容，再渲染工具格式的 SKILL.md
-  writeSkills({ coreDir, pluginDir, skillsDir: 'skills', version, log });
+  // 2. 技能：复制 core/ 引用内容，再渲染工具格式的 SKILL.md；pipeline 附带 ZCode 宿主能力映射
+  writeSkills({
+    coreDir,
+    pluginDir,
+    skillsDir: 'skills',
+    log,
+    extraFiles: [
+      {
+        skill: 'pipeline',
+        from: join(adapterRoot, 'templates', 'host-profile.md'),
+        to: 'host-profile.md',
+      },
+    ],
+  });
 
   // 3. 命令：每个命令绑定一个技能
   writeCommands({ coreDir, pluginDir, mode: 'zcode', version, log });

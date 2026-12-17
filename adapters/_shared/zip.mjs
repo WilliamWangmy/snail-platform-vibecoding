@@ -60,7 +60,7 @@ function collectFiles(rootDir, relativePaths) {
  * @param {string[]} relativePaths 要打包的根级文件 / 目录（相对 rootDir）
  * @returns {Buffer}
  */
-export function createZipBuffer(rootDir, relativePaths) {
+function createZipBuffer(rootDir, relativePaths) {
   const files = collectFiles(rootDir, relativePaths);
   const chunks = [];
   const centralDirectory = [];

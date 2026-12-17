@@ -59,15 +59,22 @@ ZIP 包含 `.qoder-plugin/plugin.json`、`skills/`、`commands/`（不含 README
 
 | `core/` 内容 | 插件产物 |
 | --- | --- |
-| `rules/red-lines.md` | 九个技能的 `references/red-lines.md` |
+| `rules/red-lines.md` | 十个技能的 `references/red-lines.md` |
 | `chains/<链路>/README.md`（01 含 module-onboarding.md） | 对应技能的 `references/chain-readme.md` |
 | `chains/<链路>/checklist*.md` | 对应技能的 `references/checklist.md` |
 | `chains/<链路>/templates/*` | 对应技能的 `references/templates/*`（05 无模板） |
 | `chains/08-review/checklist-*.md` | `gate-review/references/checklists/*` |
 | `templates/00-索引.md` | 产出文档类技能的 `references/templates/00-索引.md` |
-| `core/skills/<链路>/*.md` | 九个技能的定义（名称 / 描述 / 引用映射 / 正文），渲染为九个 `SKILL.md` |
+| `core/skills/<链路>/*.md` | 十个技能的定义（名称 / 描述 / 引用映射 / 正文），渲染为十个 `SKILL.md` |
 | `core/skills/commands/*.md` | 九个 `commands/snail-*.md`（经 Qoder 格式转换：仅保留 `description` frontmatter、替换 `$ARGUMENTS` 为附加文本说明、技能引用写为 `snail-vibecoding:<skill>`） |
 | `adapters/_shared/zip.mjs` | `snail-vibecoding-<版本>.zip` 桌面端导入包 |
+
+## 流水线适配（L2 半自动 / L3 人工兜底）
+
+- 插件 `skills/pipeline/references/qoder-agents/` 附带 7 个可直接复制的智能体定义模板：`pipeline-leader.md`、`stage-02.md`、`stage-03.md`、`stage-05.md`、`stage-06.md`、`stage-07.md`、`review-08.md`；
+- 在 Qoder CN **设置 → 智能体** 按模板创建 7 个本地智能体并开启「允许指派」（或复制到用户级 `~/.qoder-cn/agents/`，以当前版本实际路径为准）；团队模式可使用 **设置 → 智能体团队**（受 1 负责人 + 1~4 成员上限，VPC 版不支持）；
+- 使用 `/snail-pipeline <需求描述或需求编号>`（或选择 `snail-pipeline-leader`）启动；总控通过对话委派阶段 / 评审角色并回收结果与待确认事项；不保证原会话恢复、每轮独立评审或严格串行，失败 / 能力不足降级 L3 人工任务卡；
+- 详细工具映射、标准操作序列、限制与降级见 `pipeline` 技能 `references/host-profile.md`。
 
 ## 桌面端安装（验证用）
 
@@ -76,8 +83,8 @@ ZIP 包含 `.qoder-plugin/plugin.json`、`skills/`、`commands/`（不含 README
 1. `npm run build:plugin`，确认 `dist/plugins/qoder/snail-vibecoding-<版本>.zip` 已生成；
 2. 打开 Qoder CN → **扩展 → 插件 → 添加插件** → **导入插件**；
 3. 选择或拖拽单个 ZIP：`<本仓库>/dist/plugins/qoder/snail-vibecoding-<版本>.zip`（不能投递文件夹）；
-4. 核对包内组件（9 个技能 / 9 个命令 / 无外部依赖）后安装，在 **已安装** 中确认插件已启用；
-5. 新开会话，在 `/` 面板确认 9 个技能与 9 个命令可用；
+4. 核对包内组件（10 个技能 / 10 个命令 / 无外部依赖）后安装，在 **已安装** 中确认插件已启用；
+5. 新开会话，在 `/` 面板确认 10 个技能与 10 个命令可用；
 6. 不使用插件时，可把 `snail-vibecoding/skills/*` 拷贝到 `<目标项目>/.qoder/skills/`、`~/.qoder-cn/skills/` 或 `.agents/skills/`（仅技能，不含命令）；
 7. 行为验收按 [验收指南](../../docs/01-集成与插件生效验收.md) 执行。
 
@@ -86,9 +93,9 @@ ZIP 包含 `.qoder-plugin/plugin.json`、`skills/`、`commands/`（不含 README
 `npm test` 已覆盖：
 
 - `.qoder-plugin/plugin.json` 存在且 name / version 合法并与 `package.json` 一致，manifest 不在插件根目录；
-- 九个技能与九个命令齐全、技能 frontmatter 正确、references 齐全；
+- 十个技能与十个命令齐全、技能 frontmatter 正确、references 齐全；
 - 命令仅有 `description` frontmatter 且不依赖 `$ARGUMENTS`，技能引用限定名正确；
-- 桌面端导入 ZIP 存在、可解析、根目录直接含 `.qoder-plugin/plugin.json`，包含全部 9 个技能 `SKILL.md` 与 9 个命令，无多余顶层目录、无本机绝对路径；
+- 桌面端导入 ZIP 存在、可解析、根目录直接含 `.qoder-plugin/plugin.json`，包含全部 10 个技能 `SKILL.md` 与 10 个命令，无多余顶层目录、无本机绝对路径；
 - 产物不含本机绝对路径。
 
 真实桌面端导入与运行属于人工步骤，验证状态记为：结构校验与 ZIP 结构校验通过，Qoder CN 桌面端导入未验证。

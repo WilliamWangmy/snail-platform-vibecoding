@@ -13,7 +13,7 @@ dist/plugins/deepseek-harness/
     └── README.md
 ```
 
-Deepseek Harness 桌面端支持以**本地目录插件**（bundle）安装：`package.json` 声明 `dsh.bundle.patch`，`cordis.patch.yml` 插入插件行，`index.js` 在 `apply(ctx)` 中调用 `ctx.skills.registerProvider(...)` 把插件内置 `skills/` 目录的 9 个技能注册到 DSH 技能目录。
+Deepseek Harness 桌面端支持以**本地目录插件**（bundle）安装：`package.json` 声明 `dsh.bundle.patch`，`cordis.patch.yml` 插入插件行，`index.js` 在 `apply(ctx)` 中调用 `ctx.skills.registerProvider(...)` 把插件内置 `skills/` 目录的 10 个技能注册到 DSH 技能目录。
 
 ### Deepseek Harness 桌面端安装
 
@@ -21,7 +21,7 @@ Deepseek Harness 桌面端支持以**本地目录插件**（bundle）安装：`p
 2. 打开 Deepseek Harness Desktop → **Plugins → Add plugin**；
 3. 选择插件目录：`<本仓库>/dist/plugins/deepseek-harness/snail-vibecoding`（包含 `package.json` 与 `cordis.patch.yml` 的目录，**选择 `snail-vibecoding` 这一层**）；
 4. 在插件列表中确认 **SnailFlow · 蜗牛智研** 已安装并启用；
-5. 新开会话，在 `/` 面板确认 9 个技能已加载。
+5. 新开会话，在 `/` 面板确认 10 个技能已加载。
 
 ### 备用方式：仅手动拷贝技能（不使用插件）
 
@@ -29,8 +29,9 @@ Deepseek Harness 桌面端支持以**本地目录插件**（bundle）安装：`p
 
 ### 使用方式
 
-插件注册的 9 个技能可自动触发（模型按 `description` 选择），也可在对话框输入 `/` 选择或直接输入 `/skill-name` 手动调用：
+插件注册的 10 个技能可自动触发（模型按 `description` 选择），也可在对话框输入 `/` 选择或直接输入 `/skill-name` 手动调用：
 
+- **完整研发串行流水线**：`/pipeline <需求描述或需求编号>`（输入需求后由总控 Agent 按 L1 自动编排阶段 / 评审子 Agent；工具映射与限制见 `pipeline` 技能 `references/host-profile.md`；支持 `resume / status / next / rework <需求编号>`）；
 - 熟悉整个项目：`/project-onboarding 整个项目`；
 - 熟悉模块 / 业务功能：`/module-onboarding auth`；
 - 分析需求：`/requirement-analysis REQ-20261214-01 订单导出`；

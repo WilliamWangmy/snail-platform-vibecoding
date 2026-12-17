@@ -53,13 +53,13 @@ dist/plugins/codex/
 
 | `core/` 内容 | 插件产物 |
 | --- | --- |
-| `rules/red-lines.md` | 九个技能的 `references/red-lines.md` |
+| `rules/red-lines.md` | 十个技能的 `references/red-lines.md` |
 | `chains/<链路>/README.md`（01 含 module-onboarding.md） | 对应技能的 `references/chain-readme.md` |
 | `chains/<链路>/checklist*.md` | 对应技能的 `references/checklist.md` |
 | `chains/<链路>/templates/*` | 对应技能的 `references/templates/*`（05 无模板） |
 | `chains/08-review/checklist-*.md` | `gate-review/references/checklists/*` |
 | `templates/00-索引.md` | 产出文档类技能的 `references/templates/00-索引.md` |
-| `core/skills/<链路>/*.md` | 九个技能的定义（名称 / 描述 / 引用映射 / 正文），渲染为九个技能的 `SKILL.md` |
+| `core/skills/<链路>/*.md` | 十个技能的定义（名称 / 描述 / 引用映射 / 正文），渲染为十个技能的 `SKILL.md` |
 
 ## 桌面端安装（验证用）
 
@@ -90,7 +90,7 @@ dist/plugins/codex/
 - `plugin.json` 与 `.codex-plugin/plugin.json` 存在、名称 / 版本与 `package.json` 一致、`skills` 路径声明合法；
 - 项目级 `.agents/plugins/marketplace.json`：名称 / `source.path` = `./plugins/snail-vibecoding` 且解析到 `plugins/snail-vibecoding/`，`policy` / `category` 齐全；
 - 个人级 `marketplace-personal.json`：`source.path` = `./.codex/plugins/snail-vibecoding`，`policy` / `category` 齐全；
-- 九个技能 references 齐全、产物不含本机绝对路径；
+- 十个技能 references 齐全、产物不含本机绝对路径；
 - 生成的 README 仅提供桌面端安装步骤（不包含 CLI 命令）。
 
 真实桌面端安装与运行属于人工步骤，验证状态记为：结构校验通过，Codex 桌面端安装未验证。
