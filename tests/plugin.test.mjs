@@ -337,7 +337,8 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
       for (const keyword of [
         '技术方案',
         '输入准入',
-        '技术调研',
+        '最终技术选型',
+        'document-style.md',
         '官方文档',
         '开源项目',
         '成熟',
@@ -700,7 +701,8 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
     }
     if (commandName === 'snail-design') {
       for (const keyword of [
-        '技术调研',
+        '最终技术选型',
+        'document-style.md',
         '官方文档',
         '开源项目',
         '成熟',

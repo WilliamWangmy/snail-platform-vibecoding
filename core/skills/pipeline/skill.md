@@ -12,6 +12,8 @@ references:
     to: parallel-agents.md
   - from: rules/decision-boundary.md
     to: decision-boundary.md
+  - from: rules/document-style.md
+    to: document-style.md
   - from: pipelines/full-rd.md
     to: pipeline.md
   - from: pipelines/checklist.md
@@ -31,6 +33,8 @@ references:
 # 完整研发串行流水线（snail-vibecoding）
 
 ## 执行前必读（按顺序）
+
+> 产出物文档内容与版式统一遵循 `references/document-style.md`：只写本链路最终交付内容，不写过程 / 候选方案对比 / 备选方案 / 未选方案；代码用围栏代码块、引用用引用块、复杂非对比少用表格。
 
 1. `references/red-lines.md` —— 五条红线，强制生效，不得跳过。
 2. `references/pipeline.md` —— 流水线协议：默认阶段配置、角色与会话隔离、Agent 返回协议、人工门禁、评审 / 返工 / 回溯、交接卡、写入边界、L1/L2/L3 能力分级、流水线模式规则授权与限制。

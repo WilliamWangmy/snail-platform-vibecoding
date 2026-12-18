@@ -12,6 +12,8 @@ references:
     to: parallel-agents.md
   - from: rules/decision-boundary.md
     to: decision-boundary.md
+  - from: rules/document-style.md
+    to: document-style.md
   - from: chains/07-delivery/README.md
     to: chain-readme.md
   - from: chains/07-delivery/checklist.md
@@ -27,6 +29,8 @@ references:
 # 交付（07 交付链路 · snail-vibecoding）
 
 ## 执行前必读（按顺序）
+
+> 产出物文档内容与版式统一遵循 `references/document-style.md`：只写本链路最终交付内容，不写过程 / 候选方案对比 / 备选方案 / 未选方案；代码用围栏代码块、引用用引用块、复杂非对比少用表格。
 
 1. `references/red-lines.md` —— 五条红线，强制生效，不得跳过。
 2. `references/chain-readme.md` —— 本链路的目标、需求等级与必需产出物、S0 提交前门禁与拦截、唯一新写《交付方案》、按需适用规则、两段确认、S0~S6 步骤、确认角色与门禁。

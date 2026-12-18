@@ -161,7 +161,7 @@ test('03 技术方案设计内容随集成包分发', () => {
   for (const keyword of [
     '03-technical-design/',
     '输入准入',
-    '技术调研',
+    '最终技术选型',
     '官方文档',
     '开源项目',
     '成熟',
@@ -193,7 +193,7 @@ test('03 技术方案设计内容随集成包分发', () => {
   const template = readFileSync(join(chainDir, 'templates', '技术方案.md'), 'utf8');
   for (const keyword of [
     '技术方案',
-    '技术调研与选型',
+    '最终技术选型与依据',
     '依据清单',
     '质量属性设计',
     '12.1 关键决策确认记录',

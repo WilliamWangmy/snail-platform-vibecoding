@@ -7,6 +7,8 @@ description: 按 snail-vibecoding 测试链路为指定需求设计并执行测�
 
 ## 执行前必读（按顺序）
 
+> 产出物文档内容与版式统一遵循 `references/document-style.md`：只写本链路最终交付内容，不写过程 / 候选方案对比 / 备选方案 / 未选方案；代码用围栏代码块、引用用引用块、复杂非对比少用表格。
+
 1. `references/red-lines.md` —— 五条红线，强制生效，不得跳过。
 2. `references/chain-readme.md` —— 本链路的目标、输入模式与准入、三类测试用例、执行模式与授权、争议点关键决策确认、S0~S6 步骤、确认角色与门禁。
 3. `references/checklist.md` —— 产出后逐项核对的 10 项门禁清单。

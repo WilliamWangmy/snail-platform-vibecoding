@@ -7,6 +7,8 @@ description: 按 snail-vibecoding 项目熟悉链路快速了解整个项目：�
 
 ## 执行前必读（按顺序）
 
+> 产出物文档内容与版式统一遵循 `references/document-style.md`：只写本链路最终交付内容，不写过程 / 候选方案对比 / 备选方案 / 未选方案；代码用围栏代码块、引用用引用块、复杂非对比少用表格。
+
 1. `references/red-lines.md` —— 五条红线，强制生效，不得跳过。
 2. `references/chain-readme.md` —— 本链路的目标、输入、S0~S4 步骤、产出物与门禁。
 3. `references/checklist.md` —— 产出后逐项自检的门禁清单。

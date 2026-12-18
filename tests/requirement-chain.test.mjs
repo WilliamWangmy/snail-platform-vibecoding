@@ -131,9 +131,10 @@ test('02 模板包含关键决策确认记录与阻塞项闭环', () => {
   const content = readNormalized(templatePath);
   for (const keyword of [
     '关键决策确认记录',
-    'AI 会话提问',
+    '会话提问',
+    '最终拍板结论',
     '人答复',
-    '处理结论',
+    '人确认的最终结论',
     '回填位置',
     '闭环状态',
     '未闭环',
