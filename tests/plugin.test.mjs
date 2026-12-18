@@ -529,7 +529,7 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '不得要求 05 补写文档',
         '第 9 节',
         'AI 内部自检（不留痕）',
-        '4.4 统计与表实际行一致',
+        '4.4 统计与实际条数一致',
       ]) {
         assert.ok(skill.includes(keyword), `testing 技能缺少要求：${keyword}`);
       }
