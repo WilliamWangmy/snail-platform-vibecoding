@@ -30,7 +30,7 @@ test('04 链路文档声明定位、输入模式、HTML / Vue 形态与输出位
   for (const keyword of [
     '04-prototype-design/',
     'docs/snail-vibecoding/<需求编号>/README.md',
-    '2.0 需求目录索引',
+    '需求编号与需求描述',
     '需求索引',
     'docs/snail-vibecoding/README.md',
     '不得写入 `.snail-vibecoding/`',
@@ -56,7 +56,7 @@ test('04 链路文档声明定位、输入模式、HTML / Vue 形态与输出位
     '本次需求原型设计是否完成',
     '弹出确认',
     '未完成',
-    '2.6 需求原型',
+    '需求索引',
   ]) {
     assert.ok(content.includes(keyword), `04 链路文档缺少：${keyword}`);
   }
@@ -128,7 +128,7 @@ test('04 门禁清单包含 10 项并覆盖关键维度', () => {
     '不得代答',
     '本次需求原型设计是否完成',
     '阻塞 04',
-    '2.6 需求原型',
+    '需求索引',
   ]) {
     assert.ok(content.includes(keyword), `04 门禁清单缺少：${keyword}`);
   }
@@ -171,12 +171,16 @@ test('04 HTML 原型模板为可直接打开的静态页面骨架', () => {
   assert.ok(!/https?:\/\//.test(content), 'HTML 模板不应依赖外部在线资源');
 });
 
-test('全局索引模板登记 2.6 需求原型与 04 行', () => {
+test('全局索引模板为简化需求目录索引', () => {
   const content = readNormalized(indexPath);
-  for (const keyword of ['04 需求原型设计', '04-prototype-design/', '2.6 需求原型', '原型形态', 'HTML / Vue', '待审核', '2.0 需求目录索引', 'docs/snail-vibecoding/<需求编号>/04-prototype-design/']) {
-    assert.ok(content.includes(keyword), `索引模板缺少需求原型登记：${keyword}`);
+  for (const keyword of ['目录结构', '需求目录索引', '需求编号', '需求描述', '子需求不单独登记']) {
+    assert.ok(content.includes(keyword), `索引模板缺少需求目录索引字段：${keyword}`);
+  }
+  for (const forbidden of ['2.0 需求目录索引', '2.2 需求分析文档', '2.3 审核记录', '2.4 技术方案设计文档', '2.5 测试用例 / 测试结果', '2.6 需求原型', '2.7 交付方案 / 交付记录', '02-requirement-analysis/', '03-technical-design/', '04-prototype-design/', '06-testing/', '07-delivery/', '08-review/']) {
+    assert.ok(!content.includes(forbidden), `索引模板不应维护链路明细：${forbidden}`);
   }
 });
+
 
 test('04 链路与 08 需求原型审核、03 / 05 链路衔接完整', () => {
   const content = readNormalized(readmePath);
@@ -196,7 +200,7 @@ test('04 链路与 08 需求原型审核、03 / 05 链路衔接完整', () => {
     assert.ok(content.includes(keyword), `04 链路衔接或红线缺少：${keyword}`);
   }
   const review = readNormalized(join(root, 'core', 'chains', '08-review', 'README.md'));
-  for (const keyword of ['第四部分：需求原型审核（04）', '05 代码开发', '04 专属清单', '不修改原型文件', '2.3 审核记录']) {
+  for (const keyword of ['第四部分：需求原型审核（04）', '05 代码开发', '04 专属清单', '不修改原型文件', '需求索引']) {
     assert.ok(review.includes(keyword), `08 审核链路缺少需求原型审核：${keyword}`);
   }
 });

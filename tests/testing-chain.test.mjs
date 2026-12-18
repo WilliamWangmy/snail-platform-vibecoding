@@ -136,7 +136,7 @@ test('06 链路文档包含五条红线落地与 08 衔接', () => {
     '防代码腐化',
     '06 ↔ 08',
     '07 交付',
-    '2.5 测试用例 / 测试结果',
+    '需求索引',
   ]) {
     assert.ok(content.includes(keyword), `06 链路文档缺少：${keyword}`);
   }
@@ -236,21 +236,16 @@ test('06 门禁清单包含 10 项并覆盖关键维度', () => {
   assert.equal(rows.length, 10, '06 门禁清单应包含 10 项检查项');
 });
 
-test('全局索引模板登记 2.5 测试用例 / 测试结果与 06 行', () => {
-  const index = readNormalized(indexPath);
-  for (const keyword of [
-    '2.5 测试用例 / 测试结果',
-    '06 测试',
-    '06-testing/<需求ID>-<需求名称>.md',
-    '2.0 需求目录索引',
-    '测试用例已交付（待人工执行）',
-    '仅产出测试用例 / 授权 AI 执行',
-    '需要测试用例或测试结果',
-    '06 测试链路在测试用例 / 测试结果成文',
-  ]) {
-    assert.ok(index.includes(keyword), `全局索引模板缺少 06 测试内容：${keyword}`);
+test('全局索引模板为简化需求目录索引', () => {
+  const content = readNormalized(indexPath);
+  for (const keyword of ['目录结构', '需求目录索引', '需求编号', '需求描述', '子需求不单独登记']) {
+    assert.ok(content.includes(keyword), `索引模板缺少需求目录索引字段：${keyword}`);
+  }
+  for (const forbidden of ['2.0 需求目录索引', '2.2 需求分析文档', '2.3 审核记录', '2.4 技术方案设计文档', '2.5 测试用例 / 测试结果', '2.6 需求原型', '2.7 交付方案 / 交付记录', '02-requirement-analysis/', '03-technical-design/', '04-prototype-design/', '06-testing/', '07-delivery/', '08-review/']) {
+    assert.ok(!content.includes(forbidden), `索引模板不应维护链路明细：${forbidden}`);
   }
 });
+
 
 test('06 链路将 05 代码作为唯一产出物且不要求 05 文档', () => {
   const readme = readNormalized(readmePath);
@@ -301,7 +296,7 @@ test('06 模板包含完整 12 节、用例块版式与 AI 内部自检（不留
     'AI 内部自检（不留痕）',
     'S2 成文同步更新需求索引',
     '需求索引',
-    '2.0 需求目录索引',
+    '需求编号与需求描述',
     '父 / 子多文档',
     '4.1 / 4.2 / 4.3 实际用例块及优先级逐项一致',
     '#### TC-01',
@@ -342,23 +337,21 @@ test('06 门禁清单包含父 / 子、05 无文档、索引时机与 AI 内部�
     '三类用例块均含优先级',
     '不挤宽表',
     '不建空表',
-    '文档头 + 需求索引 + 全局索引实际内容',
+    '文档头 + 需求索引实际内容',
     '需求索引',
-    '2.0 需求目录索引',
+    '需求编号与需求描述',
   ]) {
     assert.ok(checklist.includes(keyword), `06 门禁清单缺少新规则：${keyword}`);
   }
 });
 
-test('全局索引模板登记 06 父 / 子登记与待审核时机', () => {
-  const index = readNormalized(indexPath);
-  for (const keyword of [
-    '父 / 子需求分别登记',
-    'S2 成文时登记',
-    '待审核',
-    'S6 人最终确认完成后更新最终状态',
-    '05 代码即产出物、不产出文档',
-  ]) {
-    assert.ok(index.includes(keyword), `全局索引模板缺少 06 新口径：${keyword}`);
+test('全局索引模板为简化需求目录索引', () => {
+  const content = readNormalized(indexPath);
+  for (const keyword of ['目录结构', '需求目录索引', '需求编号', '需求描述', '子需求不单独登记']) {
+    assert.ok(content.includes(keyword), `索引模板缺少需求目录索引字段：${keyword}`);
+  }
+  for (const forbidden of ['2.0 需求目录索引', '2.2 需求分析文档', '2.3 审核记录', '2.4 技术方案设计文档', '2.5 测试用例 / 测试结果', '2.6 需求原型', '2.7 交付方案 / 交付记录', '02-requirement-analysis/', '03-technical-design/', '04-prototype-design/', '06-testing/', '07-delivery/', '08-review/']) {
+    assert.ok(!content.includes(forbidden), `索引模板不应维护链路明细：${forbidden}`);
   }
 });
+

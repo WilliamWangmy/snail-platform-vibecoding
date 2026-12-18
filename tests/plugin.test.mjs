@@ -408,7 +408,7 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '本次需求原型设计是否完成',
         '弹出确认',
         '未完成',
-        '2.6 需求原型',
+        '需求索引',
         'HTML 原型',
         '不得写入',
       ]) {
@@ -458,10 +458,12 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '编码规范',
         '通用',
         '注释',
-        '每个类',
-        '每个方法',
+        '改动范围与注释边界（强制）',
+        '本次新增的方法 / 函数',
+        '未修改的方法 / 函数',
+        '未改动的既有代码',
         '关键参数',
-        '每行代码',
+        '关键行',
         '可读性',
         '复用性',
         '可靠性',
@@ -510,7 +512,7 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '6 测试',
         'checklist.md',
         'templates/测试用例.md',
-        '2.5 测试用例 / 测试结果',
+        '需求索引',
         '测试用例',
         'FR → UC → TC',
         '8.4',
@@ -592,14 +594,14 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '本次交付是否完成',
         '弹出确认',
         '未完成',
-        '2.7 交付方案 / 交付记录',
+        '需求索引',
         '07-delivery/',
         'checklist.md',
         'templates/交付方案.md',
         '第五部分：交付审核（07）',
         '不修改交付方案',
         '不覆盖',
-        '2.3 审核记录',
+        '需求索引',
       ]) {
         assert.ok(skill.includes(keyword), `delivery 技能缺少要求：${keyword}`);
       }
@@ -657,7 +659,7 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '上下文',
         '注释',
         '不修改被审代码',
-        '2.3 审核记录',
+        '需求索引',
         '交付审核',
         '上线 / 验收',
         '交付方案',
@@ -755,7 +757,7 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '本次需求原型设计是否完成',
         '弹出确认',
         '未完成',
-        '2.6 需求原型',
+        '需求索引',
         '04-prototype-design',
       ]) {
         assert.ok(command.includes(keyword), `snail-prototype 命令缺少要求：${keyword}`);
@@ -798,7 +800,9 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '不得只跑少量纯逻辑单测',
         '旧模板',
         '注释',
-        '每个方法',
+        '只修改技术方案 / 本次需求实现必需改动的代码',
+        '未改动的既有代码',
+        '本次新增的方法 / 函数',
         '关键参数',
         '编码规范',
         '可读性',
@@ -837,7 +841,7 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '账号密码',
         '不得写入',
         '06-testing',
-        '2.5 测试用例 / 测试结果',
+        '需求索引',
         'FR → UC → TC',
         '8.4',
         '不适用',
@@ -902,7 +906,7 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '本次交付是否完成',
         '弹出确认',
         '未完成',
-        '2.7 交付方案 / 交付记录',
+        '需求索引',
         '07-delivery/',
       ]) {
         assert.ok(command.includes(keyword), `snail-deliver 命令缺少要求：${keyword}`);
@@ -933,7 +937,7 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
       assert.ok(command.includes('安全'), 'snail-review 命令缺少安全审核维度');
       assert.ok(command.includes('内存泄漏'), 'snail-review 命令缺少内存泄漏核查要求');
       assert.ok(command.includes('不修改被审代码'), 'snail-review 命令缺少代码开发审核不改代码约束');
-      assert.ok(command.includes('2.3 审核记录'), 'snail-review 命令缺少代码开发审核索引登记');
+      assert.ok(command.includes('需求索引'), 'snail-review 命令缺少代码开发审核索引登记');
       assert.ok(command.includes('04 需求原型设计'), 'snail-review 命令缺少 04 需求原型审核清单');
       assert.ok(command.includes('04 专属清单'), 'snail-review 命令缺少 04 专属清单要求');
       assert.ok(command.includes('上线 / 验收'), 'snail-review 命令缺少 07 交付审核视角');

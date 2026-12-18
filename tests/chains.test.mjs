@@ -163,12 +163,15 @@ test('1B 门禁由 AI 内部自检（不留痕）技术事实并抽查 30%', () 
   assert.ok(readme.includes('人确认业务语义'), '未声明人确认业务语义');
 });
 
-test('全局索引模板指向目标项目约定位置', () => {
+test('全局索引模板为需求目录索引且不写具体文件夹 / 文件名称', () => {
   const indexPath = join(root, 'core', 'templates', '00-索引.md');
   assert.ok(existsSync(indexPath), '缺少全局索引模板');
   const content = readFileSync(indexPath, 'utf8');
-  assert.ok(content.includes('docs/snail-vibecoding/README.md'), '索引模板未指明落位路径');
-  assert.ok(content.includes('01-onboarding/项目概览.md'), '索引模板阅读指南未指向项目概览');
-  assert.ok(content.includes('01-onboarding/details/'), '索引模板未登记模块/功能明细文档');
-  assert.ok(content.includes('08-review'), '索引模板未登记审核门禁');
+  for (const keyword of ['docs/snail-vibecoding/', '目录结构', '需求目录索引', '需求编号', '需求描述']) {
+    assert.ok(content.includes(keyword), `需求目录索引模板缺少：${keyword}`);
+  }
+  for (const forbidden of ['01-onboarding/', '02-requirement-analysis/', '08-review/', '2.0 需求目录索引', '2.5 测试用例 / 测试结果']) {
+    assert.ok(!content.includes(forbidden), `需求目录索引模板不应包含旧索引结构：${forbidden}`);
+  }
 });
+

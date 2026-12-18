@@ -26,7 +26,7 @@ test('08 审核链路声明输出位置、索引、独立会话与反向更新',
     'REQ-20261215-01-01-需求分析审核-第1轮.md',
     'REQ-20261215-01-需求分析审核-第1轮.md',
     'docs/snail-vibecoding/<需求编号>/README.md',
-    '2.0 需求目录索引',
+    '需求编号与需求描述',
     '新建第 N+1 轮',
     '01-onboarding/<对象>-项目熟悉审核-第N轮.md',
     'docs/snail-vibecoding/README.md',
@@ -213,16 +213,16 @@ test('08 通用门禁清单声明独立会话与通过后反向更新', () => {
   }
 });
 
-test('全局索引模板登记 08 审核记录与 2.3 表', () => {
+test('全局索引模板为简化需求目录索引', () => {
   const content = readNormalized(indexPath);
-  assert.ok(content.includes('08-review/'), '索引模板未登记 08-review 目录');
-  assert.ok(content.includes('08-review/<需求ID>-<审核类型>-第N轮.md'), '索引模板未登记单份审核记录');
-  assert.ok(content.includes('子需求不单列'), '索引模板未声明子需求不单列 2.0 需求目录索引');
-  assert.ok(content.includes('2.3 审核记录'), '索引模板缺少 2.3 审核记录表');
-  assert.ok(content.includes('审核状态'), '索引模板缺少审核状态列');
-  assert.ok(content.includes('审核结论'), '索引模板缺少审核结论列');
-  assert.ok(content.includes('人最终确认'), '索引模板缺少人最终确认列');
+  for (const keyword of ['目录结构', '需求目录索引', '需求编号', '需求描述', '子需求不单独登记']) {
+    assert.ok(content.includes(keyword), `索引模板缺少需求目录索引字段：${keyword}`);
+  }
+  for (const forbidden of ['2.0 需求目录索引', '2.2 需求分析文档', '2.3 审核记录', '2.4 技术方案设计文档', '2.5 测试用例 / 测试结果', '2.6 需求原型', '2.7 交付方案 / 交付记录', '02-requirement-analysis/', '03-technical-design/', '04-prototype-design/', '06-testing/', '07-delivery/', '08-review/']) {
+    assert.ok(!content.includes(forbidden), `索引模板不应维护链路明细：${forbidden}`);
+  }
 });
+
 
 test('08 第二部分技术方案审核包含全栈技术开发视角与四维要求', () => {
   const content = readNormalized(readmePath);
@@ -366,7 +366,7 @@ test('08 第三部分代码开发审核包含 06 测试视角、两种输入模�
     '05 会话交付说明',
     '不修改被审代码',
     '不覆盖 05 链路内确认',
-    '2.3 审核记录',
+    '需求索引',
     '不修改代码',
     '重新独立审核',
     '06 / 07',
@@ -405,6 +405,9 @@ test('08 代码开发审核专项清单存在并覆盖事实、一致、质量�
     '05 会话交付说明',
     '未编造',
     '注释',
+    '本次新增 / 修改的代码',
+    '未改动的既有代码',
+    '不得补注释',
     '同域兄弟文件',
     '2 处及以上',
     '影响清单',
@@ -445,13 +448,13 @@ test('08 第四部分需求原型审核包含 05 代码开发视角与不修改�
     '静态 mock',
     '不修改原型文件',
     '不覆盖 04 链路内确认',
-    '2.3 审核记录',
+    '需求索引',
     '被审原型 README 版本',
   ]) {
     assert.ok(content.includes(keyword), `08 链路文档缺少需求原型审核要求：${keyword}`);
   }
   const checklist = readNormalized(checklistPath);
-  for (const keyword of ['需求原型审核（04）专项检查', '05 代码开发', '静态 mock', '不修改原型文件', '2.3 审核记录']) {
+  for (const keyword of ['需求原型审核（04）专项检查', '05 代码开发', '静态 mock', '不修改原型文件', '需求索引']) {
     assert.ok(checklist.includes(keyword), `08 通用清单缺少需求原型审核口径：${keyword}`);
   }
   const template = readNormalized(templatePath);
@@ -486,7 +489,7 @@ test('08 审核记录模板包含代码开发审核字段与定位例外', () =>
     '代码开发审核不修改代码与文档',
     '文件 / 符号 / 行号',
     '不覆盖 05',
-    '2.3 审核记录',
+    '需求索引',
   ]) {
     assert.ok(content.includes(keyword), `08 模板缺少代码开发审核字段或约束：${keyword}`);
   }
@@ -506,18 +509,22 @@ test('08 通用清单包含代码开发审核口径并引用专项清单', () =>
     '流转与放行',
     '不修改代码',
     '不覆盖 05 链路内确认',
-    '2.3 审核记录',
+    '需求索引',
   ]) {
     assert.ok(content.includes(keyword), `08 通用清单缺少代码开发审核口径：${keyword}`);
   }
 });
 
-test('全局索引模板登记代码开发审核（05）语义且不新增 05 文档行', () => {
+test('全局索引模板为简化需求目录索引', () => {
   const content = readNormalized(indexPath);
-  for (const keyword of ['代码任务', '基线 commit → 目标 commit', '不新增 05 文档行', '05 代码开发', '2.6 需求原型']) {
-    assert.ok(content.includes(keyword), `索引模板缺少代码开发审核登记语义：${keyword}`);
+  for (const keyword of ['目录结构', '需求目录索引', '需求编号', '需求描述', '子需求不单独登记']) {
+    assert.ok(content.includes(keyword), `索引模板缺少需求目录索引字段：${keyword}`);
+  }
+  for (const forbidden of ['2.0 需求目录索引', '2.2 需求分析文档', '2.3 审核记录', '2.4 技术方案设计文档', '2.5 测试用例 / 测试结果', '2.6 需求原型', '2.7 交付方案 / 交付记录', '02-requirement-analysis/', '03-technical-design/', '04-prototype-design/', '06-testing/', '07-delivery/', '08-review/']) {
+    assert.ok(!content.includes(forbidden), `索引模板不应维护链路明细：${forbidden}`);
   }
 });
+
 
 test('08 第五部分交付审核包含上线 / 验收视角与不修改交付方案约束', () => {
   const content = readNormalized(readmePath);
@@ -534,7 +541,7 @@ test('08 第五部分交付审核包含上线 / 验收视角与不修改交付�
     '回滚',
     '不修改交付方案',
     '不覆盖 07 链路内确认',
-    '2.3 审核记录',
+    '需求索引',
     '重新独立审核',
   ]) {
     assert.ok(content.includes(keyword), `08 链路文档缺少交付审核要求：${keyword}`);
@@ -558,7 +565,7 @@ test('08 第五部分交付审核包含上线 / 验收视角与不修改交付�
     '回滚脚本',
     '生产验证',
     '不修改交付方案',
-    '2.3 审核记录',
+    '需求索引',
   ]) {
     assert.ok(deliveryChecklist.includes(keyword), `07 交付审核专项清单缺少：${keyword}`);
   }
@@ -570,7 +577,7 @@ test('08 第五部分交付审核包含上线 / 验收视角与不修改交付�
     'checklist-delivery.md',
     '不修改交付方案',
     '不覆盖 07',
-    '2.3 审核记录',
+    '需求索引',
   ]) {
     assert.ok(template.includes(keyword), `08 审核记录模板缺少交付审核字段：${keyword}`);
   }

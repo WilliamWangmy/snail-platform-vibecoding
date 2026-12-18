@@ -113,7 +113,7 @@ test('1B 模块/功能熟悉内容随集成包分发', () => {
   assert.ok(template.includes('mermaid'), '1B 模板缺少 Mermaid 图示要求');
 
   const index = readFileSync(join(bundleDir, 'templates', '00-索引.md'), 'utf8');
-  assert.ok(index.includes('details/'), '索引模板未登记明细文档目录');
+  assert.ok(index.includes('需求目录索引'), '索引模板缺少需求目录索引');
 });
 
 test('02 需求分析内容随集成包分发', () => {
@@ -148,7 +148,7 @@ test('02 需求分析内容随集成包分发', () => {
   assert.ok(template.includes('需求分析闭环'), '02 模板缺少闭环字段');
 
   const index = readFileSync(join(bundleDir, 'templates', '00-索引.md'), 'utf8');
-  assert.ok(index.includes('2.2 需求分析文档'), '索引模板缺少 2.2 需求分析文档');
+  assert.ok(index.includes('需求目录索引'), '索引模板缺少 2.2 需求分析文档');
 });
 
 test('03 技术方案设计内容随集成包分发', () => {
@@ -207,7 +207,7 @@ test('03 技术方案设计内容随集成包分发', () => {
   }
 
   const index = readFileSync(join(bundleDir, 'templates', '00-索引.md'), 'utf8');
-  assert.ok(index.includes('2.4 技术方案设计文档'), '索引模板缺少 2.4 技术方案设计文档');
+  assert.ok(index.includes('需求目录索引'), '索引模板缺少 2.4 技术方案设计文档');
 });
 
 test('04 需求原型设计内容随集成包分发', () => {
@@ -254,7 +254,7 @@ test('04 需求原型设计内容随集成包分发', () => {
     '本次需求原型设计是否完成',
     '弹出确认',
     '未完成',
-    '2.6 需求原型',
+    '需求索引',
     'templates/原型说明.md',
     'templates/HTML原型.html',
     'checklist.md',
@@ -278,7 +278,7 @@ test('04 需求原型设计内容随集成包分发', () => {
     '不得代答',
     '本次需求原型设计是否完成',
     '阻塞 04',
-    '2.6 需求原型',
+    '需求索引',
   ]) {
     assert.ok(checklist.includes(keyword), `04 门禁清单缺少：${keyword}`);
   }
@@ -306,8 +306,8 @@ test('04 需求原型设计内容随集成包分发', () => {
   }
 
   const index = readFileSync(join(bundleDir, 'templates', '00-索引.md'), 'utf8');
-  for (const keyword of ['2.6 需求原型', '04-prototype-design/', 'HTML / Vue', '原型形态']) {
-    assert.ok(index.includes(keyword), `索引模板缺少 04 需求原型登记：${keyword}`);
+  for (const keyword of ['需求目录索引', '需求编号', '需求描述', '目录结构']) {
+    assert.ok(index.includes(keyword), `索引模板缺少需求目录索引内容：${keyword}`);
   }
 });
 
@@ -350,9 +350,10 @@ test('05 代码开发内容随集成包分发', () => {
     '项目编码规范',
     '通用编码规范',
     '注释',
-    '每个方法',
+    '改动范围与注释边界（强制）',
+    '本次新增的方法 / 函数',
+    '未改动的既有代码',
     '关键参数',
-    '每行代码',
     '可读性',
     '复用性',
     '可靠性',
@@ -368,12 +369,12 @@ test('05 代码开发内容随集成包分发', () => {
   }
 
   const checklist = readFileSync(join(chainDir, 'checklist.md'), 'utf8');
-  for (const keyword of ['输入模式', '上下文关联与影响确认', '用户自己输入', '索引口径', '不得只有文件头注释', '同域兄弟文件', '影响清单', '验证矩阵', '受影响端', '迁移脚本', '不得只跑少量纯逻辑单测', '注释', '编码规范', '可读性', '复用性', '可靠性', '安全性', '最终确认', '本次代码开发是否完成', '不产出任何文档', '08 代码开发审核（05）衔接', '不覆盖 05 链路内 S5 自检与 S6 最终确认']) {
+  for (const keyword of ['输入模式', '上下文关联与影响确认', '用户自己输入', '索引口径', '不得只有文件头注释', '改动范围与注释边界（强制）', '同域兄弟文件', '影响清单', '验证矩阵', '受影响端', '迁移脚本', '不得只跑少量纯逻辑单测', '注释', '编码规范', '可读性', '复用性', '可靠性', '安全性', '最终确认', '本次代码开发是否完成', '不产出任何文档', '08 代码开发审核（05）衔接', '不覆盖 05 链路内 S5 自检与 S6 最终确认']) {
     assert.ok(checklist.includes(keyword), `05 门禁清单缺少：${keyword}`);
   }
 
   const index = readFileSync(join(bundleDir, 'templates', '00-索引.md'), 'utf8');
-  assert.ok(index.includes('代码即产出物，不产出文档'), '索引模板未说明 05 不产出文档');
+  assert.ok(index.includes('需求编号') && index.includes('需求描述'), '索引模板缺少需求目录索引字段');
 });
 
 test('06 测试内容随集成包分发', () => {
@@ -415,7 +416,7 @@ test('06 测试内容随集成包分发', () => {
     '弹出确认',
     '未完成',
     '测试闭环',
-    '2.5 测试用例 / 测试结果',
+    '需求索引',
     'templates/测试用例.md',
     'checklist.md',
     '父 / 子需求与多文档规则',
@@ -477,7 +478,7 @@ test('06 测试内容随集成包分发', () => {
   }
 
   const index = readFileSync(join(bundleDir, 'templates', '00-索引.md'), 'utf8');
-  assert.ok(index.includes('2.5 测试用例 / 测试结果'), '索引模板缺少 2.5 测试用例 / 测试结果表');
+  assert.ok(index.includes('需求编号') && index.includes('需求描述'), '索引模板缺少需求目录索引字段');
 });
 
 test('07 交付链路内容随集成包分发', () => {
@@ -528,7 +529,7 @@ test('07 交付链路内容随集成包分发', () => {
     '弹出确认',
     '未完成',
     '交付闭环',
-    '2.7 交付方案 / 交付记录',
+    '需求索引',
     'checklist.md',
     'templates/交付方案.md',
   ]) {
@@ -560,12 +561,12 @@ test('07 交付链路内容随集成包分发', () => {
   const checklist = readFileSync(join(chainDir, 'checklist.md'), 'utf8');
   const rows = [...checklist.matchAll(/^\| (\d+) \|/gm)].map((match) => Number(match[1]));
   assert.deepEqual(rows.slice(0, 10), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], '07 门禁检查项不是 10 项');
-  for (const keyword of ['需求等级判定', '提交前产出物齐全', '唯一新写交付物', '两段确认', '按需', '仅提交', '提交并部署', '2.7', '阻塞 07', '不执行任何 git 操作']) {
+  for (const keyword of ['需求等级判定', '提交前产出物齐全', '唯一新写交付物', '两段确认', '按需', '仅提交', '提交并部署', '需求索引', '阻塞 07', '不执行任何 git 操作']) {
     assert.ok(checklist.includes(keyword), `07 门禁清单缺少：${keyword}`);
   }
 
   const index = readFileSync(join(bundleDir, 'templates', '00-索引.md'), 'utf8');
-  assert.ok(index.includes('2.7 交付方案 / 交付记录'), '索引模板缺少 2.7 交付方案 / 交付记录表');
+  assert.ok(index.includes('需求编号') && index.includes('需求描述'), '索引模板缺少需求目录索引字段');
 });
 
 test('08 审核链路内容随集成包分发', () => {
@@ -595,7 +596,7 @@ test('08 审核链路内容随集成包分发', () => {
   for (const keyword of ['第二部分：技术方案审核（03）', '全栈技术开发', '事实', '业务', '可靠', '安全', 'SQL 注入']) {
     assert.ok(chain.includes(keyword), `08 链路缺少技术方案审核要求：${keyword}`);
   }
-  for (const keyword of ['第三部分：代码开发审核（05）', '06 测试', 'checklist-code-development.md', '05 专属清单', '业务', '质量', '安全', '业务是否闭环', '可读性', '稳定性', '内存泄漏', 'SQL 注入', '事实与准入', '需求与方案覆盖', '代码质量与防腐化', '06 测试视角与验证', '流转与放行', '技术方案模式', '轻量需求模式', '不修改被审代码', '2.3 审核记录']) {
+  for (const keyword of ['第三部分：代码开发审核（05）', '06 测试', 'checklist-code-development.md', '05 专属清单', '业务', '质量', '安全', '业务是否闭环', '可读性', '稳定性', '内存泄漏', 'SQL 注入', '事实与准入', '需求与方案覆盖', '代码质量与防腐化', '06 测试视角与验证', '流转与放行', '技术方案模式', '轻量需求模式', '不修改被审代码', '需求索引']) {
     assert.ok(chain.includes(keyword), `08 链路缺少代码开发审核要求：${keyword}`);
   }
 
@@ -630,7 +631,7 @@ test('08 审核链路内容随集成包分发', () => {
   assert.ok(!/\|\s*-{3,}\s*\|/.test(template), '08 模板不应使用表格');
 
   const index = readFileSync(join(bundleDir, 'templates', '00-索引.md'), 'utf8');
-  assert.ok(index.includes('2.3 审核记录'), '索引模板缺少 2.3 审核记录表');
+  assert.ok(index.includes('需求目录索引') && !index.includes('2.3 审核记录'), '索引模板不应维护审核记录表');
 });
 
 test('并行子 Agent 执行约定覆盖规则、各链路与技能命令', () => {
@@ -878,21 +879,11 @@ test('跨链路通用模板与链路专属模板齐备并随集成包分发', ()
   }
 
   const index = readFileSync(join(templatesRoot, '00-索引.md'), 'utf8');
-  for (const keyword of ['需求编号', '需求名称', '需求描述', '需求目录README.md', '子需求不新建', '子需求不单列', '-01/-02', '<需求ID>-<审核类型>-第N轮.md', '<需求ID>-需求方案.md', '<需求ID>-技术方案.md', '<需求ID>-需求原型/', '<需求ID>-测试用例.md', '<需求ID>-交付方案.md']) {
-    assert.ok(index.includes(keyword), `全局索引模板缺少产出物规则：${keyword}`);
+  for (const keyword of ['目录结构', '需求目录索引', '需求编号', '需求描述', '子需求不单独登记']) {
+    assert.ok(index.includes(keyword), `全局索引模板缺少规则：${keyword}`);
   }
-  const indexHeadings = [
-    '### 2.0 需求目录索引',
-    '### 2.1 模块 / 功能明细文档',
-    '### 2.2 需求分析文档',
-    '### 2.3 审核记录',
-    '### 2.4 技术方案设计文档',
-    '### 2.5 测试用例 / 测试结果',
-    '### 2.6 需求原型',
-    '### 2.7 交付方案 / 交付记录',
-  ];
-  for (const heading of indexHeadings) {
-    assert.ok(index.includes(heading), `全局索引模板缺少章节：${heading}`);
+  for (const forbidden of ['### 2.0', '### 2.1', '### 2.2', '### 2.3', '### 2.4', '### 2.5', '### 2.6', '### 2.7', '02-requirement-analysis/', '03-technical-design/', '04-prototype-design/', '06-testing/', '07-delivery/', '08-review/']) {
+    assert.ok(!index.includes(forbidden), `全局索引模板不应包含旧索引结构：${forbidden}`);
   }
 
   const coreTemplates = readdirSync(templatesRoot).sort();

@@ -20,7 +20,7 @@ test('03 链路文档声明输出位置、索引、输入准入与下游准入',
   for (const keyword of [
     'docs/snail-vibecoding/<需求编号>/03-technical-design/',
     'docs/snail-vibecoding/<需求编号>/README.md',
-    '2.0 需求目录索引',
+    '需求编号与需求描述',
     '需求索引',
     'docs/snail-vibecoding/README.md',
     '不得写入 `.snail-vibecoding/`',
@@ -71,7 +71,7 @@ test('03 链路文档包含父子方案共享、子方案独立门禁与版本�
     '回填后版本',
     '不视为版本不一致',
     '索引同步',
-    '阅读指南',
+    '需求索引',
     '03 附加条件',
     '继承上游条件',
   ]) {
@@ -226,9 +226,9 @@ test('03 技术方案模板包含文档元信息、12 节结构与依据清单',
     '回填后版本',
     '03 附加条件',
     '继承上游条件',
-    '阅读指南',
+    '需求索引',
     '跨文档统计一致',
-    '维护方式说明包含 03',
+    '需求索引',
   ]) {
     assert.ok(content.includes(keyword), `03 模板缺少：${keyword}`);
   }
@@ -333,23 +333,24 @@ test('03 门禁清单包含 10 项并覆盖关键维度', () => {
     '回填后版本',
     '03 附加条件',
     '继承上游条件',
-    '阅读指南',
+    '需求索引',
     '跨文档统计一致',
-    '维护方式说明包含 03',
+    '需求索引',
   ]) {
     assert.ok(content.includes(keyword), `03 链路文档缺少父子/版本/条件规则：${keyword}`);
   }
 });
 
-test('全局索引模板登记 2.4 技术方案设计文档', () => {
+test('全局索引模板为简化需求目录索引', () => {
   const content = readNormalized(indexPath);
-  assert.ok(content.includes('2.4 技术方案设计文档'), '索引模板缺少 2.4 技术方案设计文档');
-  assert.ok(content.includes('2.0 需求目录索引'), '索引模板缺少 2.0 需求目录索引');
-  assert.ok(content.includes('docs/snail-vibecoding/<需求编号>/03-technical-design/'), '索引模板未登记需求编号技术方案目录');
-  assert.ok(content.includes('03-technical-design/'), '索引模板未登记技术方案目录');
-  assert.ok(content.includes('02 技术确认回填'), '索引模板缺少 02 技术确认回填列');
-  assert.ok(content.includes('人最终确认'), '索引模板缺少人最终确认列');
+  for (const keyword of ['目录结构', '需求目录索引', '需求编号', '需求描述', '子需求不单独登记']) {
+    assert.ok(content.includes(keyword), `索引模板缺少需求目录索引字段：${keyword}`);
+  }
+  for (const forbidden of ['2.0 需求目录索引', '2.2 需求分析文档', '2.3 审核记录', '2.4 技术方案设计文档', '2.5 测试用例 / 测试结果', '2.6 需求原型', '2.7 交付方案 / 交付记录', '02-requirement-analysis/', '03-technical-design/', '04-prototype-design/', '06-testing/', '07-delivery/', '08-review/']) {
+    assert.ok(!content.includes(forbidden), `索引模板不应维护链路明细：${forbidden}`);
+  }
 });
+
 
 test('03 模板与链路文档补充 08 独立审核衔接字段与口径', () => {
   const template = readNormalized(templatePath);
