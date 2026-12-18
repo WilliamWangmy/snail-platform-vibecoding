@@ -67,7 +67,9 @@ dist/plugins/deepseek-harness/
 
 ## 本地安装（验证用）
 
-> 完整桌面端安装步骤（DSH Desktop Plugins → Add plugin、手动拷贝、验证、更新与卸载）见 [桌面端平台插件安装指南](../../docs/02-平台插件安装指南.md)；GitHub 安装方式（添加插件索引源 `deepseek-harness/index.json`）见 [GitHub 安装指南](../../docs/03-GitHub安装指南.md)。
+> 完整桌面端安装步骤（DSH Desktop Plugins → Add plugin、手动拷贝、验证、更新与卸载）见 [桌面端平台插件安装指南](../../docs/02-平台插件安装指南.md)；GitHub 安装方式（**设置 → 插件 → 实验性插件 → 自定义插件索引 → 发现 / Discover → 添加索引源**，填完整 URL `https://raw.githubusercontent.com/WilliamWangmy/snail-platform-vibecoding/main/deepseek-harness/index.json`）见 [GitHub 安装指南](../../docs/03-GitHub安装指南.md)。
+>
+> 注意：`Plugins → Add plugin` 弹窗只接受 npm 包名、仓库根含 `package.json` 的 Git 仓库 / tarball 或本地插件目录，**不接受** raw 仓库地址或 monorepo 子目录；本仓库插件在 `plugins/deepseek-harness/snail-vibecoding/` 子目录，GitHub 安装必须走插件索引，本地离线安装使用本地目录。
 
 1. `npm run build:plugin`
 2. **Deepseek Harness 桌面端（推荐）**：打开 Deepseek Harness 桌面端 → **Plugins → Add plugin** → 选择 `<本仓库>/dist/plugins/deepseek-harness/snail-vibecoding` → 确认插件已启用；

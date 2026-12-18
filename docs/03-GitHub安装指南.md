@@ -11,6 +11,7 @@
 > - 2026-12-17 产出物目录与命名规则调整并重建插件与 GitHub 分发产物；下载示例版本更新为 `0.15.8`
 > - 2026-12-17 并行子 Agent 执行约定落地并重建插件与 GitHub 分发产物；下载示例版本更新为 `0.15.9`
 > - 2026-12-18 更新 Codex 桌面端 GitHub 仓库 marketplace 安装步骤：按桌面端实际入口 Plugins → Add → Add plugin marketplace，Source 填仓库 URL、Git ref 填 `main`、Sparse paths 分两行填 `.agents/plugins` 与 `plugins/codex`（实测安装成功）；补充 GitHub 网络连接重置时改用本地仓库目录作为 Source 的备用方式
+> - 2026-12-18 明确 Deepseek Harness GitHub 安装只能通过自定义插件索引的完整 `deepseek-harness/index.json` URL（Discover → 添加索引源）；`Plugins → Add plugin` 弹窗不接受 raw 地址或仓库子目录，并修正“Git 仓库地址作为索引源”的错误说明
 
 ---
 
@@ -53,7 +54,9 @@
 4. 在发现列表中找到 `snail-vibecoding`（蜗牛智研），点击安装并核对来源确认框中的 Git 仓库、commit 与目录：`plugins/deepseek-harness/snail-vibecoding`。
 5. 重启 Deepseek Harness 或新开会话，在 `/` 面板确认 10 个技能，输入 `/requirement-analysis REQ-20261214-01 订单导出` 验证。
 
-> 索引中的 `source.commit` 由 `.github/workflows/update-dsh-index.yml` 在插件变更推送后自动更新为包含 `plugins/deepseek-harness` 的 commit；也支持添加 Git 仓库地址作为索引源（读取默认分支根 `index.json`），两种方式效果一致。
+> 索引中的 `source.commit` 由 `.github/workflows/update-dsh-index.yml` 在插件变更推送后自动更新为包含 `plugins/deepseek-harness` 的 commit。
+>
+> 注意区分两种入口：GitHub 安装必须走上述 **发现 / Discover → 添加索引源**，索引地址必须是完整的 `https://raw.githubusercontent.com/WilliamWangmy/snail-platform-vibecoding/main/deepseek-harness/index.json`；不要只在仓库根地址后填 `/main`，也不要把该地址填入 **Plugins → Add plugin** 弹窗。`Add plugin` 只接受 npm 包名、仓库根含 `package.json` 的 Git 仓库 / tarball 或本地插件目录，而本仓库是 monorepo，Deepseek Harness 插件位于 `plugins/deepseek-harness/snail-vibecoding/` 子目录（仓库根没有 `dsh.bundle`）；在 `Add plugin` 填 raw 地址或仓库根 URL 会报 `无法识别这个包名或地址：a URL must point at a git repository or a tarball` 或无法识别为插件。本地离线安装请改用 [桌面端平台插件安装指南](02-平台插件安装指南.md) 第三节方式 A 的本地目录。
 
 ---
 
