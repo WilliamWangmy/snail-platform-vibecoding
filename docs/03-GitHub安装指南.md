@@ -2,7 +2,7 @@
 
 > - 2026-12-17 新增完整研发串行流水线（v0.16.0）并同步 GitHub 分发产物：插件描述更新、10 技能 / 10 命令、Qoder CN ZIP 更新为 `snail-vibecoding-0.16.0.zip`。
 > 用途：说明如何直接通过 GitHub 仓库安装 snail-vibecoding 平台插件（桌面端，当前不含各工具 CLI）。
-> 状态：已生效（对应插件版本 `0.16.0`；GitHub 分发产物由脚本生成并入库，见第六节；各工具 GitHub 安装方式已于 2026-12-18 由用户验证通过）。
+> 状态：已生效（对应插件版本 `1.0.0`（2026-12-18 项目大版本定版）；GitHub 分发产物由脚本生成并入库，见第六节；各工具 GitHub 安装方式已于 2026-12-18 由用户验证通过）。
 > **变更记录**：
 > - 2026-12-17 新建：核实四款桌面端工具的 GitHub 安装支持，新增 GitHub 分发产物（`plugins/`、根 `marketplace.json`、`.agents/plugins/marketplace.json`、`deepseek-harness/index.json`）、构建脚本 `scripts/build-github.mjs` 与 GitHub Actions 索引更新流程
 > - 2026-12-17 插件品牌焕新为 **SnailFlow · 蜗牛智研**，同步索引标题 / 描述、marketplace 展示名与下载示例版本 `0.15.5`
@@ -14,6 +14,7 @@
 > - 2026-12-18 明确 Deepseek Harness GitHub 安装只能通过自定义插件索引的完整 `deepseek-harness/index.json` URL（Discover → 添加索引源）；`Plugins → Add plugin` 弹窗不接受 raw 地址或仓库子目录，并修正“Git 仓库地址作为索引源”的错误说明
 > - 2026-12-18 用户实测通过：Deepseek Harness 桌面端按第三节自定义插件索引方式从 GitHub 安装 `snail-vibecoding` 成功
 > - 2026-12-18 用户确认：ZCode / Deepseek Harness / Qoder CN / Codex 的插件安装方式（含本指南 GitHub 安装方式）均已验证通过；插件内行为仍待按验收指南人工确认
+> - 2026-12-18 项目大版本定版：项目 / 插件版本升级至 `1.0.0`，重新生成并同步 GitHub 分发产物（Qoder CN ZIP 为 `snail-vibecoding-1.0.0.zip`）
 
 ---
 
@@ -70,7 +71,7 @@
 
 Qoder CN 桌面端插件导入只接受单个 ZIP，不支持 GitHub / Git URL 直接安装（当前不使用 CLI）。通过 GitHub 安装的步骤如下：
 
-1. 在 GitHub 仓库 `WilliamWangmy/snail-platform-vibecoding` 中下载最新版本插件包：`plugins/qoder/snail-vibecoding-<版本>.zip`（例如 `snail-vibecoding-0.16.0.zip`）。
+1. 在 GitHub 仓库 `WilliamWangmy/snail-platform-vibecoding` 中下载最新版本插件包：`plugins/qoder/snail-vibecoding-<版本>.zip`（例如 `snail-vibecoding-1.0.0.zip`）。
 2. 打开 Qoder CN → **扩展 → 插件 → 添加插件 → 导入插件**。
 3. 选择下载的 ZIP（不能投递文件夹，也不能一次提交多个安装包）。
 4. 核对包内 10 个技能 / 10 个命令，安装并在 **已安装** 中确认启用。
