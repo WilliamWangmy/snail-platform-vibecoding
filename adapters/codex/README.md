@@ -63,7 +63,7 @@ dist/plugins/codex/
 
 ## 桌面端安装（验证用）
 
-> 完整桌面端安装步骤（项目级 / 个人级 marketplace、验证、更新与卸载）见 [桌面端平台插件安装指南](../../docs/02-平台插件安装指南.md)；GitHub 仓库 marketplace（根 `.agents/plugins/marketplace.json`，source `./plugins/codex/snail-vibecoding`）导入方式见 [GitHub 安装指南](../../docs/03-GitHub安装指南.md)。
+> 完整桌面端安装步骤（项目级 / 个人级 marketplace、验证、更新与卸载）见 [桌面端平台插件安装指南](../../docs/02-平台插件安装指南.md)；GitHub 仓库 marketplace（根 `.agents/plugins/marketplace.json`，source `./plugins/codex/snail-vibecoding`）导入方式见 [GitHub 安装指南](../../docs/03-GitHub安装指南.md)：Codex 桌面端 **Plugins → Add → Add plugin marketplace**，Source 填 `https://github.com/WilliamWangmy/snail-platform-vibecoding`，Git ref 填 `main`，Sparse paths 分两行填 `.agents/plugins` 与 `plugins/codex`；GitHub 网络不可用时可将 Source 改为本地仓库根目录并留空 Git ref / Sparse paths。
 
 **方式 A：项目级 marketplace（推荐）**
 

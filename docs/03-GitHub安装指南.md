@@ -10,6 +10,7 @@
 > - 2026-12-17 `core/templates/` 模板资产收口并重建插件与 GitHub 分发产物；下载示例版本更新为 `0.15.7`
 > - 2026-12-17 产出物目录与命名规则调整并重建插件与 GitHub 分发产物；下载示例版本更新为 `0.15.8`
 > - 2026-12-17 并行子 Agent 执行约定落地并重建插件与 GitHub 分发产物；下载示例版本更新为 `0.15.9`
+> - 2026-12-18 更新 Codex 桌面端 GitHub 仓库 marketplace 安装步骤：按桌面端实际入口 Plugins → Add → Add plugin marketplace，Source 填仓库 URL、Git ref 填 `main`、Sparse paths 分两行填 `.agents/plugins` 与 `plugins/codex`（实测安装成功）；补充 GitHub 网络连接重置时改用本地仓库目录作为 Source 的备用方式
 
 ---
 
@@ -20,7 +21,7 @@
 | ZCode | ✅ 支持 | **GitHub 仓库作为本地 marketplace**：添加 GitHub 仓库 `WilliamWangmy/snail-platform-vibecoding`（根目录 `marketplace.json` 的 `source` 指向仓库内插件目录） | 根 `marketplace.json` → `plugins/zcode/snail-vibecoding/` |
 | Deepseek Harness | ✅ 支持 | **GitHub 插件索引**：桌面端 Discover 添加索引源 URL（`deepseek-harness/index.json`），索引内 `source` 指向 GitHub 仓库 commit + 插件目录 | `deepseek-harness/index.json` → `plugins/deepseek-harness/snail-vibecoding/` |
 | Qoder CN | ❌ 桌面端不支持直接 GitHub / Git URL 安装插件 | 桌面端插件导入只接受**本地 ZIP**；从 GitHub 下载 `plugins/qoder/snail-vibecoding-<版本>.zip` 后通过「导入插件」安装 | `plugins/qoder/snail-vibecoding-<版本>.zip` |
-| Codex | ✅ 支持（桌面端 marketplace 导入） | **GitHub 仓库作为本地 marketplace**：导入仓库 URL `https://github.com/WilliamWangmy/snail-platform-vibecoding`，根目录 `.agents/plugins/marketplace.json` 指向仓库内插件目录 | `.agents/plugins/marketplace.json` → `plugins/codex/snail-vibecoding/` |
+| Codex | ✅ 支持（桌面端 `Add plugin marketplace`） | **GitHub 仓库作为本地 marketplace**：Plugins → Add → Add plugin marketplace，Source 填仓库 URL `https://github.com/WilliamWangmy/snail-platform-vibecoding`，Git ref 填 `main`，Sparse paths 分两行填 `.agents/plugins` 与 `plugins/codex`（根目录 `.agents/plugins/marketplace.json` 指向仓库内插件目录） | `.agents/plugins/marketplace.json` → `plugins/codex/snail-vibecoding/` |
 
 > 说明：Deepseek Harness 索引地址为 HTTPS `raw.githubusercontent.com`，要求仓库**公开可见**（DSH 索引源不允许携带凭据）。仓库为私有时请改用 [桌面端平台插件安装指南](02-平台插件安装指南.md) 的本地目录方式。
 
@@ -72,14 +73,22 @@ Qoder CN 桌面端插件导入只接受单个 ZIP，不支持 GitHub / Git URL �
 
 ## 五、Codex（GitHub 仓库 marketplace）
 
-1. 在 Codex 桌面端插件管理入口（支持 **Import marketplace / 添加市场** 的入口，如工作区管理 **Workspace settings → Plugins → Import marketplace**）：
-   - **Source / 仓库 URL**：`https://github.com/WilliamWangmy/snail-platform-vibecoding`
-   - **Path**：留空（根目录已有 `.agents/plugins/marketplace.json`）
-   - **Branch / tag / commit**：留空（默认 `main`）
-2. 导入后，marketplace `snail-platform` 会出现在 Plugins 中；选择并安装 `snail-vibecoding`。
-3. 重启 Codex 桌面端或新开会话，使用 `/skills` 浏览，或输入 `$requirement-analysis REQ-20261214-01 订单导出` 验证（实际名称以 `/skills` 面板为准）。
+Codex 桌面端通过 **Plugins → Add → Add plugin marketplace**（弹窗标题 `Add plugin marketplace`）把本仓库添加为插件市场：
 
-> 若当前账号 / 客户端版本没有 Import marketplace 入口，可继续使用 [桌面端平台插件安装指南](02-平台插件安装指南.md) 第五节的项目级 / 个人级本地 marketplace 文件方式；根 `.agents/plugins/marketplace.json` 与 `plugins/codex/snail-vibecoding/` 结构一致，可直接复制使用。
+1. 打开 Codex 桌面端 → **Plugins** → 右上角 **Add** → **Add plugin marketplace**。
+2. 按以下内容填写：
+   - **Source**：`https://github.com/WilliamWangmy/snail-platform-vibecoding`
+   - **Git ref**：`main`
+   - **Sparse paths**：分两行填写
+     ```text
+     .agents/plugins
+     plugins/codex
+     ```
+3. 点击 **Add marketplace**。添加成功后，Plugins 列表出现 marketplace **`snail-platform`（SnailFlow）**。
+4. 在 marketplace 中选择 **`snail-vibecoding`**，安装并确认启用。
+5. 重启 Codex 桌面端或新开会话，使用 `/skills` 浏览 10 个技能，或输入 `$requirement-analysis REQ-20261214-01 订单导出` 验证（实际名称以 `/skills` 面板为准）。
+
+> `Sparse paths` 必须同时包含 `.agents/plugins`（marketplace 清单 `marketplace.json` 所在目录）与 `plugins/codex`（插件目录），分两行填写；不要只填弹窗示例的 `plugins/codex`，否则会缺少 marketplace 清单或插件目录。若 GitHub 克隆出现 `Connection was reset` 等网络错误，可把 **Source** 改为本地仓库根目录（例如 `D:\workplace\snail-platform-vibecoding`），**Git ref** 与 **Sparse paths** 留空后重试；本地目录需包含根 `.agents/plugins/marketplace.json` 与 `plugins/codex/snail-vibecoding/`。若客户端没有该弹窗入口，可继续使用 [桌面端平台插件安装指南](02-平台插件安装指南.md) 第五节的项目级 / 个人级本地 marketplace 文件方式。
 
 ---
 
