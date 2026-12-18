@@ -21,7 +21,9 @@ test('08 审核链路声明输出位置、索引、独立会话与反向更新',
   const content = readNormalized(readmePath);
   for (const keyword of [
     'docs/snail-vibecoding/<需求编号>/08-review/',
-    '<需求编号>-<审核类型>-第N轮.md',
+    '<需求ID>-<审核类型>-第N轮.md',
+    '父 / 子需求共用父需求编号目录',
+    'REQ-20261215-01-01-需求分析审核-第1轮.md',
     'REQ-20261215-01-需求分析审核-第1轮.md',
     'docs/snail-vibecoding/<需求编号>/README.md',
     '2.0 需求目录索引',
@@ -68,7 +70,7 @@ test('08 审核链路包含独立会话硬约束', () => {
   }
 });
 
-test('08 审核链路包含对话式确认与人最终确认', () => {
+test('08 审核链路包含关键决策对话确认与人最终确认', () => {
   const content = readNormalized(readmePath);
   for (const keyword of [
     '无法判定',
@@ -80,7 +82,7 @@ test('08 审核链路包含对话式确认与人最终确认', () => {
     '人最终确认',
     'AI 不得单方宣布通过',
   ]) {
-    assert.ok(content.includes(keyword), `08 链路文档缺少对话确认机制：${keyword}`);
+    assert.ok(content.includes(keyword), `08 链路文档缺少关键决策确认机制：${keyword}`);
   }
 });
 
@@ -115,10 +117,10 @@ test('08 审核记录模板按章节只写不通过项且不使用表格', () =>
   assert.ok(!content.includes('审核结果'), '08 审核记录模板不应包含审核结果表');
 });
 
-test('08 审核记录模板包含对话确认、反向更新与最终确认区块', () => {
+test('08 审核记录模板包含关键决策确认、反向更新与最终确认区块', () => {
   const content = readNormalized(templatePath);
   for (const keyword of [
-    '对话确认记录',
+    '关键决策确认记录',
     '情形：',
     '选项 / 思路：',
     '人答复：',
@@ -179,7 +181,7 @@ test('08 通用门禁清单包含 10 项并覆盖关键维度', () => {
     '防幻觉',
     '防幻读',
     '范围锚定',
-    '对话确认闭环',
+    'H 类关键决策闭环',
     '审核记录质量',
     '反向更新正确',
     '安全与真实',
@@ -214,7 +216,8 @@ test('08 通用门禁清单声明独立会话与通过后反向更新', () => {
 test('全局索引模板登记 08 审核记录与 2.3 表', () => {
   const content = readNormalized(indexPath);
   assert.ok(content.includes('08-review/'), '索引模板未登记 08-review 目录');
-  assert.ok(content.includes('08-review/<需求编号>-<审核类型>-第N轮.md'), '索引模板未登记单份审核记录');
+  assert.ok(content.includes('08-review/<需求ID>-<审核类型>-第N轮.md'), '索引模板未登记单份审核记录');
+  assert.ok(content.includes('子需求不单列'), '索引模板未声明子需求不单列 2.0 需求目录索引');
   assert.ok(content.includes('2.3 审核记录'), '索引模板缺少 2.3 审核记录表');
   assert.ok(content.includes('审核状态'), '索引模板缺少审核状态列');
   assert.ok(content.includes('审核结论'), '索引模板缺少审核结论列');
@@ -291,7 +294,7 @@ test('08 技术方案审核专项清单存在并覆盖四维与流入编码', ()
     '审计日志',
     '独立新会话',
     '不执行',
-    '不向 03 正文第 12.1 / 12.2 / 12.3 回填',
+    '不向 03 正文第 12.1 / 12.2 回填',
     '11.2',
     '带条件',
   ]) {
@@ -308,7 +311,7 @@ test('03 模板与 08 模板包含技术方案审核衔接字段', () => {
   const technicalTemplate = readNormalized(
     join(root, 'core', 'chains', '03-technical-design', 'templates', '技术方案.md'),
   );
-  for (const keyword of ['方案版本', '独立审核（08）', '审核记录', '不覆盖第 12.1 / 12.2 / 12.3']) {
+  for (const keyword of ['方案版本', '独立审核（08）', '审核记录', '不覆盖第 12.1 / 12.2']) {
     assert.ok(technicalTemplate.includes(keyword), `03 模板缺少 08 衔接字段：${keyword}`);
   }
   const reviewTemplate = readNormalized(templatePath);

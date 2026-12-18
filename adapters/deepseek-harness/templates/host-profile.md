@@ -38,6 +38,6 @@
    - `WAITING_HUMAN` → `ask_user_question` 后 `send_message` 回传评审子 Agent；
    - `REVIEW_DONE` 不通过 → 按 `references/templates/返工任务卡.md` 组装 prompt，用 `send_message` 发回**原阶段子 Agent**（本地子 Agent 持久 Session 可冷恢复；若已不可恢复则新 `subagent` + 文件并注明）；等待修复完成后新起 `subagent` 做第 N+1 轮；
    - 通过 / 通过（带条件）→ 进入人工阶段验收；
-6. **人工阶段验收**：按 `references/templates/人工门禁提问卡.md` 调用 `ask_user_question` 请人确认；将答复用 `send_message` 回传阶段子 Agent 写入文档第 12.2 / 12.3 节与状态 / 索引；驳回则回原 Agent 返工并重新评审；
+6. **人工阶段验收（H 类关键决策与最终确认）**：按 `references/templates/人工门禁提问卡.md` 调用 `ask_user_question` 请人确认；将答复用 `send_message` 回传阶段子 Agent 写入文档第 12.1 / 12.2 节与状态 / 索引；驳回则回原 Agent 返工并重新评审；
 7. **06 / 07**：按提问卡询问测试模式 / 授权 / 测试通过、07 两段确认 / 生产操作 / 最终确认；均通过 `ask_user_question` 获取，不得合并或代答；
 8. **收尾**：总控更新交接卡（含 05 摘要）并核对一致性；不得用外部 one-shot `subagent_oar`（Codex / Claude）作为需续聊的阶段或评审 Agent；阶段内并行只读任务可用 `subagent` / `workflow`，主 Agent 汇总复核，门禁与人工确认保持串行。

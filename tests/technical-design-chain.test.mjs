@@ -42,7 +42,7 @@ test('03 链路文档包含需求锚定、父子方案与 02 技术确认回填'
   const content = readNormalized(readmePath);
   for (const keyword of [
     '02 需求分析交付物',
-    '第 12.3 节',
+    '第 12.2 节',
     '第 12.1 节',
     '12.2',
     '不得改需求',
@@ -120,10 +120,10 @@ test('03 链路文档包含依据编号、依据清单与不得凭空捏造要�
   }
 });
 
-test('03 链路文档包含人 + AI 协同、对话确认与最终确认闭环', () => {
+test('03 链路文档包含人 + AI 协同、关键决策确认与最终确认闭环', () => {
   const content = readNormalized(readmePath);
   for (const keyword of [
-    '人 + AI',
+    'H 类关键决策',
     '架构 / 技术负责人',
     '会话中',
     '会话提问',
@@ -138,7 +138,7 @@ test('03 链路文档包含人 + AI 协同、对话确认与最终确认闭环',
     '未完成内容与返工记录',
     '12.1',
     '12.2',
-    '12.3',
+    '12.2',
   ]) {
     assert.ok(content.includes(keyword), `03 链路文档缺少人机协同/确认机制：${keyword}`);
   }
@@ -200,10 +200,10 @@ test('03 技术方案模板包含文档元信息、12 节结构与依据清单',
     '实施拆解与下游交接',
     '依据清单',
     '02 技术确认回填',
-    '技术方案审核确认（人 + AI）',
-    '12.1 对话确认记录',
-    '12.2 审核项目与逐项确认',
-    '12.3 人最终确认',
+    '关键决策确认与最终确认',
+    '12.1 关键决策确认记录',
+    '12.2 会话总结与最终确认',
+    '最终确认结论',
     '会话总结摘要',
     '产出物路径（全部）',
     '本次技术方案设计是否完成',
@@ -259,24 +259,21 @@ test('03 技术方案模板包含 Mermaid 架构图、ER 图、时序图与状�
   assert.ok(blocks.some((block) => block.includes('stateDiagram-v2')), '缺少状态流转图（stateDiagram-v2）');
 });
 
-test('03 技术方案模板 12.2 包含 10 项审核项', () => {
+test('03 技术方案模板 12.1 / 12.2 保留关键决策与最终确认、不写自审记录', () => {
   const content = readNormalized(templatePath);
   for (const keyword of [
-    '| 1 | 输入准入与需求锚定 |',
-    '| 2 | 技术调研与选型成熟稳定 |',
-    '| 3 | 依据真实性与防幻觉 |',
-    '| 4 | 功能完整性 |',
-    '| 5 | 总体设计与模块边界 |',
-    '| 6 | 接口设计与数据模型 / 数据变更 |',
-    '| 7 | 性能、可用性与可靠性 |',
-    '| 8 | 安全性与可运维性 |',
-    '| 9 | 可实施性与下游可消费 |',
-    '| 10 | 门禁闭环与下游准入 |',
+    '## 12. 关键决策确认与最终确认',
+    '### 12.1 关键决策确认记录',
+    '### 12.2 会话总结与最终确认',
+    'AI 自主决策摘要',
+    '未完成内容与返工记录',
   ]) {
-    assert.ok(content.includes(keyword), `03 模板 12.2 缺少审核项：${keyword}`);
+    assert.ok(content.includes(keyword), `03 模板 12 节缺少：${keyword}`);
+  }
+  for (const forbidden of ['审核项目与逐项确认', '10 项经人逐项确认', '自审记录']) {
+    assert.ok(!content.includes(forbidden), `03 模板不应包含旧自审/逐项确认结构：${forbidden}`);
   }
 });
-
 test('03 门禁清单包含 10 项并覆盖关键维度', () => {
   assert.ok(existsSync(checklistPath), '缺少 03 门禁检查清单');
   const content = readNormalized(checklistPath);
@@ -301,12 +298,12 @@ test('03 门禁清单包含 10 项并覆盖关键维度', () => {
     'OSS',
     'HUMAN',
     '不得凭空捏造',
-    '会话提问',
+    '逐项提问',
     '选项',
     '输入',
     '12.1',
     '12.2',
-    '12.3',
+    '12.2',
     '会话总结',
     '产出物路径',
     '弹出确认',
@@ -346,15 +343,15 @@ test('全局索引模板登记 2.4 技术方案设计文档', () => {
 
 test('03 模板与链路文档补充 08 独立审核衔接字段与口径', () => {
   const template = readNormalized(templatePath);
-  for (const keyword of ['方案版本', '独立审核（08）', '审核记录', '不覆盖第 12.1 / 12.2 / 12.3', '全栈技术开发', '事实', '业务', '可靠', '安全']) {
+  for (const keyword of ['方案版本', '独立审核（08）', '审核记录', '不覆盖第 12.1 / 12.2', '全栈技术开发', '事实', '业务', '可靠', '安全']) {
     assert.ok(template.includes(keyword), `03 模板缺少 08 衔接字段/口径：${keyword}`);
   }
   const readme = readNormalized(readmePath);
-  for (const keyword of ['08 独立审核衔接', '独立审核（08）', '不覆盖第 12.1 / 12.2 / 12.3', '全栈技术开发', '事实', '业务', '可靠', '安全', 'SQL 注入']) {
+  for (const keyword of ['08 独立审核衔接', '独立审核（08）', '不覆盖第 12.1 / 12.2', '全栈技术开发', '事实', '业务', '可靠', '安全', 'SQL 注入']) {
     assert.ok(readme.includes(keyword), `03 链路缺少 08 衔接口径：${keyword}`);
   }
   const checklist = readNormalized(checklistPath);
-  for (const keyword of ['在 08 独立审核中', '不向 03 正文第 12.1 / 12.2 / 12.3 回填', '独立审核（08）']) {
+  for (const keyword of ['在 08 独立审核中', '不向 03 正文第 12.1 / 12.2 回填', '独立审核（08）']) {
     assert.ok(checklist.includes(keyword), `03 门禁清单缺少 08 衔接口径：${keyword}`);
   }
 });

@@ -38,7 +38,7 @@
    - `WAITING_HUMAN` → 根线程 `request_user_input` 后 `send_input` 回传评审 agent；
    - `REVIEW_DONE` 不通过 → 按 `references/templates/返工任务卡.md` 组装 prompt，`send_input` 发回原阶段 agent（若已关闭先 `resume_agent`；不可恢复则新 `spawn_agent` + 文件并注明）；修复后新 `spawn_agent` 做第 N+1 轮；
    - 通过 / 通过（带条件）→ 进入人工阶段验收；
-6. **人工阶段验收**：按 `references/templates/人工门禁提问卡.md` 用根线程 `request_user_input` 请人确认；答复用 `send_input` 回传阶段 agent 写入文档第 12.2 / 12.3 节与状态 / 索引；驳回则回原 agent 返工并重新评审；
+6. **人工阶段验收（H 类关键决策与最终确认）**：按 `references/templates/人工门禁提问卡.md` 用根线程 `request_user_input` 请人确认；答复用 `send_input` 回传阶段 agent 写入文档第 12.1 / 12.2 节与状态 / 索引；驳回则回原 agent 返工并重新评审；
 7. **06 / 07**：按提问卡询问测试模式 / 授权 / 测试通过、07 两段确认 / 生产操作 / 最终确认，均用根线程 `request_user_input`，不得合并或代答；
 8. **收尾**：更新交接卡（含 05 摘要）并核对一致性；不再需要的 agent 调用 `close_agent`；阶段内并行只读任务由根线程 `spawn_agent` 后汇总，不并行写同一文件，门禁与人工确认保持串行。
 

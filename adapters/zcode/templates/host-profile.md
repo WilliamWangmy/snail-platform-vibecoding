@@ -39,7 +39,7 @@
    - `WAITING_HUMAN` → 同第 3 步代问并 `SendMessage` 回传评审子 Agent；
    - `REVIEW_DONE` 结论不通过 → 按 `references/templates/返工任务卡.md` 组装 prompt，用 `SendMessage` 发回**原阶段子 Agent**（如 Agent 已不可恢复，启动新 `Agent` 并注明按文件等价返工）；等待 `STAGE_DONE` 后重新调用 `Agent` 启动全新评审 Agent 做第 N+1 轮；
    - `REVIEW_DONE` 通过 / 通过（带条件）→ 进入第 6 步；
-6. **人工阶段验收**：按 `references/templates/人工门禁提问卡.md` 用 `AskUserQuestion` 请人确认（确认通过 / 带条件通过 / 驳回）；将人的答复用 `SendMessage` 回传阶段子 Agent，要求其如实写入所属文档第 12.2 / 12.3 节与状态 / 索引；驳回则回阶段子 Agent 返工并重新评审；
+6. **人工阶段验收（H 类关键决策与最终确认）**：按 `references/templates/人工门禁提问卡.md` 用 `AskUserQuestion` 请人确认（确认通过 / 带条件通过 / 驳回）；将人的答复用 `SendMessage` 回传阶段子 Agent，要求其如实写入所属文档第 12.1 / 12.2 节与状态 / 索引；驳回则回阶段子 Agent 返工并重新评审；
 7. **06 / 07**：06 按提问卡询问模式 A / B 与授权、测试后请人确认测试通过（缺陷回原阶段 Agent）；07 询问交付方案确认、执行范围确认、生产 / 破坏性操作逐项确认与最终确认（均通过 `AskUserQuestion`，不得把多段确认合并或代答）；
 8. **收尾与交接**：总控按实际结果更新交接卡（含 05 摘要）并核对产物 / 审核记录 / 索引一致；将当前阶段摘要与下一步告知使用者；不得在同一子 Agent 内切换到下一阶段。
 

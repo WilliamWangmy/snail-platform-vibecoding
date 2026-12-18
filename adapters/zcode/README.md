@@ -178,10 +178,10 @@ dist/plugins/zcode/snail-vibecoding/
    - 分析需求：`/snail-requirement REQ-20261214-01 订单导出`
    - 设计技术方案：`/snail-design REQ-20261214-01 订单导出`
    - 设计需求原型：`/snail-prototype REQ-20261214-01 订单导出`（或简单需求描述；HTML 或 Vue + 静态 mock 数据）
-   - 实现代码：`/snail-develop docs/snail-vibecoding/REQ-20261214-01/03-technical-design/REQ-20261214-01-订单导出.md`（或直接给简单需求描述；代码即产出物，不产出文档）
+   - 实现代码：`/snail-develop REQ-20261214-01`（自动按固定路径定位 03 技术方案；也支持 03 方案路径或直接给简单需求描述；代码即产出物，不产出文档）
    - 设计并执行测试：`/snail-test REQ-20261214-01 订单导出`（默认仅产出测试用例由人自行执行；人明确授权并提供环境 / 账号权限 / 操作边界后 AI 才执行测试）
    - 交付：`/snail-deliver REQ-20261214-01 订单导出`（先过提交前门禁并生成《交付方案》，人确认方案后再确认 `仅提交` / `提交并部署`，按需提交 / MR / 打包 / 部署 / 生产验证 / 回滚并登记索引 2.7）
-   - 审核上游产出物：**新开任务/会话**后输入 `/snail-review docs/snail-vibecoding/REQ-20261214-01/02-requirement-analysis/REQ-20261214-01-订单导出.md`、`/snail-review docs/snail-vibecoding/REQ-20261214-01/03-technical-design/REQ-20261214-01-订单导出.md`、`/snail-review docs/snail-vibecoding/REQ-20261214-01/04-prototype-design/REQ-20261214-01-订单导出/`、`/snail-review docs/snail-vibecoding/REQ-20261214-01/06-testing/REQ-20261214-01-订单导出.md`、`/snail-review docs/snail-vibecoding/REQ-20261214-01/07-delivery/REQ-20261214-01-订单导出.md` 或 `/snail-review 代码 REQ-20261214-01 <基线 commit..目标 commit>`
+   - 审核上游产出物：**新开任务/会话**后输入 `/snail-review 需求分析 REQ-20261214-01`、`/snail-review 技术方案 REQ-20261214-01`、`/snail-review 需求原型 REQ-20261214-01`、`/snail-review 测试 REQ-20261214-01`、`/snail-review 交付 REQ-20261214-01` 或 `/snail-review 代码 REQ-20261214-01 <基线 commit..目标 commit>`（也可给被审文档路径）
 
 ## 校验
 

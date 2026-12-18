@@ -9,7 +9,7 @@
 
 平台内置**完整研发串行流水线**：人只需输入需求并做关键审核 / 决策，AI 自动编排各阶段与独立评审 Agent，将需求分析 → 需求评审 → 技术方案 → 方案评审 → 编码 → 代码审核 → 测试 → 交付串成端到端研发闭环。
 
-> 核心原则：**人驱动 AI、人 + AI 共同审核** —— 人负责目标设定、上下文供给、关键决策与最终把关；AI 负责信息整理、方案生成、代码产出、测试验证与交付执行。
+> 核心原则：**人驱动 AI、关键决策人拍板 + 最终确认、AI 按规则执行与内部自检** —— 人负责目标设定、上下文供给、H 类关键决策与最终把关；AI 负责信息整理、方案生成、代码产出、测试验证与交付执行；R 类规则执行、D 类非关键事项由 AI 自主决定，自检不留痕，唯一正式审核留痕是 08 审核链路《审核记录》。
 >
 > 平台**不是**运行时系统：不记录流转状态、不替代 CI / 发布工具，而是提供一套让 AI “按流程、有依据、不跑偏”的规则与技能资产。
 
@@ -30,9 +30,10 @@
 ## 核心特性
 
 - **五条红线**：防幻觉、防幻读、防丢失上下文、防跳门禁、防代码腐化，贯穿所有链路与技能（[权威定义](core/rules/red-lines.md)）。
+- **决策边界与审核留痕**：R 类规则执行、D 类 AI 自主决策、H 类关键决策人拍板；各链路清单仅作 AI 内部自检依据、**自检不留痕**，唯一正式审核留痕是 08 审核链路《审核记录》（[决策边界规则](core/rules/decision-boundary.md)）。
 - **8 条独立研发链路**：项目熟悉、需求分析、技术方案设计、需求原型设计、代码开发、测试、交付、独立审核；既可按需单独使用，也可按需串联。
 - **完整研发串行流水线**：`pipeline` 技能 / `/snail-pipeline` 自动编排 02 需求分析 → 08 需求分析审核 → 03 技术方案设计 → 08 技术方案审核 → 05 代码开发 → 08 代码开发审核 → 06 测试 → 07 交付；每阶段与每轮评审使用独立 Agent，评审不通过回到原阶段 Agent 返工，人只做决策、阶段验收与交付确认。
-- **门禁与可追溯产出物**：清单式门禁、按轮审核记录、对话确认、需求目录 / 全局两级索引、07 交付包；关键结论必须回到源码 / 文档 / 官方文档 / 人确认。
+- **门禁与可追溯产出物**：清单式门禁、按轮审核记录、H 类关键决策确认、需求目录 / 全局两级索引、07 交付包；关键结论必须回到源码 / 文档 / 官方文档 / 人确认。
 - **10 个可安装技能 + 命令**：`project-onboarding`、`module-onboarding`、`requirement-analysis`、`technical-design`、`prototype-design`、`development`、`testing`、`delivery`、`gate-review`、`pipeline`，以及对应 `/snail-*` 命令（ZCode / Qoder CN）。
 - **四工具桌面端适配**：同一份 `core/` 唯一事实源自动生成 ZCode、Deepseek Harness、Qoder CN、Codex 插件产物；按宿主能力适配 L1 完整自动 / L2 半自动 / L3 人工任务卡并如实降级。
 - **工具无关 + 零依赖构建**：核心内容为 Markdown + YAML frontmatter；构建脚本仅使用 Node.js 内置模块，自动校验结构、红线、引用与产物一致性。
@@ -70,18 +71,18 @@
 docs/snail-vibecoding/
 ├── README.md                         # 全局索引（2.0 需求目录索引 + 2.1~2.7）
 ├── 01-onboarding/                    # 01 项目熟悉（项目级）
-└── <需求编号>/
-    ├── README.md                     # 需求级索引
+└── <需求编号>/                        # 需求目录编号：单需求为其编号，父子需求集为父需求编号
+    ├── README.md                     # 需求级索引（父 / 子需求共用一份，含子需求清单）
     ├── 00-pipeline/交接卡.md          # 流水线模式交接卡（可选）
-    ├── 02-requirement-analysis/
+    ├── 02-requirement-analysis/      # 父需求与子需求文档同目录（子需求文件名带 -01/-02）
     ├── 03-technical-design/
     ├── 04-prototype-design/
     ├── 06-testing/
     ├── 07-delivery/
-    └── 08-review/                    # <需求编号>-<审核类型>-第N轮.md
+    └── 08-review/                    # <需求ID>-<审核类型>-第N轮.md（子需求 ID 带 -01/-02）
 ```
 
-审核按轮分文件（复审新建第 N+1 轮、不修改历史轮次）；05 代码只变更目标项目源码，不产出文档、不更新索引；07 交付包将最终审核通过的文档类产出物复制到 `07-delivery/` 并重命名 `<需求编号>-<链路名>`（05 代码不复制）。
+**父 / 子需求共用父需求编号目录**：拆分为父 / 子需求后，子需求不新建需求编号文件夹、不新建独立需求 README，所有链路产出物与父需求同放在父需求编号目录的对应链路文件夹中，仅在需求 ID / 文档文件名上以 `-01`、`-02` 等顺序后缀标识（如 `REQ-20261215-01-01-<子名称>.md`）；全局索引 `2.0 需求目录索引` 只按需求目录登记一行（单需求 / 父需求），子需求不单列，`2.2~2.7` 表与 `2.3 审核记录` 仍按父 / 子需求 ID 分别登记。审核按轮分文件（复审新建第 N+1 轮、不修改历史轮次，父 / 子同目录、轮次独立）；05 代码只变更目标项目源码，不产出文档、不更新索引；07 交付包将最终确认通过版本（如项目要求 08 审核须审核通过）的文档类产出物复制到 `07-delivery/` 并重命名 `<需求ID>-<链路名>`（子需求 ID 带 `-01/-02`；05 代码不复制）。
 
 ## 快速开始
 
@@ -114,7 +115,7 @@ npm install   # 无需安装依赖，可省略
    ## 人机协同研发平台（.snail-vibecoding）
 
    执行任何开发任务前，先阅读 `.snail-vibecoding/README.md`，并遵守：
-   1. `rules/red-lines.md` 的五条红线（强制）；
+   1. `rules/red-lines.md` 的五条红线（强制）与 `rules/decision-boundary.md` 的 R / D / H 决策边界及审核留痕规则；
    2. `chains/` 中当前环节的输入、产出物与门禁要求（各环节独立使用，无需按序执行）；
    3. `pipelines/` 的完整研发串行流水线协议（人只输入需求、AI 自动编排、人只做审核与决策时遵循）；
    4. `templates/` 与各环节 `templates/` 的产出物模板。
@@ -173,11 +174,13 @@ npm install   # 无需安装依赖，可省略
 | 分析需求 | `/snail-requirement REQ-20261214-01 订单导出` | `requirement-analysis` |
 | 设计技术方案 | `/snail-design REQ-20261214-01 订单导出` | `technical-design` |
 | 设计需求原型 | `/snail-prototype REQ-20261214-01 订单导出` | `prototype-design` |
-| 实现代码 | `/snail-develop <03 方案路径或简单需求>` | `development` |
-| 设计 / 执行测试 | `/snail-test REQ-20261214-01 订单导出` | `testing` |
-| 交付 | `/snail-deliver REQ-20261214-01 订单导出` | `delivery` |
-| 独立审核 | `/snail-review <被审对象>`（**新会话**） | `gate-review`（**新会话**） |
+| 实现代码 | `/snail-develop REQ-20261214-01`（自动定位 03 方案；也支持 03 路径或简单需求） | `development` |
+| 设计 / 执行测试 | `/snail-test REQ-20261214-01` | `testing` |
+| 交付 | `/snail-deliver REQ-20261214-01` | `delivery` |
+| 独立审核 | `/snail-review <审核类型> <需求编号>`（如 `/snail-review 技术方案 REQ-20261214-01`；**新会话**） | `gate-review`（**新会话**） |
 
+> **命令 + 需求编号直达定位**：03 技术方案、04 需求原型、05 代码开发、06 测试、07 交付、08 审核均支持命令 + 需求编号（及审核类型）直接驱动，按固定路径规则 `docs/snail-vibecoding/<需求目录编号>/<链路目录>/<需求ID>-*.md`（04 为 `<需求ID>-*/`、08 审核记录 `<需求ID>-<审核类型>-第N轮.md`）直接定位文档，**不递归遍历 `docs/`、不全文搜索需求编号、不先读索引找路径**；子需求目录取父需求编号目录、ID / 文件名保留 `-01/-02`，`<需求名称>` 自动继承命中的上游文档文件名；命中 0 个停止并输出期望路径，命中多个列出候选请人选择。
+>
 > 08 审核必须在独立新会话执行；各链路也可以在流水线模式下自动派发独立阶段 / 评审 Agent。
 
 ## 仓库结构
@@ -185,7 +188,7 @@ npm install   # 无需安装依赖，可省略
 ```text
 .
 ├── core/                        # 工具无关的唯一事实源
-│   ├── rules/                   # 五条红线、并行子 Agent 约定
+│   ├── rules/                   # 五条红线、决策边界、并行子 Agent 约定
 │   ├── chains/                  # 01~08 八条链路定义、清单与模板
 │   ├── pipelines/               # 完整研发串行流水线协议、清单与任务卡模板
 │   ├── skills/                  # 10 个技能定义 + 10 个命令模板
@@ -255,7 +258,7 @@ npm test                   # 运行自动化验收测试
 - 验收：[集成与插件生效验收指南](docs/01-集成与插件生效验收.md)
 - 适配器：[adapters/README.md](adapters/README.md)
 - 链路定义：[项目熟悉](core/chains/01-onboarding/README.md) · [需求分析](core/chains/02-requirement-analysis/README.md) · [技术方案](core/chains/03-technical-design/README.md) · [需求原型](core/chains/04-prototype-design/README.md) · [代码开发](core/chains/05-development/README.md) · [测试](core/chains/06-testing/README.md) · [交付](core/chains/07-delivery/README.md) · [审核](core/chains/08-review/README.md)
-- 规则：[五条红线](core/rules/red-lines.md) · [并行子 Agent 约定](core/rules/parallel-agents.md) · [AGENTS.md](AGENTS.md)
+- 规则：[五条红线](core/rules/red-lines.md) · [决策边界与审核留痕](core/rules/decision-boundary.md) · [并行子 Agent 约定](core/rules/parallel-agents.md) · [AGENTS.md](AGENTS.md)
 - 技能与模板：[core/skills/README.md](core/skills/README.md) · [core/templates/README.md](core/templates/README.md)
 
 ## 贡献指南
@@ -274,7 +277,7 @@ npm test                   # 运行自动化验收测试
 
 ## 当前状态与限制
 
-- **当前版本**：`1.0.1`（2026-12-18 修复 GitHub Actions Verify 跨平台构建换行不一致问题）；01~08 八条链路、完整研发串行流水线（`pipeline` / `/snail-pipeline`）、10 个技能与 10 个命令模板均已定版可用。
+- **当前版本**：`1.1.0`（2026-12-18 决策边界与审核留痕规则：R / D / H 分类、各链路自检不留痕、唯一正式审核留痕为 08 审核链路《审核记录》；并保留命令 + 需求编号直达定位与父子需求共用父需求编号目录规则）；01~08 八条链路、完整研发串行流水线（`pipeline` / `/snail-pipeline`）、10 个技能与 10 个命令模板均已定版可用。
 - **适配状态**：ZCode、Deepseek Harness、Qoder CN、Codex 桌面端适配器已实现并通过结构与产物校验；全部插件安装方式已于 2026-12-18 由用户验证通过；真实桌面端加载与行为需按验收指南人工确认。
 - **能力边界**：Qoder CN 桌面端仅提供 L2 半自动 / L3 人工任务卡；ZCode / Deepseek Harness / Codex 的 L1 自动编排以当前宿主实际暴露的工具为准，不可用时必须如实降级。
 - **安全边界**：测试环境、账号权限与生产发布凭据须由人授权或提供，不得写入文档 / 交接卡 / 仓库 / 日志 / 截图；宿主权限审批无法绕过。
