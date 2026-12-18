@@ -21,7 +21,7 @@
  *   └── README.md                     <- 安装与使用说明（生成）
  *   README.md                         <- 产物根说明（生成）
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -75,18 +75,10 @@ export async function build({ coreDir, outDir, log }) {
   );
 
   // 3. 插件入口、图标与插件管理展示文案（locale）
-  writeFileSync(join(pluginDir, 'index.js'), readFileSync(join(templatesRoot, 'index.js'), 'utf8'), 'utf8');
-  writeFileSync(join(pluginDir, 'icon.svg'), readFileSync(join(templatesRoot, 'icon.svg'), 'utf8'), 'utf8');
-  writeFileSync(
-    join(localeDir, 'en.json'),
-    readFileSync(join(templatesRoot, 'locale-en.json'), 'utf8'),
-    'utf8',
-  );
-  writeFileSync(
-    join(localeDir, 'zh.json'),
-    readFileSync(join(templatesRoot, 'locale-zh.json'), 'utf8'),
-    'utf8',
-  );
+  writeFileSync(join(pluginDir, 'index.js'), readText(join(templatesRoot, 'index.js')), 'utf8');
+  writeFileSync(join(pluginDir, 'icon.svg'), readText(join(templatesRoot, 'icon.svg')), 'utf8');
+  writeFileSync(join(localeDir, 'en.json'), readText(join(templatesRoot, 'locale-en.json')), 'utf8');
+  writeFileSync(join(localeDir, 'zh.json'), readText(join(templatesRoot, 'locale-zh.json')), 'utf8');
 
   // 4. 技能：插件内置 skills/<name>/SKILL.md + references/，由 index.js 注册为技能提供者；pipeline 附带 DSH 宿主能力映射
   writeSkills({

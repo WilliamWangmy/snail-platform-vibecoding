@@ -4,7 +4,14 @@
  * 所有适配器都从 core/（唯一事实源）读取规则、链路、清单、模板，以及 core/skills/ 下的
  * 技能定义与命令模板；本模块只负责读取校验并渲染为目标工具格式，避免多工具副本漂移。
  */
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -231,12 +238,16 @@ function loadCommands(coreDir = defaultCoreDir) {
   return commands;
 }
 
-/** 读取 UTF-8 文本。 */
+/**
+ * 读取 UTF-8 文本并统一换行为 LF。
+ * 生成产物必须与平台无关（Windows / Linux 检出换行不同），否则 Qoder ZIP 等二进制产物会因
+ * 工作区 CRLF 与 LF 差异出现内容不一致，导致 CI 校验失败。
+ */
 export function readText(path) {
   if (!existsSync(path)) {
     throw new Error(`缺少文件：${path}`);
   }
-  return readFileSync(path, 'utf8');
+  return readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
 }
 
 /** 渲染 {{KEY}} 占位符，缺值立即报错。 */
@@ -249,12 +260,23 @@ function render(template, values) {
   });
 }
 
-/** 复制必需的核心内容，缺失立即报错。 */
+/**
+ * 复制必需的核心内容（文件或目录），缺失立即报错。
+ * 核心内容均为 UTF-8 文本，复制时统一转为 LF，保证跨平台产物逐字节可复现。
+ */
 function copyRequired(source, target) {
   if (!existsSync(source)) {
     throw new Error(`缺少核心内容：${source}`);
   }
-  cpSync(source, target, { recursive: true });
+  if (statSync(source).isDirectory()) {
+    mkdirSync(target, { recursive: true });
+    for (const entry of readdirSync(source, { withFileTypes: true })) {
+      copyRequired(join(source, entry.name), join(target, entry.name));
+    }
+    return;
+  }
+  mkdirSync(dirname(target), { recursive: true });
+  writeFileSync(target, readText(source), 'utf8');
 }
 
 /** 读取仓库 package.json 版本号（各工具产物共用）。 */
