@@ -372,3 +372,48 @@ test('05 链路与门禁清单包含改动范围与注释边界规则', () => {
     assert.ok(checklist.includes(keyword), `05 门禁清单缺少改动边界规则：${keyword}`);
   }
 });
+
+test('05 链路与门禁清单包含 Demo（项目 / 链接）布局与 UI 样式输入规则', () => {
+  const readme = readNormalized(readmePath);
+  const checklist = readNormalized(checklistPath);
+  for (const keyword of [
+    'Demo 输入（可选，仅布局与 UI 样式）',
+    'Demo 项目',
+    'Demo 链接',
+    '前端页面布局与 UI 样式',
+    '以 Demo 为准',
+    '仅限布局与 UI 样式',
+    '业务逻辑',
+    '功能流程',
+    '接口与数据模型',
+    '权限 / 安全',
+    '不得照搬 Demo',
+    'mock / 假数据',
+    '示例文案',
+    '无关代码或依赖',
+    '无法访问',
+    '不得凭想象或描述编造',
+    '按 H 类关键决策',
+    '不修改 Demo 工程',
+    '逐页核对布局与 UI 样式',
+    'Demo 对齐情况',
+    'Demo 布局与 UI 样式落地（提供 Demo 时，强制）',
+    'S3 逐页核对',
+  ]) {
+    assert.ok(readme.includes(keyword), `05 链路文档缺少 Demo 输入规则：${keyword}`);
+  }
+  for (const keyword of [
+    'Demo 布局与 UI 样式（提供 Demo 时，强制）',
+    'Demo 项目',
+    'Demo 链接',
+    '仅限布局与 UI 样式',
+    '模式',
+    '不照搬 Demo 业务逻辑 / mock 数据',
+    '无法访问',
+    '逐页核对',
+    'Demo 对齐情况',
+    '05 阻塞项',
+  ]) {
+    assert.ok(checklist.includes(keyword), `05 门禁清单缺少 Demo 输入规则：${keyword}`);
+  }
+});

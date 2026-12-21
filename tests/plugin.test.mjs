@@ -479,6 +479,18 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '未完成',
         '不更新',
         '08 代码开发审核',
+        'Demo 输入（可选，仅布局与 UI 样式）',
+        'Demo 项目',
+        'Demo 链接',
+        '仅限布局与 UI 样式',
+        '不得照搬 Demo',
+        'mock 数据',
+        '无法访问',
+        '不得凭描述编造',
+        '不修改 Demo 工程',
+        '逐页核对布局与 UI 样式',
+        'Demo 对齐情况',
+        'Demo 布局与 UI 样式落地（提供 Demo 时，强制）',
       ]) {
         assert.ok(skill.includes(keyword), `development 技能缺少要求：${keyword}`);
       }
@@ -815,6 +827,16 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '本次代码开发是否完成',
         '弹出确认',
         '未完成',
+        'Demo 输入（可选，仅布局与 UI 样式）',
+        'Demo 项目',
+        'Demo 链接',
+        '仅限布局与 UI 样式',
+        '不得照搬 Demo',
+        '无法访问',
+        '不得凭描述编造',
+        '不修改 Demo 工程',
+        '逐页核对布局与 UI 样式',
+        'Demo 对齐情况',
       ]) {
         assert.ok(command.includes(keyword), `snail-develop 命令缺少要求：${keyword}`);
       }
