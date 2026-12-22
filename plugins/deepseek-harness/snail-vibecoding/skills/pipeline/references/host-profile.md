@@ -16,7 +16,7 @@
 | 返工回原阶段 Agent | `send_message` 向原阶段 Agent 发送审核记录 / 返工要求（本地子 Agent 有持久 Session，可冷恢复）；`list_agents` 查看；`wait_agent` 等待 | 外部 one-shot 子 Agent（如 `subagent_oar` 调用 Codex / Claude）**不接受后续消息**，不能用于需续聊的阶段 / 评审 |
 | 向人提问并回传 | 总控使用 `ask_user_question`（选项含建议、支持自定义输入）；子 Agent 需要决策时返回 `WAITING_HUMAN` 由总控代问 | 用户跳过 / 空选择不等于许可，不得据此推进；提问为阻塞式优先，避免 timed 导致门禁自动继续 |
 | 等待结果 / 控制 | `wait_agent`、`interrupt_agent`、`list_agents` | 按结构化返回解析；超时 / 中断按 `BLOCKED` 或请人处理 |
-| 阶段内并行只读任务 | 可使用 `subagent` 并行独立只读任务，或由 `workflow` 编排脚本执行受控并行；主 Agent 汇总复核 | 子 Agent 树受 `maxDepth` 限制；共享文件写入 / 门禁 / 人工确认保持串行 |
+| 阶段内并行只读任务 | 总控可使用 `subagent` 并行独立只读任务，或由 `workflow` 编排脚本执行受控并行，汇总为「并行只读任务结果」（注明来源 / 范围 / 证据 / 拆分说明）随阶段任务卡传入（总控不写阶段产出物）；阶段 Agent 在宿主支持且所属链路允许时也可并行阶段内独立只读子任务，所属链路明确允许且文件所有权明确时可按互不重叠文件 / 模块并行；主 Agent 汇总复核并对结果负责 | 子 Agent 树受 `maxDepth` 与并发上限限制；共享文件 / 共享契约 / 编号统计 / 门禁 / 人工确认保持串行；宿主不支持 / 嵌套受限 / 调用失败时按拆分顺序串行并如实说明，不得虚构并行 |
 | 技能与插件 | DSH 插件通过 `ctx.skills.registerProvider` 注册本插件技能；总控 / 子 Agent 使用技能或直接读取规则文件 | 技能触发依赖宿主模型；可在任务卡中指定必读文件路径兜底 |
 
 ## 配置与安全注意事项
@@ -29,7 +29,7 @@
 ## 标准调用序列（L1）
 
 1. **S0**：读取协议 / 清单 / 本文件 / 交接卡；确认 `subagent`、`send_message`、`ask_user_question`、`wait_agent` 可用；初始化或恢复交接卡；
-2. **派发阶段 Agent**：按 `references/templates/阶段任务卡.md` 组装 prompt，调用 `subagent`（使用 spawn / 全新独立上下文，**不要用 fork 继承父对话**）；记录返回的子 Agent 名称 / 会话 ID；
+2. **派发阶段 Agent**：按 `references/templates/阶段任务卡.md` 组装 prompt，调用 `subagent`（使用 spawn / 全新独立上下文，**不要用 fork 继承父对话**）；如有阶段内独立只读调研需求且阶段 Agent 无法嵌套 / 不便并行，总控可先用 `subagent` 或 `workflow` 并行只读收集，汇总为「并行只读任务结果」随任务卡传入（阶段 Agent 回源核对后使用）；记录返回的子 Agent 名称 / 会话 ID；
 3. **等待并解析**：调用 `wait_agent` 等待完成消息；按 `STAGE_DONE` / `WAITING_HUMAN` / `BLOCKED` 解析；
    - `WAITING_HUMAN` → 总控调用 `ask_user_question`（2~4 选项 + 建议 + 允许直接输入），将答复用 `send_message` 发回同一子 Agent；用户跳过 / 空选择不等于许可，保持暂停；
    - `STAGE_DONE` → 校验 changedPaths 与写入边界；
@@ -40,4 +40,4 @@
    - 通过 / 通过（带条件）→ 进入人工阶段验收；
 6. **人工阶段验收（H 类关键决策与最终确认）**：按 `references/templates/人工门禁提问卡.md` 调用 `ask_user_question` 请人确认；将答复用 `send_message` 回传阶段子 Agent 写入文档第 12.1 / 12.2 节与状态 / 索引；驳回则回原 Agent 返工并重新评审；
 7. **06 / 07**：按提问卡询问测试模式 / 授权 / 测试通过、07 两段确认 / 生产操作 / 最终确认；均通过 `ask_user_question` 获取，不得合并或代答；
-8. **收尾**：总控更新交接卡（含 05 摘要）并核对一致性；不得用外部 one-shot `subagent_oar`（Codex / Claude）作为需续聊的阶段或评审 Agent；阶段内并行只读任务可用 `subagent` / `workflow`，主 Agent 汇总复核，门禁与人工确认保持串行。
+8. **收尾**：总控更新交接卡（含 05 摘要）并核对一致性；不得用外部 one-shot `subagent_oar`（Codex / Claude）作为需续聊的阶段或评审 Agent；阶段内并行只读任务可用 `subagent` / `workflow`，总控或主 Agent 汇总复核并在 `STAGE_DONE` / `REVIEW_DONE` 的 `parallel` 字段或摘要说明拆分 / 合并 / 降级结果，有并行时总控核对并记入交接卡（需要时），门禁与人工确认保持串行。

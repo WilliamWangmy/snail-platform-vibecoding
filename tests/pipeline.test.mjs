@@ -275,3 +275,104 @@ test('平台文档与入口包含完整流水线说明', () => {
   assert.ok(skillsReadme.includes('pipeline'), 'core/skills/README.md 未登记 pipeline 技能');
   assert.ok(skillsReadme.includes('snail-pipeline'), 'core/skills/README.md 未登记 snail-pipeline 命令');
 });
+
+test('流水线阶段内并行执行管控齐备', () => {
+  const protocol = read(join(pipelineDir, 'full-rd.md'));
+  for (const keyword of [
+    '### 3.3 阶段内并行执行管控',
+    '阶段与阶段之间、阶段与评审之间、评审轮次之间严格串行',
+    '阶段内独立只读并行',
+    '互不重叠文件 / 模块并行写入',
+    '总控侧只读并行',
+    '并行只读任务结果',
+    '主 Agent 负责合并复核',
+    '事实抽查',
+    '不得虚构并行',
+    'parallel: 有阶段内并行时说明拆分 / 合并复核 / 降级结果',
+    '阶段内并行执行（流水线模式）',
+  ]) {
+    assert.ok(protocol.includes(keyword), `流水线协议缺少阶段内并行规则：${keyword}`);
+  }
+
+  const checklist = read(join(pipelineDir, 'checklist.md'));
+  for (const keyword of [
+    '并行执行管控',
+    '阶段与阶段 / 阶段与评审 / 评审轮次之间严格串行',
+    '并行只读任务结果',
+    '`parallel` 字段',
+    '不得虚构并行',
+  ]) {
+    assert.ok(checklist.includes(keyword), `流水线门禁清单缺少并行规则：${keyword}`);
+  }
+
+  const stageCard = read(join(pipelineDir, 'templates', '阶段任务卡.md'));
+  for (const keyword of [
+    '总控侧并行只读任务结果（如有）',
+    '阶段内并行执行（按需）',
+    '不得并发写同一文件 / 共享契约',
+    '合并复核',
+    'parallel: <有阶段内并行时说明拆分 / 合并复核 / 降级结果',
+    '不得虚构并行',
+  ]) {
+    assert.ok(stageCard.includes(keyword), `阶段任务卡缺少并行规则：${keyword}`);
+  }
+
+  const reviewCard = read(join(pipelineDir, 'templates', '评审任务卡.md'));
+  for (const keyword of [
+    '阶段内并行只读核查（按需）',
+    '不得并行运行阶段 Agent',
+    'parallel: <有并行只读核查时说明拆分 / 合并复核 / 降级结果',
+    '不得虚构并行',
+  ]) {
+    assert.ok(reviewCard.includes(keyword), `评审任务卡缺少并行规则：${keyword}`);
+  }
+
+  const reworkCard = read(join(pipelineDir, 'templates', '返工任务卡.md'));
+  for (const keyword of [
+    '返工阶段如需并行',
+    'parallel: <有并行时说明拆分 / 合并复核 / 降级结果',
+  ]) {
+    assert.ok(reworkCard.includes(keyword), `返工任务卡缺少并行规则：${keyword}`);
+  }
+
+  const skill = read(join(root, 'core', 'skills', 'pipeline', 'skill.md'));
+  for (const keyword of [
+    '第 3.3 节',
+    '阶段内并行执行管控',
+    '并行只读任务结果',
+    '互不重叠文件',
+    '合并复核',
+    'parallel',
+    '不得虚构并行',
+  ]) {
+    assert.ok(skill.includes(keyword), `pipeline 技能缺少并行规则：${keyword}`);
+  }
+
+  const command = read(join(root, 'core', 'skills', 'commands', 'snail-pipeline.md'));
+  for (const keyword of [
+    '并行执行管控（阶段内并行）',
+    '并行只读任务结果',
+    'parallel',
+    '不得虚构并行',
+  ]) {
+    assert.ok(command.includes(keyword), `snail-pipeline 命令缺少并行规则：${keyword}`);
+  }
+
+  const hostProfiles = {
+    zcode: ['阶段内并行只读任务', '并行只读任务结果', 'parallel', '不得虚构并行'],
+    'deepseek-harness': ['阶段内并行只读任务', '并行只读任务结果', 'parallel', '不得虚构并行'],
+    codex: ['阶段内并行只读任务', '并行只读任务结果', 'parallel', '不得虚构并行'],
+    qoder: ['阶段内并行只读任务', '并行只读任务结果', 'parallel', '不得虚构并行'],
+  };
+  for (const [tool, keywords] of Object.entries(hostProfiles)) {
+    const content = read(join(root, 'adapters', tool, 'templates', 'host-profile.md'));
+    for (const keyword of keywords) {
+      assert.ok(content.includes(keyword), `${tool} host-profile 缺少并行能力映射：${keyword}`);
+    }
+  }
+
+  const design = read(join(root, 'docs', '05-完整研发串行链路设计.md'));
+  for (const keyword of ['阶段内并行执行管控', '并行只读任务结果', 'parallel', '不得虚构并行']) {
+    assert.ok(design.includes(keyword), `流水线设计文档缺少并行规则：${keyword}`);
+  }
+});

@@ -16,7 +16,7 @@
 | 返工回原阶段 Agent | `send_input` 向原 Agent ID 发送审核记录 / 返工要求；必要时 `resume_agent` 恢复已关闭 Agent；`wait` 等待结果；`close_agent` 关闭 | 若 Agent 不可恢复，按文件新建 Agent 等价返工并说明；默认嵌套深度 1、并发线程有上限 |
 | 向人提问并回传 | 根线程（总控）使用 `request_user_input`（问题 + 2~3 选项，推荐项在前）；子 Agent 在最终结果中返回问题，由总控提问、再用 `send_input` 回传 | `request_user_input` 通常仅根线程可用，子 Agent 不得直接调用；不把跳过 / 超时视为许可 |
 | 等待结果 / 控制 | `wait`（等待多个 Agent 达到最终状态）、`close_agent` | 按结构化返回解析；超时按 `BLOCKED` 或请人处理 |
-| 阶段内并行只读任务 | 由总控 `spawn_agent` 并行多个独立只读任务，汇总后传给阶段 Agent；不建议并行写同一文件 | 子 Agent 嵌套受 `max_depth` 限制（默认 1）；共享写入、门禁、人工确认保持串行 |
+| 阶段内并行只读任务 | 由总控 `spawn_agent` 并行多个独立只读任务，汇总为「并行只读任务结果」（注明来源 / 范围 / 证据 / 拆分说明）随阶段任务卡传入，由阶段 Agent 回源核对后使用（总控不写阶段产出物）；所属链路明确允许且文件所有权明确时可按互不重叠文件 / 模块并行；不建议并行写同一文件 | 子 Agent 嵌套受 `max_depth` 限制（默认 1），通常阶段 Agent 不能再派生并行，需嵌套时由总控拆分只读任务或按拆分顺序串行；共享文件 / 共享契约 / 编号统计 / 门禁 / 人工确认保持串行；宿主不支持 / 调用失败时如实串行，不得虚构并行 |
 | 技能 / 角色定义 | 使用插件技能 + prompt 注入角色；可选由用户自行在 Codex 自定义 agent 配置中定义角色（不作为插件依赖） | 技能 / prompt 必须显式要求子 Agent 与独立评审 |
 
 ## 配置与安全注意事项
@@ -29,7 +29,7 @@
 ## 标准调用序列（L1，需目标桌面版本确认工具存在）
 
 1. **S0**：读取协议 / 清单 / 本文件 / 交接卡；确认当前会话实际暴露 `spawn_agent`、`send_input`、`resume_agent`、`wait`、`close_agent` 与根线程 `request_user_input`（若你的版本使用 `collaboration` 命名空间或 `spawn_agents_on_csv` 等不同名称，以实际工具为准并记录；不可用则直接降级 L3 任务卡，不假装自动）；
-2. **派发阶段 Agent**：按 `references/templates/阶段任务卡.md` 组装 prompt，调用 `spawn_agent`（prompt 内显式写明“你是阶段 Agent… 按返回协议输出”）；记录返回的 agent id；
+2. **派发阶段 Agent**：按 `references/templates/阶段任务卡.md` 组装 prompt，调用 `spawn_agent`（prompt 内显式写明“你是阶段 Agent… 按返回协议输出”）；如有阶段内独立只读调研需求，总控可在派发前用 `spawn_agent` 并行多个只读任务，汇总为「并行只读任务结果」随任务卡传入（阶段 Agent 回源核对后使用）；记录返回的 agent id；
 3. **等待并解析**：调用 `wait` 等待该 agent 达到最终状态；解析 `STAGE_DONE` / `WAITING_HUMAN` / `BLOCKED`；
    - `WAITING_HUMAN` → 根线程调用 `request_user_input`（问题 + 2~3 选项，推荐项在前）；把答复用 `send_input` 发回原 agent（必要时 `resume_agent` 恢复已关闭 agent）；不把跳过 / 超时视为许可；
    - `STAGE_DONE` → 校验 changedPaths 与写入边界；
@@ -40,6 +40,6 @@
    - 通过 / 通过（带条件）→ 进入人工阶段验收；
 6. **人工阶段验收（H 类关键决策与最终确认）**：按 `references/templates/人工门禁提问卡.md` 用根线程 `request_user_input` 请人确认；答复用 `send_input` 回传阶段 agent 写入文档第 12.1 / 12.2 节与状态 / 索引；驳回则回原 agent 返工并重新评审；
 7. **06 / 07**：按提问卡询问测试模式 / 授权 / 测试通过、07 两段确认 / 生产操作 / 最终确认，均用根线程 `request_user_input`，不得合并或代答；
-8. **收尾**：更新交接卡（含 05 摘要）并核对一致性；不再需要的 agent 调用 `close_agent`；阶段内并行只读任务由根线程 `spawn_agent` 后汇总，不并行写同一文件，门禁与人工确认保持串行。
+8. **收尾**：更新交接卡（含 05 摘要）并核对一致性；不再需要的 agent 调用 `close_agent`；阶段内并行只读任务由根线程 `spawn_agent` 后汇总，有并行时核对 `STAGE_DONE` / `REVIEW_DONE` 的 `parallel` 字段或摘要中的拆分 / 合并复核 / 降级说明与并行结果来源并记入交接卡（需要时）；不并行写同一文件，门禁与人工确认保持串行。
 
 > 版本差异提醒：Codex 桌面端部分版本曾出现协作工具未暴露的回归；若当前版本调用失败，按 L3 任务卡模式执行并把实际降级情况告知使用者，不得虚构子 Agent / 独立评审结果。
