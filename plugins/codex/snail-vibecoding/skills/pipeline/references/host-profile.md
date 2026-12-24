@@ -28,7 +28,7 @@
 
 ## 标准调用序列（L1，需目标桌面版本确认工具存在）
 
-1. **S0**：读取协议 / 清单 / 本文件 / 交接卡；确认当前会话实际暴露 `spawn_agent`、`send_input`、`resume_agent`、`wait`、`close_agent` 与根线程 `request_user_input`（若你的版本使用 `collaboration` 命名空间或 `spawn_agents_on_csv` 等不同名称，以实际工具为准并记录；不可用则直接降级 L3 任务卡，不假装自动）；**判定并请人确认流水线档位（轻量链 / 标准链 / 完整链及配置）并记录交接卡**（轻量链须填写并经人确认**轻量需求确认单**；识别并记录**高风险变更**，轻量链不得承接）；支持 `change <需求编号> <变更描述>` 变更需求模式；维护**关键上下文索引**与可选 01 熟悉文档线索；
+1. **S0**：读取协议 / 清单 / 本文件 / 交接卡；确认当前会话实际暴露 `spawn_agent`、`send_input`、`resume_agent`、`wait`、`close_agent` 与根线程 `request_user_input`（若你的版本使用 `collaboration` 命名空间或 `spawn_agents_on_csv` 等不同名称，以实际工具为准并记录；不可用则直接降级 L3 任务卡，不假装自动）；**判定并请人确认流水线档位（轻量链 / 标准链 / 完整链及配置）与高风险初判并记录交接卡**（轻量链须填写并经人确认**轻量需求确认单**；**AI 初判并请人确认高风险变更**，命中项 / 依据 / 发现阶段记录交接卡 §0.2，存疑按高风险处理，降级 / 取消须人确认；轻量链不得承接）；支持 `change <需求编号> <变更描述>` 变更需求模式；维护**关键上下文索引**与可选 01 熟悉文档线索；
 2. **派发阶段 Agent**：按 `references/templates/阶段任务卡.md` 组装 prompt，调用 `spawn_agent`（prompt 内显式写明“你是阶段 Agent… 按返回协议输出”）；如有阶段内独立只读调研需求，总控可在派发前用 `spawn_agent` 并行多个只读任务，汇总为「并行只读任务结果」随任务卡传入（阶段 Agent 回源核对后使用）；记录返回的 agent id；
 3. **等待并解析**：调用 `wait` 等待该 agent 达到最终状态；解析 `STAGE_DONE` / `WAITING_HUMAN` / `BLOCKED`；
    - `WAITING_HUMAN` → 子 Agent 已按 `questions[]` 批量返回；根线程一轮内调用 `request_user_input` 收齐全部答复（问题 + 2~3 选项，推荐项在前）；把答复用 `send_input` 一次发回原 agent（必要时 `resume_agent` 恢复已关闭 agent）；不把跳过 / 超时视为许可；不得逐题唤醒；

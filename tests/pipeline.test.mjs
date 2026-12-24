@@ -785,3 +785,104 @@ test('v1.4.3 / v1.4.4 语义一致性回归（05 / 06 证据判定、审核覆�
     assert.ok(content.includes('审核覆盖摘要'), `08-review/${file} 缺少审核覆盖摘要要求`);
   }
 });
+
+test('v1.4.5 高风险变更 AI 初判 + 人确认硬约束（协议 / 模板 / 链路 / 技能与适配器一致）', () => {
+  const protocol = read(join(pipelineDir, 'full-rd.md'));
+  for (const keyword of [
+    '判定职责（AI 初判 + 人确认，硬约束）',
+    '判定存疑时一律按高风险处理并请人确认',
+    '人确认风险等级与档位',
+    '交接卡 §0.2',
+    '人未明确确认前不得进入后续阶段或按普通变更放行',
+    '降级 / 取消必须人确认',
+    'highRisk:',
+    '缺少人确认记录或未执行强化门禁的判阻断不通过',
+  ]) {
+    assert.ok(protocol.includes(keyword), `流水线协议缺少 v1.4.5 高风险规则：${keyword}`);
+  }
+
+  const decision = read(join(root, 'core', 'rules', 'decision-boundary.md'));
+  for (const keyword of ['高风险变更的等级确认、降级 / 取消', '高风险变更判定与确认（全链路）', '判定存疑一律按高风险处理并请人确认']) {
+    assert.ok(decision.includes(keyword), `决策边界缺少 v1.4.5 高风险规则：${keyword}`);
+  }
+
+  const checklist = read(join(pipelineDir, 'checklist.md'));
+  for (const keyword of ['AI 初判 + 人确认硬约束', '交接卡 §0.2', '人未明确确认前未推进', '高风险标记降级 / 取消已经人确认']) {
+    assert.ok(checklist.includes(keyword), `流水线清单缺少 v1.4.5 高风险规则：${keyword}`);
+  }
+
+  const handoff = read(join(pipelineDir, 'templates', '交接卡.md'));
+  for (const keyword of ['## 0.2 高风险变更确认记录', 'AI 初判', '人确认', '档位与强化范围', '降级 / 取消记录']) {
+    assert.ok(handoff.includes(keyword), `交接卡模板缺少 v1.4.5 高风险规则：${keyword}`);
+  }
+
+  const gateCard = read(join(pipelineDir, 'templates', '人工门禁提问卡.md'));
+  for (const keyword of ['高风险变更初判（AI 按清单）', '高风险变更发现确认', '确认降级 / 取消高风险标记', '交接卡 §0.2']) {
+    assert.ok(gateCard.includes(keyword), `人工门禁提问卡缺少 v1.4.5 高风险规则：${keyword}`);
+  }
+
+  const stageCard = read(join(pipelineDir, 'templates', '阶段任务卡.md'));
+  for (const keyword of ['高风险变更强化（命中即适用，AI 初判 + 人确认）', '人未明确确认前不得继续', 'highRisk:']) {
+    assert.ok(stageCard.includes(keyword), `阶段任务卡缺少 v1.4.5 高风险规则：${keyword}`);
+  }
+
+  const reviewCard = read(join(pipelineDir, 'templates', '评审任务卡.md'));
+  for (const keyword of ['交接卡 §0.2', '缺少人确认记录', 'highRisk:', '判阻断不通过']) {
+    assert.ok(reviewCard.includes(keyword), `评审任务卡缺少 v1.4.5 高风险规则：${keyword}`);
+  }
+
+  const chainDocs = [
+    ['core/chains/02-requirement-analysis/README.md', 'AI 初判 + 人确认'],
+    ['core/chains/02-requirement-analysis/checklist.md', 'AI 初判并标记'],
+    ['core/chains/03-technical-design/README.md', 'AI 初判 + 人确认'],
+    ['core/chains/03-technical-design/checklist.md', 'AI 初判并标记'],
+    ['core/chains/04-prototype-design/README.md', 'AI 初判 + 人确认'],
+    ['core/chains/04-prototype-design/checklist.md', '高风险变更由 AI 初判并标记'],
+    ['core/chains/05-development/README.md', 'AI 初判 + 人确认'],
+    ['core/chains/05-development/checklist.md', 'AI 初判 + 人确认'],
+    ['core/chains/06-testing/README.md', 'AI 初判 + 人确认'],
+    ['core/chains/06-testing/checklist.md', 'AI 初判 + 人确认'],
+    ['core/chains/07-delivery/README.md', 'AI 初判 + 人确认'],
+    ['core/chains/07-delivery/checklist.md', 'AI 按清单初判并标记高风险变更'],
+    ['core/chains/08-review/README.md', '缺少人确认记录'],
+    ['core/chains/08-review/checklist.md', '缺少人确认记录'],
+    ['core/chains/08-review/checklist-code-development.md', '缺少人确认记录'],
+  ];
+  for (const [file, keyword] of chainDocs) {
+    assert.ok(read(join(root, file)).includes(keyword), `${file} 缺少 v1.4.5 高风险规则：${keyword}`);
+  }
+
+  const skillChecks = [
+    ['core/skills/pipeline/skill.md', ['交接卡 §0.2', '人未明确确认前不得推进', '降级 / 取消标记须人确认']],
+    ['core/skills/commands/snail-pipeline.md', ['随档位确认一并请人确认风险等级 / 档位 / 强化范围', '交接卡 §0.2', '人未明确确认前不得推进']],
+    ['core/skills/05-development/skill.md', ['AI 初判 + 人确认', 'WAITING_HUMAN', '轻量链不得承接高风险变更']],
+    ['core/skills/06-testing/skill.md', ['AI 初判 + 人确认', 'WAITING_HUMAN', '轻量链不得承接高风险变更']],
+    ['core/skills/08-review/skill.md', ['缺少人确认记录', '判阻断不通过']],
+  ];
+  for (const [file, keywords] of skillChecks) {
+    const content = read(join(root, file));
+    for (const keyword of keywords) {
+      assert.ok(content.includes(keyword), `${file} 缺少 v1.4.5 高风险规则：${keyword}`);
+    }
+  }
+
+  for (const tool of ['zcode', 'deepseek-harness', 'codex', 'qoder']) {
+    const content = read(join(root, 'adapters', tool, 'templates', 'host-profile.md'));
+    for (const keyword of ['AI 初判并请人确认高风险变更', '交接卡 §0.2', '降级 / 取消须人确认']) {
+      assert.ok(content.includes(keyword), `${tool} host-profile 缺少 v1.4.5 高风险规则：${keyword}`);
+    }
+  }
+  const qoderLeader = read(join(root, 'adapters', 'qoder', 'templates', 'qoder-agents', 'pipeline-leader.md'));
+  const qoderReview = read(join(root, 'adapters', 'qoder', 'templates', 'qoder-agents', 'review-08.md'));
+  for (const keyword of ['AI 按清单初判并标记高风险变更', '交接卡 §0.2', '降级 / 取消标记须人确认']) {
+    assert.ok(qoderLeader.includes(keyword), `Qoder 总控模板缺少 v1.4.5 高风险规则：${keyword}`);
+  }
+  for (const keyword of ['交接卡 §0.2', '缺少人确认记录', '判阻断不通过']) {
+    assert.ok(qoderReview.includes(keyword), `Qoder 评审模板缺少 v1.4.5 高风险规则：${keyword}`);
+  }
+
+  const design = read(join(root, 'docs', '00-项目定位与总体设计.md'));
+  const design05 = read(join(root, 'docs', '05-完整研发串行链路设计.md'));
+  assert.ok(design.includes('高风险变更判定与确认机制'), 'docs/00 缺少高风险变更判定与确认机制');
+  assert.ok(design05.includes('高风险变更（AI 初判 + 人确认，硬约束）'), 'docs/05 缺少高风险变更 AI 初判 + 人确认硬约束');
+});
