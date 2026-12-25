@@ -1,9 +1,9 @@
 {
   "name": "snail-platform-vibecoding",
-  "version": "1.4.5",
+  "version": "1.4.8",
   "private": true,
   "type": "module",
-  "description": "人机协同研发平台：工具无关的内容资产与多工具适配（ZCode、Deepseek Harness、Qoder CN、Codex），含完整研发串行流水线",
+  "description": "人机协同研发平台：工具无关的内容资产与多工具适配（ZCode、Deepseek Harness、Qoder CN、Codex）；内置默认链路内评审 + 条件 08 独立评审的完整研发串行流水线，支持小改动轻量链 / change 增量路由、质量左移、高风险 AI 初判 + 人确认与模型分层",
   "engines": {
     "node": ">=18"
   },

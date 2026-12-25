@@ -348,3 +348,103 @@ test('validate.mjs 支持直接传入需求目录路径并支持 --help', () => 
     rmSync(reqDir, { recursive: true, force: true });
   }
 });
+
+test('validate.mjs 修复围栏与标准链轻量确认单误报并校验依据统计', () => {
+  const { projectRoot, reqId, reqDir } = createFixture();
+  try {
+    const techPath = join(reqDir, '03-technical-design', `${reqId}-订单导出.md`);
+    let tech = readFileSync(techPath, 'utf8');
+    tech += '\n```mermaid\nflowchart TD\n  A --> B\n```\n';
+    writeFileSync(techPath, tech, 'utf8');
+
+    mkdirSync(join(reqDir, '00-pipeline'), { recursive: true });
+    writeFileSync(
+      join(reqDir, '00-pipeline', '交接卡.md'),
+      '# ' + reqId + ' · 交接卡\n\n## 0. 基本信息\n\n| 项 | 值 |\n| --- | --- |\n| 流水线配置 | 标准链（S0 确认） |\n\n## 0.1 轻量链需求确认单（仅轻量链填写；非轻量链写「不适用（非轻量链）」）\n\n不适用（非轻量链）\n',
+      'utf8',
+    );
+
+    let payload = JSON.parse(runValidate([projectRoot, reqId, '--json']).stdout);
+    let codes = payload.findings.map((item) => item.code);
+    assert.ok(!codes.includes('FENCE_LANGUAGE_MISSING'), '闭合围栏不应误报缺少语言标注');
+    assert.ok(!codes.includes('HANDOFF_LIGHT_SHEET_MISSING'), '标准链交接卡不应触发轻量确认单提示');
+    assert.ok(codes.includes('EVIDENCE_COUNT_MISSING'), '缺少依据统计应提示');
+
+    let fixed = tech.replace('## 9. 依据清单\n', '## 9. 依据清单\n\n**依据统计**：共 2 条（SRC 1 / DOC 1 / OSS 0 / HUMAN 0）。\n');
+    writeFileSync(techPath, fixed, 'utf8');
+    payload = JSON.parse(runValidate([projectRoot, reqId, '--json']).stdout);
+    codes = payload.findings.map((item) => item.code);
+    assert.ok(!codes.includes('EVIDENCE_COUNT_MISSING'), '补充依据统计后不应再提示缺失');
+    assert.ok(!codes.includes('EVIDENCE_COUNT_MISMATCH'), '依据统计正确时不应提示不一致');
+
+    fixed = fixed.replace('共 2 条（SRC 1 / DOC 1', '共 3 条（SRC 1 / DOC 1');
+    writeFileSync(techPath, fixed, 'utf8');
+    payload = JSON.parse(runValidate([projectRoot, reqId, '--json']).stdout);
+    codes = payload.findings.map((item) => item.code);
+    assert.ok(codes.includes('EVIDENCE_COUNT_MISMATCH'), '依据统计总数不一致应提示');
+  } finally {
+    rmSync(projectRoot, { recursive: true, force: true });
+  }
+});
+
+test('validate.mjs 校验父子共享规则复制、状态 / 版本 / 索引同步与按需求匹配 AC 覆盖', () => {
+  const { projectRoot, reqId, reqDir } = createFixture();
+  try {
+    const parent03 = join(reqDir, '03-technical-design', `${reqId}-订单导出.md`);
+    let parent03Text = readFileSync(parent03, 'utf8');
+    parent03Text = parent03Text
+      .replace('> | 状态 | `已通过` |', '> | 方案版本 | `v2` |\n> | 状态 | `已通过` |')
+      .replace(
+        '## 9. 依据清单',
+        '## 9. 依据清单',
+      );
+    parent03Text = parent03Text.replace(
+      '## 10. 风险、假设与待确认',
+      '### 8.4 功能用例点验证映射\n\n| FR-01/AC-01 | 导出验证 |\n\n## 10. 风险、假设与待确认',
+    );
+    parent03Text = parent03Text.replace(
+      '> | 状态 | `已通过` |\n> | 门禁结论 | 通过 |',
+      '> | 状态 | `已通过` |\n> | 门禁结论 | 通过 |\n>\n> **变更记录**\n>\n> | 版本 | 日期 | 变更内容 | 原因 | 影响 | 确认人 |\n> | --- | --- | --- | --- | --- | --- |\n> | v1 | 2026-12-24 | 初始版本 | 新建 | 无 | AI |',
+    );
+    writeFileSync(parent03, parent03Text, 'utf8');
+
+    const requirementRuleTable =
+      '## 6. 业务规则与数据规则\n\n### 6.1 业务规则\n\n| 规则 ID | 规则 | 适用场景 | 例外 | 确认状态 |\n| --- | --- | --- | --- | --- |\n| R-01 | 共享导出规则 | 全页 | 无 | 人已确认 |\n\n### 6.2 数据规则\n\n| 数据对象 / 字段 | 规则 | 例外 / 说明 |\n| --- | --- | --- |\n| 导出记录 | 按项目过滤并分页 | 无 |\n| 导出文件 | 文件名按规则生成 | 无 |\n\n### 6.3 权限规则\n\n| 角色 | 操作 | 数据范围 | 校验点 |\n| --- | --- | --- | --- |\n| 管理员 | 导出 | 当前项目 | 登录与项目校验 |\n| 普通用户 | 导出 | 当前项目 | 登录与项目校验 |\n\n';
+    const parent02 = `# 订单导出 · 需求分析\n\n> | 状态 | \`已通过\` |\n> | 人最终确认 | \`待确认\` |\n\n## 4. 需求与验收标准\n\n| 编号 | 内容 | 验证点 |\n| --- | --- | --- |\n| \`FR-01/AC-01\` | 正常导出 | 导出可用 |\n\n${requirementRuleTable}## 12. 关键决策确认与最终确认\n\n### 12.1 关键决策确认记录\n\n无。\n\n### 12.2 会话总结与最终确认\n\n| 项 | 值 |\n| --- | --- |\n| 完成确认 | 待确认 |\n`;
+    writeFileSync(join(reqDir, '02-requirement-analysis', `${reqId}-订单导出.md`), parent02, 'utf8');
+
+    const child02 = `# 子需求 · 需求分析\n\n> | 状态 | \`待审核\` |\n\n## 4. 需求与验收标准\n\n| 编号 | 内容 | 验证点 |\n| --- | --- | --- |\n| \`FR-02/AC-01\` | 子需求导出 | 子导出可用 |\n\n${requirementRuleTable}## 12. 关键决策确认与最终确认\n\n### 12.1 关键决策确认记录\n\n无。\n\n### 12.2 会话总结与最终确认\n\n待确认。\n`;
+    writeFileSync(join(reqDir, '02-requirement-analysis', `${reqId}-01-子需求.md`), child02, 'utf8');
+
+    const child03 = `# 子需求 · 技术方案\n\n> | 方案版本 | \`v1\` |\n> | 状态 | \`待审核\` |\n\n### 8.4 功能用例点验证映射\n\n| FR-02/AC-01 | 子导出验证 |\n\n## 12. 关键决策确认与最终确认\n\n### 12.1 关键决策确认记录\n\n无。\n\n### 12.2 会话总结与最终确认\n\n待确认。\n`;
+    writeFileSync(join(reqDir, '03-technical-design', `${reqId}-01-子需求.md`), child03, 'utf8');
+
+    const parent06 = join(reqDir, '06-testing', `${reqId}-订单导出.md`);
+    writeFileSync(parent06, `${readFileSync(parent06, 'utf8')}\n关联 AC：\`FR-01/AC-01\`。\n`, 'utf8');
+    const child06 = `# 子需求 · 测试用例与测试结果\n\n> | 状态 | \`待审核\` |\n\n#### TC-201 子导出\n\n关联 AC：\`FR-02/AC-01\`。\n\n### 12.1 关键决策确认记录\n\n无。\n\n### 12.2 会话总结与最终确认\n\n待确认。\n`;
+    writeFileSync(join(reqDir, '06-testing', `${reqId}-01-子需求.md`), child06, 'utf8');
+
+    writeFileSync(
+      join(reqDir, 'README.md'),
+      `# ${reqId}\n\n| 链路 | 产出物 | 版本 | 状态 |\n| --- | --- | --- | --- |\n| 03 | 03-technical-design/${reqId}-订单导出.md | v1 | 变更中 |\n`,
+      'utf8',
+    );
+
+    const payload = JSON.parse(runValidate([projectRoot, reqId, '--json']).stdout);
+    const codes = new Set(payload.findings.map((item) => item.code));
+    for (const code of [
+      'RULE_SHARED_DUPLICATE',
+      'SHARED_SECTION_COPY',
+      'STATUS_FINAL_CONFIRM_CONFLICT',
+      'VERSION_CHANGE_LOG_MISMATCH',
+      'README_STATUS_MISMATCH',
+      'README_VERSION_MISMATCH',
+    ]) {
+      assert.ok(codes.has(code), `缺少校验项：${code}，实际：${[...codes].join(', ')}`);
+    }
+    assert.ok(!codes.has('AC_03_REF_MISSING'), '父子 AC 均在对应 03 §8.4 覆盖时不应提示缺失');
+    assert.ok(!codes.has('AC_TC_REF_MISSING'), '父子 AC 均在对应 06 文档覆盖时不应提示缺失');
+  } finally {
+    rmSync(projectRoot, { recursive: true, force: true });
+  }
+});

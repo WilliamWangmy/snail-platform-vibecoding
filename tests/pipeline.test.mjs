@@ -886,3 +886,279 @@ test('v1.4.5 高风险变更 AI 初判 + 人确认硬约束（协议 / 模板 / 
   assert.ok(design.includes('高风险变更判定与确认机制'), 'docs/00 缺少高风险变更判定与确认机制');
   assert.ok(design05.includes('高风险变更（AI 初判 + 人确认，硬约束）'), 'docs/05 缺少高风险变更 AI 初判 + 人确认硬约束');
 });
+
+test('v1.4.6 质量左移与第一批优化（02 核实清单 / 03 编码就绪 / 02·04·06 自检同源 / 反模式清单）', () => {
+  const commonDefects = read(join(root, 'core', 'rules', 'common-defects.md'));
+  for (const keyword of [
+    '## 1. 通用反模式（全链路）',
+    '## 2. 02 需求分析反模式',
+    '## 3. 03 技术方案反模式',
+    '## 4. 04 需求原型反模式',
+    '## 5. 05 代码开发反模式',
+    '## 6. 06 测试反模式',
+    '## 7. 07 交付反模式',
+    '## 8. 08 审核反模式',
+    '## 9. 使用方式',
+  ]) {
+    assert.ok(commonDefects.includes(keyword), `common-defects.md 缺少章节：${keyword}`);
+  }
+
+  const reqTemplate = read(join(root, 'core', 'chains', '02-requirement-analysis', 'templates', '需求分析.md'));
+  for (const keyword of ['### 3.5 现状与字段核实清单（强制）', '核实结论', '核实状态', '写前反模式核对', 'common-defects.md']) {
+    assert.ok(reqTemplate.includes(keyword), `02 模板缺少 v1.4.6 质量左移要求：${keyword}`);
+  }
+  const reqChecklist = read(join(root, 'core', 'chains', '02-requirement-analysis', 'checklist.md'));
+  for (const keyword of ['3.5「现状与字段核实清单」', '所有字段 / 表结构 / 数据范围结论', '自检同源', '08-review-general.md', 'common-defects.md']) {
+    assert.ok(reqChecklist.includes(keyword), `02 清单缺少 v1.4.6 要求：${keyword}`);
+  }
+  const reqReadme = read(join(root, 'core', 'chains', '02-requirement-analysis', 'README.md'));
+  for (const keyword of ['3.5「现状与字段核实清单」', '自检同源', '08-review-general.md', 'common-defects.md']) {
+    assert.ok(reqReadme.includes(keyword), `02 README 缺少 v1.4.6 要求：${keyword}`);
+  }
+
+  const techTemplate = read(join(root, 'core', 'chains', '03-technical-design', 'templates', '技术方案.md'));
+  for (const keyword of [
+    '#### 6.3.1 接口字段级契约（强制）',
+    '### 8.5 05 编码就绪矩阵（强制）',
+    '**依据统计**',
+    '05 不得再问',
+    'common-defects.md',
+  ]) {
+    assert.ok(techTemplate.includes(keyword), `03 模板缺少 v1.4.6 质量左移要求：${keyword}`);
+  }
+  const techChecklist = read(join(root, 'core', 'chains', '03-technical-design', 'checklist.md'));
+  for (const keyword of ['6.3.1 接口字段级契约', '8.5「05 编码就绪矩阵」', 'common-defects.md']) {
+    assert.ok(techChecklist.includes(keyword), `03 清单缺少 v1.4.6 要求：${keyword}`);
+  }
+  const techReadme = read(join(root, 'core', 'chains', '03-technical-design', 'README.md'));
+  for (const keyword of ['接口字段级契约（强制）', '8.5「05 编码就绪矩阵」', '9.1 依据统计强制', 'common-defects.md']) {
+    assert.ok(techReadme.includes(keyword), `03 README 缺少 v1.4.6 要求：${keyword}`);
+  }
+
+  for (const [chain, keyword] of [
+    ['04-prototype-design', '08-review-general.md'],
+    ['06-testing', '08-review-general.md'],
+  ]) {
+    const checklist = read(join(root, 'core', 'chains', chain, 'checklist.md'));
+    const readme = read(join(root, 'core', 'chains', chain, 'README.md'));
+    for (const content of [checklist, readme]) {
+      assert.ok(content.includes('自检同源'), `${chain} 缺少自检同源`);
+      assert.ok(content.includes(keyword), `${chain} 缺少 08 通用清单引用：${keyword}`);
+      assert.ok(content.includes('common-defects.md'), `${chain} 缺少反模式清单引用`);
+    }
+  }
+  for (const chain of ['02-requirement-analysis', '03-technical-design', '04-prototype-design', '05-development', '06-testing', '07-delivery', '08-review']) {
+    const checklist = read(join(root, 'core', 'chains', chain, 'checklist.md'));
+    assert.ok(checklist.includes('common-defects.md'), `${chain} checklist 缺少高频缺陷反模式引用`);
+    const skill = read(join(root, 'core', 'skills', chain, 'skill.md'));
+    assert.ok(skill.includes('rules/common-defects.md'), `${chain} 技能缺少 common-defects 引用`);
+  }
+  for (const chain of ['02-requirement-analysis', '04-prototype-design', '06-testing']) {
+    const skill = read(join(root, 'core', 'skills', chain, 'skill.md'));
+    assert.ok(skill.includes('chains/08-review/checklist.md'), `${chain} 技能缺少 08 通用清单引用`);
+    assert.ok(skill.includes('08-review-general.md'), `${chain} 技能缺少自检同源说明`);
+  }
+  const stageCard = read(join(pipelineDir, 'templates', '阶段任务卡.md'));
+  assert.ok(stageCard.includes('common-defects.md'), '阶段任务卡缺少高频缺陷反模式必读项');
+});
+
+test('v1.4.7 第二批流程提速（链路内评审 / 下游 S0 消费者验收 / 条件 08 / 证据索引）', () => {
+  const protocol = read(join(pipelineDir, 'full-rd.md'));
+  for (const keyword of [
+    '### 1.5 链路内评审、下游 S0 消费者验收与条件 08 独立审核',
+    '链路内评审（默认必选，替代常规 08 阶段）',
+    '下游 S0 消费者验收（默认必选）',
+    '条件 08 独立审核（默认不设 08 阶段）',
+    'inChainReview:',
+    'evidenceIndex:',
+    'independentReview:',
+    '未命中触发且未配置 08 时跳过本步',
+    '不得伪造审核记录',
+    '02 → 03 → 05 → 06 → 07',
+    '05 代码开发（轻量需求模式） → 06 测试（轻量模式） → 07 交付（简单需求最小交付集）',
+  ]) {
+    assert.ok(protocol.includes(keyword), `流水线协议缺少 v1.4.7 规则：${keyword}`);
+  }
+
+  const checklist = read(join(pipelineDir, 'checklist.md'));
+  for (const keyword of ['链路内评审与下游 S0 消费者验收', '条件 08 独立审核与证据索引', 'inChainReview', 'independentReview']) {
+    assert.ok(checklist.includes(keyword), `流水线清单缺少 v1.4.7 规则：${keyword}`);
+  }
+
+  const stageCard = read(join(pipelineDir, 'templates', '阶段任务卡.md'));
+  for (const keyword of ['链路内评审（默认必选，替代常规 08 阶段）', 'inChainReview', 'evidenceIndex', 'independentReview', '消费者验收']) {
+    assert.ok(stageCard.includes(keyword), `阶段任务卡缺少 v1.4.7 规则：${keyword}`);
+  }
+  const reviewCard = read(join(pipelineDir, 'templates', '评审任务卡.md'));
+  for (const keyword of ['仅在 §1.5 条件触发', 'evidenceIndex', '未启用 08', '触发独立审核原因']) {
+    assert.ok(reviewCard.includes(keyword), `评审任务卡缺少 v1.4.7 规则：${keyword}`);
+  }
+  const handoff = read(join(pipelineDir, 'templates', '交接卡.md'));
+  for (const keyword of ['08 独立审核配置与触发记录', '链路内评审结论', 'evidenceIndex', '下游 S0 消费者验收', '08 独立审核触发 / 派发记录']) {
+    assert.ok(handoff.includes(keyword), `交接卡模板缺少 v1.4.7 规则：${keyword}`);
+  }
+  const gateCard = read(join(pipelineDir, 'templates', '人工门禁提问卡.md'));
+  for (const keyword of ['08 独立审核配置', '默认不设 08 阶段', '链路内评审结论', '下游 S0 消费者验收']) {
+    assert.ok(gateCard.includes(keyword), `人工门禁提问卡缺少 v1.4.7 规则：${keyword}`);
+  }
+
+  for (const chain of ['02-requirement-analysis', '03-technical-design', '04-prototype-design', '05-development', '06-testing', '07-delivery']) {
+    const readme = read(join(root, 'core', 'chains', chain, 'README.md'));
+    const checklistFile = read(join(root, 'core', 'chains', chain, 'checklist.md'));
+    const skill = read(join(root, 'core', 'skills', chain, 'skill.md'));
+    for (const content of [readme, checklistFile, skill]) {
+      assert.ok(content.includes('链路内评审'), `${chain} 缺少链路内评审规则`);
+    }
+    assert.ok(readme.includes('消费者验收'), `${chain} README 缺少下游 S0 消费者验收`);
+  }
+  const reviewReadme = read(join(root, 'core', 'chains', '08-review', 'README.md'));
+  assert.ok(reviewReadme.includes('默认不设 08 阶段'), '08 跳线缺少默认不设 08 说明');
+  assert.ok(reviewReadme.includes('条件启用'), '08 跳线缺少条件启用说明');
+
+  for (const [file, keyword] of [
+    ['core/chains/02-requirement-analysis/templates/需求分析.md', '链路内评审结论'],
+    ['core/chains/03-technical-design/templates/技术方案.md', '链路内评审结论'],
+    ['core/chains/04-prototype-design/templates/原型说明.md', '链路内评审结论'],
+    ['core/chains/06-testing/templates/测试用例.md', '链路内评审结论'],
+    ['core/chains/07-delivery/templates/交付方案.md', '链路内评审结论'],
+  ]) {
+    assert.ok(read(join(root, file)).includes(keyword), `${file} 缺少 12.2 链路内评审结论字段`);
+  }
+
+  const pipelineSkill = read(join(root, 'core', 'skills', 'pipeline', 'skill.md'));
+  for (const keyword of ['链路内评审', 'inChainReview', 'evidenceIndex', 'independentReview', '默认不设 08']) {
+    assert.ok(pipelineSkill.includes(keyword), `pipeline 技能缺少 v1.4.7 规则：${keyword}`);
+  }
+  const pipelineCommand = read(join(root, 'core', 'skills', 'commands', 'snail-pipeline.md'));
+  for (const keyword of ['链路内评审', 'inChainReview', 'evidenceIndex', 'independentReview', '默认不设 08']) {
+    assert.ok(pipelineCommand.includes(keyword), `snail-pipeline 命令缺少 v1.4.7 规则：${keyword}`);
+  }
+
+  for (const tool of ['zcode', 'deepseek-harness', 'codex', 'qoder']) {
+    const content = read(join(root, 'adapters', tool, 'templates', 'host-profile.md'));
+    for (const keyword of ['08 独立审核配置', 'inChainReview', 'evidenceIndex', '消费者验收', '默认不设 08']) {
+      assert.ok(content.includes(keyword), `${tool} host-profile 缺少 v1.4.7 规则：${keyword}`);
+    }
+  }
+  const qoderLeader = read(join(root, 'adapters', 'qoder', 'templates', 'qoder-agents', 'pipeline-leader.md'));
+  const qoderReview = read(join(root, 'adapters', 'qoder', 'templates', 'qoder-agents', 'review-08.md'));
+  assert.ok(qoderLeader.includes('链路内评审') && qoderLeader.includes('08 独立审核配置'), 'Qoder 总控模板缺少 v1.4.7 规则');
+  assert.ok(qoderReview.includes('默认不设 08') && qoderReview.includes('evidenceIndex'), 'Qoder 评审模板缺少 v1.4.7 规则');
+
+  const decision = read(join(root, 'core', 'rules', 'decision-boundary.md'));
+  assert.ok(decision.includes('链路内评审是默认门禁'), '决策边界缺少链路内评审默认门禁说明');
+  assert.ok(decision.includes('下游 S0 消费者验收'), '决策边界缺少下游 S0 消费者验收说明');
+  const redLines = read(join(root, 'core', 'rules', 'red-lines.md'));
+  assert.ok(redLines.includes('链路内评审') && redLines.includes('下游 S0 消费者验收'), '红线缺少 v1.4.7 门禁说明');
+  const design = read(join(root, 'docs', '00-项目定位与总体设计.md'));
+  const design05 = read(join(root, 'docs', '05-完整研发串行链路设计.md'));
+  assert.ok(design.includes('默认链路内评审替代常规 08 阶段'), 'docs/00 缺少 v1.4.7 说明');
+  assert.ok(design05.includes('默认链路内评审替代常规 08 阶段'), 'docs/05 缺少 v1.4.7 说明');
+});
+
+test('v1.4.8 第三批宿主与度量优化（模型分层 / 最小必读集 / 运行摘要指标 / 小改动优先路由）', () => {
+  const protocol = read(join(pipelineDir, 'full-rd.md'));
+  for (const keyword of ['小改动优先路由', '模型分层', '最小必读集', '首轮评审通过率', '缺陷逃逸', '阶段耗时（可选）', '档位与改动路由', '契约缺口']) {
+    assert.ok(protocol.includes(keyword), `流水线协议缺少 v1.4.8 规则：${keyword}`);
+  }
+
+  const checklist = read(join(pipelineDir, 'checklist.md'));
+  for (const keyword of ['小改动优先路由', '模型分层与最小必读集', '首轮评审通过率', '缺陷逃逸', '阶段耗时']) {
+    assert.ok(checklist.includes(keyword), `流水线清单缺少 v1.4.8 规则：${keyword}`);
+  }
+
+  const handoff = read(join(pipelineDir, 'templates', '交接卡.md'));
+  for (const keyword of ['档位与改动路由', '首轮评审通过率', '缺陷逃逸', '阶段耗时（可选）', '链路内评审：一次通过阶段数']) {
+    assert.ok(handoff.includes(keyword), `交接卡模板缺少 v1.4.8 运行摘要字段：${keyword}`);
+  }
+
+  const stageCard = read(join(pipelineDir, 'templates', '阶段任务卡.md'));
+  for (const keyword of ['最小必读集', '不加载其他链路文档', 'change 增量模式']) {
+    assert.ok(stageCard.includes(keyword), `阶段任务卡缺少 v1.4.8 规则：${keyword}`);
+  }
+  const reviewCard = read(join(pipelineDir, 'templates', '评审任务卡.md'));
+  for (const keyword of ['最小必读集', 'evidenceIndex', '回源核实']) {
+    assert.ok(reviewCard.includes(keyword), `评审任务卡缺少 v1.4.8 规则：${keyword}`);
+  }
+  const gateCard = read(join(pipelineDir, 'templates', '人工门禁提问卡.md'));
+  for (const keyword of ['改动路由建议', '小改动优先路由', 'change 增量模式']) {
+    assert.ok(gateCard.includes(keyword), `人工门禁提问卡缺少 v1.4.8 路由规则：${keyword}`);
+  }
+
+  for (const tool of ['zcode', 'deepseek-harness', 'codex', 'qoder']) {
+    const content = read(join(root, 'adapters', tool, 'templates', 'host-profile.md'));
+    for (const keyword of ['模型分层与最小必读集', '快 / 低成本模型', '不得声称已分层', '不加载其他链路文档', '小改动优先路由']) {
+      assert.ok(content.includes(keyword), `${tool} host-profile 缺少 v1.4.8 规则：${keyword}`);
+    }
+  }
+  const qoderLeader = read(join(root, 'adapters', 'qoder', 'templates', 'qoder-agents', 'pipeline-leader.md'));
+  assert.ok(qoderLeader.includes('小改动路由预检') && qoderLeader.includes('模型分层'), 'Qoder 总控模板缺少 v1.4.8 规则');
+  const qoderReview = read(join(root, 'adapters', 'qoder', 'templates', 'qoder-agents', 'review-08.md'));
+  assert.ok(qoderReview.includes('最小必读集'), 'Qoder 评审模板缺少最小必读集要求');
+
+  const pipelineSkill = read(join(root, 'core', 'skills', 'pipeline', 'skill.md'));
+  for (const keyword of ['小改动优先路由预检', 'change', '模型分层', '最小必读集', '首轮评审通过率', '缺陷逃逸', '阶段耗时']) {
+    assert.ok(pipelineSkill.includes(keyword), `pipeline 技能缺少 v1.4.8 规则：${keyword}`);
+  }
+  const pipelineCommand = read(join(root, 'core', 'skills', 'commands', 'snail-pipeline.md'));
+  for (const keyword of ['小改动路由预检', 'change', '增量模式', '模型分层', '最小必读集', '首轮评审通过率', '缺陷逃逸', '阶段耗时']) {
+    assert.ok(pipelineCommand.includes(keyword), `snail-pipeline 命令缺少 v1.4.8 规则：${keyword}`);
+  }
+
+  const pkg = JSON.parse(read(join(root, 'package.json')));
+  assert.strictEqual(pkg.version, '1.4.8', 'package.json 版本应为 1.4.8');
+  const design = read(join(root, 'docs', '00-项目定位与总体设计.md'));
+  const design05 = read(join(root, 'docs', '05-完整研发串行链路设计.md'));
+  const readme = read(join(root, 'README.md'));
+  assert.ok(design.includes('第三批宿主与度量优化（插件 v1.4.8）'), 'docs/00 缺少 v1.4.8 说明');
+  assert.ok(design05.includes('第三批宿主与度量优化（插件 v1.4.8）'), 'docs/05 缺少 v1.4.8 说明');
+  assert.ok(readme.includes('第三批宿主与度量优化'), 'README 缺少 v1.4.8 说明');
+});
+
+test('插件描述与技能摘要对应当前最优流程（默认链路内评审 / 条件 08 / 质量左移 / 路由 / 模型分层）', () => {
+  const content = read(join(root, 'adapters', '_shared', 'content.mjs'));
+  for (const keyword of ['默认链路内评审', '条件启用 08 独立评审', '小改动优先路由', '模型分层', '最小必读集', '高风险变更 AI 初判 + 人确认', '质量左移']) {
+    assert.ok(content.includes(keyword), `共享插件描述缺少当前最优内容：${keyword}`);
+  }
+  assert.ok(!content.includes('每个阶段与每轮评审使用独立 Agent'), '共享插件描述仍保留过时的每阶段独立评审表述');
+  assert.ok(!content.includes('需求分析 → 需求评审 → 技术方案 → 方案评审'), '共享插件描述仍保留过时的逐阶段评审流程');
+
+  for (const locale of ['zh', 'en']) {
+    const meta = JSON.parse(read(join(root, 'adapters', 'deepseek-harness', 'templates', `locale-${locale}.json`)));
+    assert.ok(meta.meta.description.includes('SnailFlow') || meta.meta.description.includes('蜗牛智研'), `${locale} locale 描述缺少产品名`);
+    assert.ok(meta.meta.description.length > 200, `${locale} locale 描述过短`);
+  }
+  const zhLocale = JSON.parse(read(join(root, 'adapters', 'deepseek-harness', 'templates', 'locale-zh.json')));
+  const enLocale = JSON.parse(read(join(root, 'adapters', 'deepseek-harness', 'templates', 'locale-en.json')));
+  const contentText = read(join(root, 'adapters', '_shared', 'content.mjs'));
+  const contentLines = contentText.split(String.fromCharCode(10)).map((line) => line.replace(String.fromCharCode(13), ''));
+  const zhLine = contentLines.find((line) => line.startsWith('export const PLUGIN_DESCRIPTION ='));
+  const enLine = contentLines.find((line) => line.startsWith('export const PLUGIN_DESCRIPTION_EN ='));
+  const zhRaw = contentLines[contentLines.indexOf(zhLine) + 1].trim();
+  const enRaw = contentLines[contentLines.indexOf(enLine) + 1].trim();
+  const zhDescription = zhRaw.slice(1, -2);
+  const enDescription = enRaw.slice(1, -2);
+  assert.strictEqual(zhLocale.meta.description, zhDescription, 'DSH 中文 locale 描述应与共享插件描述一致');
+  assert.strictEqual(enLocale.meta.description, enDescription, 'DSH 英文 locale 描述应与共享插件描述一致');
+
+  const readmeTemplate = read(join(root, 'adapters', '_shared', 'templates', 'plugin-readme.md'));
+  for (const keyword of ['默认执行链路内评审', '条件启用 08 独立评审', '小改动优先路由', '模型分层与最小必读集', '未启用时不得伪造审核记录']) {
+    assert.ok(readmeTemplate.includes(keyword), `插件 README 模板缺少当前最优说明：${keyword}`);
+  }
+  assert.ok(!readmeTemplate.includes('02 需求分析 → 08 需求分析审核'), '插件 README 模板仍保留过时的逐阶段 08 流程');
+
+  const skill = read(join(root, 'core', 'skills', 'pipeline', 'skill.md'));
+  const skillLines = skill.split(String.fromCharCode(10)).map((line) => line.replace(String.fromCharCode(13), ''));
+  const descLine = skillLines.find((line) => line.startsWith('description:'));
+  assert.ok(descLine, 'pipeline 技能缺少 description');
+  const desc = JSON.parse(descLine.slice('description:'.length).trim());
+  assert.ok(desc.length <= 1024, `pipeline 技能 description 超过 Qoder 1024 字符限制：${desc.length}`);
+  const summaryLine = skillLines.find((line) => line.startsWith('summary:'));
+  const summary = JSON.parse(summaryLine.slice('summary:'.length).trim());
+  assert.ok(summary.includes('链路内评审') && summary.includes('小改动优先路由') && !summary.includes('05→08 代码审核'), 'pipeline 技能 summary 未更新为当前流程');
+
+  const command = read(join(root, 'core', 'skills', 'commands', 'snail-pipeline.md'));
+  for (const keyword of ['小改动优先路由', '模型分层与最小必读集', '条件增加 08', '运行摘要']) {
+    assert.ok(command.includes(keyword), `snail-pipeline 命令描述缺少当前最优内容：${keyword}`);
+  }
+});

@@ -12,7 +12,8 @@ description: 按 snail-vibecoding 审核链路对上游产出物（文档、04 �
 1. `references/red-lines.md` —— 五条红线，强制生效，不得跳过。
 2. `references/chain-readme.md` —— 本链路目标、下一个链路视角、独立会话要求、S0~S6 步骤、审核记录与反向更新、门禁（含 03 技术方案审核 / 05 代码开发审核 / 04 需求原型审核 / 07 交付审核）；**按审核类型聚焦阅读**：完整读取通用规则 + 本次审核类型对应部分 + 所属链路 / 专项清单，其他类型专项章节按需参考（跨类型影响时仍须核对相关上游要求）；交接卡「关键上下文索引」可作定位线索，须回源核实。
 3. `references/checklist.md` —— 08 通用 10 项门禁清单与下一个链路视角对照。
-4. 所属链路专属清单：`references/checklists/` 下对应文件（01 / 01 模块 / 02 / 03 / 04 / 05 / 06 / 07）；**审核 03 技术方案必须叠加 `references/checklists/03-technical-design-review.md`（**03-technical-design-review.md**）**；**审核 05 代码开发必须叠加 `references/checklists/05-development.md` 与 `references/checklists/05-development-review.md`（05-development-review.md）**；**审核 07 交付必须叠加 `references/checklists/07-delivery.md` 与 `references/checklists/07-delivery-review.md`（07-delivery-review.md）**。
+4. `references/common-defects.md` —— 高频缺陷反模式（核查前对照对应链路反模式作为辅助线索，仍以链路规则与专项清单为判定标准）。
+5. 所属链路专属清单：`references/checklists/` 下对应文件（01 / 01 模块 / 02 / 03 / 04 / 05 / 06 / 07）；**审核 03 技术方案必须叠加 `references/checklists/03-technical-design-review.md`（**03-technical-design-review.md**）**；**审核 05 代码开发必须叠加 `references/checklists/05-development.md` 与 `references/checklists/05-development-review.md`（05-development-review.md）**；**审核 07 交付必须叠加 `references/checklists/07-delivery.md` 与 `references/checklists/07-delivery-review.md`（07-delivery-review.md）**。
 5. `references/templates/审核记录.md` —— 按轮审核记录模板（只写阻断不通过项、章节模式、不使用多表格）。
 6. `references/decision-boundary.md` 与 `references/parallel-agents.md` —— 决策边界与并行约定（可按审核维度 / 被审文档拆分只读核查，子 Agent 只返回判定素材与证据，主 Agent 合并复核并统一写记录；不得并行阶段 Agent 或改变独立性）。
 
@@ -46,6 +47,7 @@ description: 按 snail-vibecoding 审核链路对上游产出物（文档、04 �
 ## 流水线独立评审模式（由 `/snail-pipeline` 总控派发时）
 
 - 每轮使用**全新独立评审 Agent**（不接收产出 Agent 对话、不从产出 Agent 分叉继承上下文、不复用上一轮）；只提供被审产物路径 / 版本 / commit、链路专属清单、专项清单、下一个链路视角与事实依据路径；只读评审、不改被审对象；返回 `REVIEW_DONE`（结论 / 审核记录路径 / 阻断 findings / conditions / reviewedAnchors / parallel）或 `WAITING_HUMAN`（批量问题）；不得伪造人确认。
+- **条件启用**：流水线常规链路默认不设 08 阶段，由阶段链路内评审 + 下游 S0 消费者验收承担门禁；仅 §1.5 触发条件命中（03 高风险 / 复杂设计；05 高风险 / Demo / 复杂实现；项目或人指定；完整链逐阶段配置）时由总控派发本链路独立评审 Agent；启用时以阶段 `evidenceIndex` 为定位起点抽查并必须回源核实；未启用不得伪造审核记录。
 - **审核方式**：可自行给出 `通过 / 通过（带条件） / 不通过`，审核记录元信息 `审核方式` 写 `独立 AI 评审（流水线模式）`、审核人为 AI（工具 / 模型）；**不再要求人对审核记录二次确认**（不要求人对审核记录二次确认，授权见 `core/pipelines/full-rd.md` 第 9 节）；**不得伪造人确认**、不得代填阶段验收；人的决策答复记入关键决策确认记录；阶段验收记录在阶段文档 / 交接卡。
 - **分级与收敛、批量提问、自检同源**：阻断 / 条件 / 建议分级与复审收敛规则同独立使用；需要人决策的问题一次性收齐后批量返回，由总控提问并一次回传；阶段 Agent 自检与 08 评审使用同一判定标准（链路清单 + 专项清单），但 08 仍须独立回源核查，不得直接采信自检结论；同一阶段连续 2 轮不通过由总控升级人裁决；不通过 / 驳回后退回原阶段 Agent 返工，复审由全新独立评审 Agent 新建第 N+1 轮；通过后按 08 流水线模式规则执行允许的反向更新 / 索引登记（02 / 03 更新状态 / 审核记录链接 / 版本 / 变更记录，03 仅追加方案版本 / `独立审核（08）` / 审核记录并填 11.2，不覆盖第 12 节与链路内确认；05 仅更新审核记录与需求索引第 3 节审核记录，**不修改被审代码** / 文档）。
 - **轻量链与父 / 子合并编排**：轻量链仅执行 08 代码开发审核（被审输入为 05 轻量需求会话确认 + 代码范围，无 03 文档，按 05 轻量需求模式审核）；父 / 子需求合并编排时同一轮由同一个评审 Agent 在同一独立审核会话内覆盖父与全部子需求，并按各需求 ID 分别新建本轮审核记录文件（章节按需求 ID 分列，不合并命名、不修改历史轮次）；每轮核查前必须运行 `validate.mjs` 辅助机械校验并处置 ERROR / WARN（不替代独立核查）。
