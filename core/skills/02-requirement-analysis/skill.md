@@ -10,6 +10,8 @@ references:
     to: red-lines.md
   - from: rules/parallel-agents.md
     to: parallel-agents.md
+  - from: rules/run-summary.md
+    to: run-summary.md
   - from: rules/decision-boundary.md
     to: decision-boundary.md
   - from: rules/document-style.md
@@ -41,6 +43,8 @@ references:
 3. `references/checklist.md` —— 10 项门禁清单（AI 内部自检，不留痕）；**自检同源**：同时对照 `references/checklists/08-review-general.md`（08 通用 10 项 + 下一个链路视角，本链路看 03 技术方案设计视角）。
 4. `references/decision-boundary.md` —— R / D / H 决策边界与自检不留痕规则。
 5. `references/parallel-agents.md` —— 并行子 Agent 约定（互不影响的独立只读子任务可并行，主 Agent 合并复核并对结果负责；门禁、H 类决策确认、内部自检汇总与最终确认保持串行；工具不支持时按拆分顺序执行并如实说明）。
+> 宿主子 Agent 工具与能力检测见 `references/host-profile.md`（若存在）：动手前先列内部执行要点（执行步骤 / 并行拆分与文件所有权 / 验证顺序 / 风险，不落文档、不留痕、简单单步任务可简化）；宿主支持时显式调用可用子 Agent 并行执行独立子任务，不支持 / 嵌套受限时按拆分顺序执行并如实说明。
+> 运行摘要：S6 / 最终回复按 `references/run-summary.md` 输出轻量运行摘要（不写入产出物、不记录完整过程日志、不作为门禁证据；流水线写入交接卡 §4）。
 6. `references/templates/需求分析.md` —— 产出物模板与版式；索引模板 `references/templates/00-索引.md`、`references/templates/需求目录README.md`。
 7. `references/common-defects.md` —— 高频缺陷反模式（写前与自检前对照第 2 节排查；不替代链路规则与清单）。
 

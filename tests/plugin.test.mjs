@@ -17,6 +17,7 @@ const EXPECTED_SKILLS = {
   'project-onboarding': [
     'red-lines.md',
     'parallel-agents.md',
+    'run-summary.md',
     'chain-readme.md',
     'checklist.md',
     'templates/00-索引.md',
@@ -25,6 +26,7 @@ const EXPECTED_SKILLS = {
   'module-onboarding': [
     'red-lines.md',
     'parallel-agents.md',
+    'run-summary.md',
     'chain-readme.md',
     'checklist.md',
     'templates/00-索引.md',
@@ -33,6 +35,7 @@ const EXPECTED_SKILLS = {
   'requirement-analysis': [
     'red-lines.md',
     'parallel-agents.md',
+    'run-summary.md',
     'chain-readme.md',
     'checklist.md',
     'templates/00-索引.md',
@@ -41,6 +44,7 @@ const EXPECTED_SKILLS = {
   'technical-design': [
     'red-lines.md',
     'parallel-agents.md',
+    'run-summary.md',
     'chain-readme.md',
     'checklist.md',
     'templates/00-索引.md',
@@ -49,6 +53,7 @@ const EXPECTED_SKILLS = {
   'prototype-design': [
     'red-lines.md',
     'parallel-agents.md',
+    'run-summary.md',
     'chain-readme.md',
     'checklist.md',
     'templates/00-索引.md',
@@ -58,12 +63,14 @@ const EXPECTED_SKILLS = {
   development: [
     'red-lines.md',
     'parallel-agents.md',
+    'run-summary.md',
     'chain-readme.md',
     'checklist.md',
   ],
   testing: [
     'red-lines.md',
     'parallel-agents.md',
+    'run-summary.md',
     'chain-readme.md',
     'checklist.md',
     'templates/00-索引.md',
@@ -72,6 +79,7 @@ const EXPECTED_SKILLS = {
   delivery: [
     'red-lines.md',
     'parallel-agents.md',
+    'run-summary.md',
     'chain-readme.md',
     'checklist.md',
     'templates/00-索引.md',
@@ -80,6 +88,7 @@ const EXPECTED_SKILLS = {
   'gate-review': [
     'red-lines.md',
     'parallel-agents.md',
+    'run-summary.md',
     'chain-readme.md',
     'checklist.md',
     'templates/00-索引.md',
@@ -99,6 +108,7 @@ const EXPECTED_SKILLS = {
   pipeline: [
     'red-lines.md',
     'parallel-agents.md',
+    'run-summary.md',
     'pipeline.md',
     'checklist.md',
     'templates/交接卡.md',
@@ -106,6 +116,8 @@ const EXPECTED_SKILLS = {
     'templates/评审任务卡.md',
     'templates/返工任务卡.md',
     'templates/人工门禁提问卡.md',
+    'tools/validate.mjs',
+    'tools/metrics.mjs',
   ],
 };
 
@@ -186,6 +198,18 @@ function assertSkillBundle(skillsRoot, label) {
         existsSync(join(skillDir, 'references', 'host-profile.md')),
         `${label} pipeline 技能缺少本工具 host-profile.md`,
       );
+    }
+
+    const hostProfilePath = join(skillDir, 'references', 'host-profile.md');
+    assert.ok(
+      existsSync(hostProfilePath),
+      `${label} ${skillName} 技能缺少宿主子 Agent 能力映射：references/host-profile.md`,
+    );
+    const hostProfile = readNormalized(hostProfilePath);
+    if (skillName === 'pipeline') {
+      assert.ok(hostProfile.includes('（流水线）'), `${label} pipeline 的 host-profile.md 应为完整版`);
+    } else {
+      assert.ok(hostProfile.includes('（独立链路）'), `${label} ${skillName} 的 host-profile.md 应为独立链路精简版`);
     }
 
     const redLines = readFileSync(join(skillDir, 'references', 'red-lines.md'), 'utf8');
@@ -291,6 +315,19 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
     const redLines = readFileSync(join(skillDir, 'references', 'red-lines.md'), 'utf8');
     for (const keyword of RED_LINE_KEYWORDS) {
       assert.ok(redLines.includes(keyword), `${skillName} 插件内红线缺失：${keyword}`);
+    }
+
+    const hostProfilePath = join(skillDir, 'references', 'host-profile.md');
+    assert.ok(
+      existsSync(hostProfilePath),
+      `${skillName} 缺少宿主子 Agent 能力映射：references/host-profile.md`,
+    );
+    const hostProfile = readNormalized(hostProfilePath);
+    if (skillName === 'pipeline') {
+      assert.ok(hostProfile.includes('（流水线）'), 'pipeline 的 host-profile.md 应为完整版');
+    } else {
+      assert.ok(hostProfile.includes('（独立链路）'), `${skillName} 的 host-profile.md 应为独立链路精简版`);
+      assert.ok(hostProfile.includes('`Agent`'), `${skillName} 的精简 host-profile 缺少 Agent 工具映射`);
     }
 
     if (skillName === 'module-onboarding') {
@@ -1063,6 +1100,10 @@ test('Deepseek Harness 本地目录插件产物结构符合官方 bundle 规范'
 
   // 技能与说明
   assertSkillBundle(join(pluginDir, 'skills'), 'Deepseek Harness');
+  const dshProfile = readNormalized(
+    join(pluginDir, 'skills', 'development', 'references', 'host-profile.md'),
+  );
+  assert.ok(dshProfile.includes('`subagent`'), 'Deepseek Harness 精简 host-profile 缺少 subagent 工具映射');
   assertReadmeListsComponents(join(pluginDir, 'README.md'), 'Deepseek Harness');
   assert.ok(existsSync(join(outDir, 'README.md')), 'Deepseek Harness 产物根缺少 README.md');
   const rootReadme = readNormalized(join(outDir, 'README.md'));
@@ -1188,6 +1229,10 @@ test('Qoder 插件 manifest、技能与命令符合官方插件规范', (t) => {
   assert.ok(manifest.description, 'Qoder manifest 缺少 description');
 
   assertSkillBundle(join(pluginDir, 'skills'), 'Qoder');
+  const qoderProfile = readNormalized(
+    join(pluginDir, 'skills', 'development', 'references', 'host-profile.md'),
+  );
+  assert.ok(qoderProfile.includes('委派'), 'Qoder 精简 host-profile 缺少对话委派能力说明');
   for (const file of [
     'pipeline-leader.md',
     'stage-02.md',
@@ -1283,6 +1328,11 @@ test('Codex 插件 manifest、本地 marketplace 与技能符合官方规范', (
   assert.equal(compat.skills, './skills/', 'Codex manifest 的 skills 路径不正确');
 
   assertSkillBundle(join(pluginDir, 'skills'), 'Codex');
+  const codexProfile = readNormalized(
+    join(pluginDir, 'skills', 'development', 'references', 'host-profile.md'),
+  );
+  assert.ok(codexProfile.includes('`spawn_agent`'), 'Codex 精简 host-profile 缺少 spawn_agent 工具映射');
+  assert.ok(codexProfile.includes('显式要求'), 'Codex 精简 host-profile 缺少显式要求派发说明');
   assertReadmeListsComponents(join(pluginDir, 'README.md'), 'Codex');
   assert.ok(existsSync(join(outDir, 'README.md')), 'Codex marketplace 根缺少 README.md');
 

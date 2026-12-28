@@ -14,6 +14,8 @@ description: 按 snail-vibecoding 测试链路为指定需求设计并执行测�
 3. `references/checklist.md` —— 10 项门禁清单（AI 内部自检，不留痕）；**自检同源**：同时对照 `references/checklists/08-review-general.md`（08 通用 10 项 + 下一个链路视角，本链路看 07 交付视角）。
 4. `references/templates/测试用例.md` —— 测试用例与测试结果模板（12 节含第 9 节关联追溯）。
 5. `references/decision-boundary.md` 与 `references/parallel-agents.md` —— 决策边界与并行约定（按测试类型 / FR 的独立用例设计或只读核查可并行，主 Agent 合并复核并统一产出；关键决策、自检汇总与完成判定保持串行）。
+> 宿主子 Agent 工具与能力检测见 `references/host-profile.md`（若存在）：动手前先列内部执行要点（执行步骤 / 并行拆分与文件所有权 / 验证顺序 / 风险，不落文档、不留痕、简单单步任务可简化）；宿主支持时显式调用可用子 Agent 并行执行独立子任务，不支持 / 嵌套受限时按拆分顺序执行并如实说明。
+> 运行摘要：S6 / 最终回复按 `references/run-summary.md` 输出轻量运行摘要（不写入产出物、不记录完整过程日志、不作为门禁证据；流水线写入交接卡 §4）。
 6. `references/common-defects.md` —— 高频缺陷反模式（写前与自检前对照第 6 节排查；不替代链路规则与清单）。
 
 > 本技能只列执行要点与硬边界；完整细则以 `chain-readme.md`、`checklist.md`、模板为准。

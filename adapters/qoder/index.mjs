@@ -60,6 +60,11 @@ export async function build({ coreDir, outDir, log }) {
     log,
     extraFiles: [
       {
+        skill: '*',
+        from: join(adapterRoot, 'templates', 'host-profile-standalone.md'),
+        to: 'host-profile.md',
+      },
+      {
         skill: 'pipeline',
         from: join(adapterRoot, 'templates', 'host-profile.md'),
         to: 'host-profile.md',

@@ -16,6 +16,8 @@ description: 按 snail-vibecoding 审核链路对上游产出物（文档、04 �
 5. 所属链路专属清单：`references/checklists/` 下对应文件（01 / 01 模块 / 02 / 03 / 04 / 05 / 06 / 07）；**审核 03 技术方案必须叠加 `references/checklists/03-technical-design-review.md`（**03-technical-design-review.md**）**；**审核 05 代码开发必须叠加 `references/checklists/05-development.md` 与 `references/checklists/05-development-review.md`（05-development-review.md）**；**审核 07 交付必须叠加 `references/checklists/07-delivery.md` 与 `references/checklists/07-delivery-review.md`（07-delivery-review.md）**。
 5. `references/templates/审核记录.md` —— 按轮审核记录模板（只写阻断不通过项、章节模式、不使用多表格）。
 6. `references/decision-boundary.md` 与 `references/parallel-agents.md` —— 决策边界与并行约定（可按审核维度 / 被审文档拆分只读核查，子 Agent 只返回判定素材与证据，主 Agent 合并复核并统一写记录；不得并行阶段 Agent 或改变独立性）。
+> 宿主子 Agent 工具与能力检测见 `references/host-profile.md`（若存在）：动手前先列内部执行要点（执行步骤 / 并行拆分与文件所有权 / 验证顺序 / 风险，不落文档、不留痕、简单单步任务可简化）；宿主支持时显式调用可用子 Agent 并行执行独立子任务，不支持 / 嵌套受限时按拆分顺序执行并如实说明。
+> 运行摘要：S6 / 最终回复按 `references/run-summary.md` 输出轻量运行摘要（不写入产出物、不记录完整过程日志、不作为门禁证据；流水线写入交接卡 §4）。
 
 > 本技能只列执行要点与硬边界；完整细则以 `chain-readme.md`、`checklist.md` 与模板为准。
 

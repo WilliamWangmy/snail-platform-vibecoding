@@ -62,7 +62,8 @@ references:
 - `summary`：组件表摘要；`description`：技能发现描述；
 - `references`：技能引用的 `core/` 内容与产物路径映射，`from` 必须指向 `core/` 中真实存在的文件；
 - 正文不得包含工具专属的 frontmatter 或占位符（工具格式由适配器渲染生成）。
-- 所有技能统一引用 `rules/parallel-agents.md`（产物 `references/parallel-agents.md`），执行独立子任务时遵循并行子 Agent 执行约定；各链路文档提供本链路可并行拆分示例。
+- 所有技能统一引用 `rules/parallel-agents.md`（产物 `references/parallel-agents.md`），执行独立子任务时遵循并行子 Agent 执行约定（动手前形成内部执行要点、按宿主能力映射检测并显式调用可用子 Agent，不支持时串行并如实说明）；各链路文档提供本链路可并行拆分示例。
+- 所有技能统一引用 `rules/run-summary.md`（产物 `references/run-summary.md`），S6 / 最终回复按统一字段输出轻量运行摘要（不写入产出物、不记录完整过程日志、不作为门禁证据；流水线写入交接卡 §4）；`pipeline` 技能另引用只读汇总脚本 `pipelines/tools/metrics.mjs`（产物 `references/tools/metrics.mjs`）。
 
 ## 命令模板格式
 
@@ -87,6 +88,6 @@ argument-hint: "[参数提示]"
 ## 与构建产物的关系
 
 - `npm run build:integration` 将 `core/skills/` 原样复制到 `.snail-vibecoding/skills/`；
-- `npm run build:plugin` 由 `adapters/_shared/content.mjs` 读取本目录，渲染十个技能的 `SKILL.md` 与命令文件；各适配器另为 `pipeline` 技能补充本工具的 `references/host-profile.md`（来自 `adapters/<tool>/templates/host-profile.md`）；
+- `npm run build:plugin` 由 `adapters/_shared/content.mjs` 读取本目录，渲染十个技能的 `SKILL.md` 与命令文件；各适配器另为全部技能补充精简版宿主子 Agent 能力映射 `references/host-profile.md`（来自 `adapters/<tool>/templates/host-profile-standalone.md`），并为 `pipeline` 技能覆盖为完整版 `references/host-profile.md`（来自 `adapters/<tool>/templates/host-profile.md`）；
 - `npm run build:github` 基于上述插件产物同步入库的 GitHub 分发目录；
 - 修改本目录后依次执行构建并运行 `npm test` 校验；废弃技能须显式标记并记录替代项，不得静默删除。

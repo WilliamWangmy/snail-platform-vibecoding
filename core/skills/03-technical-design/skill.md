@@ -10,6 +10,8 @@ references:
     to: red-lines.md
   - from: rules/parallel-agents.md
     to: parallel-agents.md
+  - from: rules/run-summary.md
+    to: run-summary.md
   - from: rules/decision-boundary.md
     to: decision-boundary.md
   - from: rules/document-style.md
@@ -41,6 +43,8 @@ references:
 3. `references/checklist.md` —— 10 项门禁清单；自检同时对照 `references/checklists/03-technical-design-review.md`（08 技术方案审核专项清单，同一判定标准，仅内部自检、不留痕）。
 4. `references/templates/技术方案.md` —— 产出物模板与版式。
 5. `references/decision-boundary.md` 与 `references/parallel-agents.md` —— R / D / H 决策边界与并行子 Agent 约定（独立只读子任务可并行，主 Agent 合并复核；门禁、关键决策、自检汇总与最终确认保持串行）。
+> 宿主子 Agent 工具与能力检测见 `references/host-profile.md`（若存在）：动手前先列内部执行要点（执行步骤 / 并行拆分与文件所有权 / 验证顺序 / 风险，不落文档、不留痕、简单单步任务可简化）；宿主支持时显式调用可用子 Agent 并行执行独立子任务，不支持 / 嵌套受限时按拆分顺序执行并如实说明。
+> 运行摘要：S6 / 最终回复按 `references/run-summary.md` 输出轻量运行摘要（不写入产出物、不记录完整过程日志、不作为门禁证据；流水线写入交接卡 §4）。
 6. `references/common-defects.md` —— 高频缺陷反模式（写前与自检前对照第 3 节排查；不替代链路规则与清单）。
 
 > 本技能只列执行要点与硬边界；完整细则以 `chain-readme.md`、`checklist.md`、模板为准。

@@ -314,8 +314,21 @@ export function writeSkills({
     log?.(`技能：${skill.name}`);
   }
 
-  // 适配器专属补充文件（如各工具的 pipeline host-profile.md），不进入 core 唯一事实源
-  for (const extra of extraFiles) {
+  // 适配器专属补充文件（如各工具的 host-profile.md），不进入 core 唯一事实源；
+  // skill: '*' 先写入全部技能（独立链路精简版能力映射），指定技能的条目随后写入并覆盖（如 pipeline 使用完整 host-profile.md）
+  const orderedExtraFiles = [
+    ...extraFiles.filter((extra) => extra.skill === '*'),
+    ...extraFiles.filter((extra) => extra.skill !== '*'),
+  ];
+  for (const extra of orderedExtraFiles) {
+    if (extra.skill === '*') {
+      for (const skill of skills) {
+        const target = join(pluginDir, skillsDir, skill.name, 'references', extra.to);
+        mkdirSync(dirname(target), { recursive: true });
+        copyRequired(extra.from, target);
+      }
+      continue;
+    }
     const target = join(pluginDir, skillsDir, extra.skill, 'references', extra.to);
     mkdirSync(dirname(target), { recursive: true });
     copyRequired(extra.from, target);

@@ -14,6 +14,8 @@ references:
     to: document-style.md
   - from: rules/parallel-agents.md
     to: parallel-agents.md
+  - from: rules/run-summary.md
+    to: run-summary.md
   - from: chains/01-onboarding/module-onboarding.md
     to: chain-readme.md
   - from: chains/01-onboarding/checklist-module.md
@@ -35,6 +37,8 @@ references:
 3. `references/checklist.md` —— 产出后逐项自检的门禁清单。
 
 > 并行子 Agent 执行：见 `references/parallel-agents.md`（互不影响的独立子任务优先用多个子 Agent 并行，主 Agent 合并复核并统一产出；门禁、H 类关键决策对话确认、内部自检汇总与最终确认保持串行；工具不支持时按拆分顺序执行并如实说明）。
+> 宿主子 Agent 工具与能力检测见 `references/host-profile.md`（若存在）：动手前先列内部执行要点（执行步骤 / 并行拆分与文件所有权 / 验证顺序 / 风险，不落文档、不留痕、简单单步任务可简化）；宿主支持时显式调用可用子 Agent 并行执行独立子任务，不支持 / 嵌套受限时按拆分顺序执行并如实说明。
+> 运行摘要：S6 / 最终回复按 `references/run-summary.md` 输出轻量运行摘要（不写入产出物、不记录完整过程日志、不作为门禁证据；流水线写入交接卡 §4）。
 
 ## 产出位置（目标项目内）
 

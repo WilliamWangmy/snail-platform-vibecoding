@@ -647,9 +647,33 @@ test('并行子 Agent 执行约定覆盖规则、各链路与技能命令', () =
     '合并复核',
     '强顺序与人工确认保持串行',
     '可并行与不可并行清单',
+    '内部执行要点',
+    '不落文档',
+    '宿主能力映射',
+    '显式调用',
+    '宿主能力检测与调用约定',
   ]) {
     assert.ok(rule.includes(keyword), `并行规则缺少：${keyword}`);
   }
+
+  const runSummaryRulePath = join(root, 'core', 'rules', 'run-summary.md');
+  assert.ok(existsSync(runSummaryRulePath), '缺少 core/rules/run-summary.md');
+  const runSummaryRule = readText(runSummaryRulePath);
+  for (const keyword of [
+    '运行摘要',
+    '不建状态库',
+    '不记录完整过程日志',
+    '不作为门禁证据',
+    '并行执行',
+    '结果反馈',
+    'metrics.mjs',
+  ]) {
+    assert.ok(runSummaryRule.includes(keyword), `运行摘要规则缺少：${keyword}`);
+  }
+  assert.ok(
+    existsSync(join(root, 'core', 'pipelines', 'tools', 'metrics.mjs')),
+    '缺少只读汇总脚本 core/pipelines/tools/metrics.mjs',
+  );
 
   const chainDocs = [
     join(root, 'core', 'chains', '01-onboarding', 'README.md'),
@@ -666,6 +690,10 @@ test('并行子 Agent 执行约定覆盖规则、各链路与技能命令', () =
     const content = readText(file);
     assert.ok(content.includes('## 并行子 Agent 执行'), `${file} 缺少并行子 Agent 执行章节`);
     assert.ok(content.includes('core/rules/parallel-agents.md'), `${file} 未引用并行规则`);
+    assert.ok(content.includes('执行要点（内部'), `${file} 缺少内部执行要点约定`);
+    assert.ok(content.includes('host-profile.md'), `${file} 未引用宿主子 Agent 能力映射`);
+    assert.ok(content.includes('**运行摘要（轻量度量，不落文档）**'), `${file} 缺少运行摘要约定`);
+    assert.ok(content.includes('core/rules/run-summary.md'), `${file} 未引用运行摘要规则`);
   }
 
   const moduleOnboarding = readText(join(root, 'core', 'chains', '01-onboarding', 'module-onboarding.md'));
@@ -695,6 +723,10 @@ test('并行子 Agent 执行约定覆盖规则、各链路与技能命令', () =
     const content = readText(join(root, rel));
     assert.ok(content.includes('## 并行执行检查'), `${rel} 缺少并行执行检查`);
     assert.ok(content.includes('core/rules/parallel-agents.md'), `${rel} 未引用并行规则`);
+    assert.ok(content.includes('内部执行要点'), `${rel} 缺少内部执行要点检查`);
+    assert.ok(content.includes('host-profile.md'), `${rel} 未引用宿主子 Agent 能力映射`);
+    assert.ok(content.includes('## 运行摘要检查'), `${rel} 缺少运行摘要检查`);
+    assert.ok(content.includes('core/rules/run-summary.md'), `${rel} 未引用运行摘要规则`);
   }
 
   const buildIntegration = readFileSync(join(root, 'scripts', 'build-integration.mjs'), 'utf8');
@@ -807,6 +839,7 @@ test('core/skills 技能与命令定义完整并随集成包分发', () => {
     assert.match(frontmatter, /^summary: .+$/m, `${name} 缺少 summary`);
     assert.match(frontmatter, /^description: .+$/m, `${name} 缺少 description`);
     assert.match(frontmatter, /^references:\n(?:  - from: .+\n    to: .+)/m, `${name} 缺少 references 映射`);
+    assert.ok(frontmatter.includes('rules/run-summary.md'), `${name} 缺少运行摘要规则引用 rules/run-summary.md`);
 
     const froms = [...frontmatter.matchAll(/^  - from: (.+)$/gm)].map((item) => item[1].trim());
     assert.ok(froms.length > 0, `${name} references 为空`);

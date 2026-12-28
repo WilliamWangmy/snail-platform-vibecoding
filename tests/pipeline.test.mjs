@@ -260,6 +260,23 @@ test('四工具适配器 host-profile 存在且包含各自能力映射与降级
   }
 });
 
+test('四工具独立链路精简 host-profile 存在且包含子 Agent 工具、显式调用与降级说明', () => {
+  const profiles = {
+    zcode: ['独立链路', '`Agent`', '不能再派生', '显式调用', '顺序执行'],
+    'deepseek-harness': ['独立链路', '`subagent`', 'maxDepth', '显式调用', '顺序执行'],
+    codex: ['独立链路', '`spawn_agent`', '显式要求', 'max_depth', '顺序执行'],
+    qoder: ['独立链路', 'L2', '委派', 'L3', '顺序执行'],
+  };
+  for (const [tool, keywords] of Object.entries(profiles)) {
+    const path = join(root, 'adapters', tool, 'templates', 'host-profile-standalone.md');
+    assert.ok(existsSync(path), `缺少 ${tool} 独立链路 host-profile 模板`);
+    const content = read(path);
+    for (const keyword of keywords) {
+      assert.ok(content.includes(keyword), `${tool} 独立链路 host-profile 缺少：${keyword}`);
+    }
+  }
+});
+
 test('平台文档与入口包含完整流水线说明', () => {
   const designPath = join(root, 'docs', '05-完整研发串行链路设计.md');
   assert.ok(existsSync(designPath), '缺少 docs/05-完整研发串行链路设计.md');
@@ -1106,7 +1123,7 @@ test('v1.4.8 第三批宿主与度量优化（模型分层 / 最小必读集 / �
   }
 
   const pkg = JSON.parse(read(join(root, 'package.json')));
-  assert.strictEqual(pkg.version, '1.4.8', 'package.json 版本应为 1.4.8');
+  assert.strictEqual(pkg.version, '1.4.10', 'package.json 版本应为 1.4.10');
   const design = read(join(root, 'docs', '00-项目定位与总体设计.md'));
   const design05 = read(join(root, 'docs', '05-完整研发串行链路设计.md'));
   const readme = read(join(root, 'README.md'));
@@ -1160,5 +1177,61 @@ test('插件描述与技能摘要对应当前最优流程（默认链路内评�
   const command = read(join(root, 'core', 'skills', 'commands', 'snail-pipeline.md'));
   for (const keyword of ['小改动优先路由', '模型分层与最小必读集', '条件增加 08', '运行摘要']) {
     assert.ok(command.includes(keyword), `snail-pipeline 命令描述缺少当前最优内容：${keyword}`);
+  }
+});
+
+test('全链路运行摘要约定与只读汇总脚本齐备（v1.4.10）', () => {
+  const summaryRulePath = join(root, 'core', 'rules', 'run-summary.md');
+  assert.ok(existsSync(summaryRulePath), '缺少 core/rules/run-summary.md');
+  const summaryRule = read(summaryRulePath);
+  for (const keyword of [
+    '运行摘要',
+    '不建状态库',
+    '不记录完整过程日志',
+    '不写入产出物',
+    '不作为门禁证据',
+    '需求 ID / 链路与档位',
+    '返工次数与原因分类',
+    '首轮评审通过率',
+    '人工交互',
+    '并行执行',
+    '缺陷与逃逸',
+    '机械校验',
+    '结果反馈',
+    'metrics.mjs',
+  ]) {
+    assert.ok(summaryRule.includes(keyword), `运行摘要规则缺少：${keyword}`);
+  }
+
+  const protocol = read(join(pipelineDir, 'full-rd.md'));
+  for (const keyword of ['core/rules/run-summary.md', '并行执行', '结果反馈', 'H 类关键决策问题数', 'metrics.mjs']) {
+    assert.ok(protocol.includes(keyword), `流水线协议缺少运行摘要 / 汇总规则：${keyword}`);
+  }
+
+  const handoff = read(join(pipelineDir, 'templates', '交接卡.md'));
+  for (const keyword of ['core/rules/run-summary.md', '并行执行', '结果反馈', 'H 类问题数']) {
+    assert.ok(handoff.includes(keyword), `交接卡模板缺少运行摘要字段：${keyword}`);
+  }
+
+  const checklist = read(join(pipelineDir, 'checklist.md'));
+  for (const keyword of ['core/rules/run-summary.md', '并行执行', '结果反馈', 'metrics.mjs']) {
+    assert.ok(checklist.includes(keyword), `流水线门禁清单缺少运行摘要 / 汇总检查：${keyword}`);
+  }
+
+  const skill = read(join(root, 'core', 'skills', 'pipeline', 'skill.md'));
+  for (const keyword of ['references/run-summary.md', 'tools/metrics.mjs', '并行执行', '结果反馈']) {
+    assert.ok(skill.includes(keyword), `pipeline 技能缺少运行摘要 / 汇总规则：${keyword}`);
+  }
+
+  const command = read(join(root, 'core', 'skills', 'commands', 'snail-pipeline.md'));
+  for (const keyword of ['references/run-summary.md', '并行执行', '结果反馈', 'tools/metrics.mjs']) {
+    assert.ok(command.includes(keyword), `snail-pipeline 命令缺少运行摘要 / 汇总规则：${keyword}`);
+  }
+
+  const metricsPath = join(root, 'core', 'pipelines', 'tools', 'metrics.mjs');
+  assert.ok(existsSync(metricsPath), '缺少 core/pipelines/tools/metrics.mjs');
+  const metrics = read(metricsPath);
+  for (const keyword of ['只读', '--json', '不落状态库', '不修改任何文件', '交接卡', '未记录']) {
+    assert.ok(metrics.includes(keyword), `metrics.mjs 缺少：${keyword}`);
   }
 });
