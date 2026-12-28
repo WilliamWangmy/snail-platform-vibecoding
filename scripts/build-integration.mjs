@@ -61,7 +61,7 @@ const ENTRY_README = `# .snail-vibecoding
 
 八条环节仍可**独立使用**：按当前任务所属环节阅读对应 \`chains/<环节>/README.md\`，不要求按序走完全部环节；产出物是否交给其他环节使用，由人决定。
 
-需要人只输入需求、由 AI 自动跑完整链路（需求分析 → 需求评审 → 技术方案 → 方案评审 → 编码 → 代码审核 → 测试 → 交付）时，使用流水线模式：总控 Agent 按 \`pipelines/full-rd.md\` 编排独立阶段 / 评审 Agent，人只回答决策题并做阶段验收（详见 \`pipelines/full-rd.md\` 与 \`skills/pipeline/\`）。
+需要人只输入需求、由 AI 自动跑完整链路（标准链 需求分析 → 技术方案 → 代码开发 → 测试 → 交付；轻量链 代码开发 → 测试 → 交付；支持 change 增量与小改动优先路由）时，使用流水线模式：总控 Agent 按 \`pipelines/full-rd.md\` 编排独立阶段 Agent，每阶段默认链路内评审 + 下游 S0 消费者验收，仅高风险 / 复杂 / Demo / 项目或人指定时条件启用 08 独立评审，高风险变更 AI 初判 + 人确认；人只回答决策题并做阶段验收（详见 \`pipelines/full-rd.md\` 与 \`skills/pipeline/\`）。
 `;
 
 function log(message) {

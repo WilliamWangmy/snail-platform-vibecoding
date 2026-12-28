@@ -42,7 +42,7 @@ Codex 通过 `description` 自动匹配技能，也可在输入框输入 `$skill
 - 分析需求：`$requirement-analysis REQ-20261214-01 订单导出`；
 - 设计技术方案：`$technical-design REQ-20261214-01 订单导出`；
 - 设计需求原型：`$prototype-design REQ-20261214-01 订单导出`；
-- 实现代码：`$development docs/snail-vibecoding/REQ-20261214-01/03-technical-design/REQ-20261214-01-订单导出.md`；
-- 编写测试用例 / 执行测试：`$testing REQ-20261214-01 订单导出`；
-- 交付：`$delivery REQ-20261214-01 订单导出`；
-- 审核上游产出物：**新开会话**，输入 `$gate-review docs/snail-vibecoding/REQ-20261214-01/02-requirement-analysis/REQ-20261214-01-订单导出.md` 或 `$gate-review 代码 REQ-20261214-01 <基线 commit..目标 commit>`。
+- 实现代码：`$development REQ-20261214-01`（自动按固定路径定位 03 技术方案；也支持 03 方案路径或简单需求描述）；
+- 编写测试用例 / 执行测试：`$testing REQ-20261214-01`；
+- 交付：`$delivery REQ-20261214-01`；
+- 审核上游产出物：**新开会话**，输入 `$gate-review 技术方案 REQ-20261214-01`（或 `需求分析 / 需求原型 / 测试 / 交付` + 需求编号）或 `$gate-review 代码 REQ-20261214-01 <基线 commit..目标 commit>`（也可给被审文档路径）。

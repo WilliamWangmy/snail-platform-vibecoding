@@ -73,7 +73,7 @@ ZIP 包含 `.qoder-plugin/plugin.json`、`skills/`、`commands/`（不含 README
 
 - 插件 `skills/pipeline/references/qoder-agents/` 附带 7 个可直接复制的智能体定义模板：`pipeline-leader.md`、`stage-02.md`、`stage-03.md`、`stage-05.md`、`stage-06.md`、`stage-07.md`、`review-08.md`；
 - 在 Qoder CN **设置 → 智能体** 按模板创建 7 个本地智能体并开启「允许指派」（或复制到用户级 `~/.qoder-cn/agents/`，以当前版本实际路径为准）；团队模式可使用 **设置 → 智能体团队**（受 1 负责人 + 1~4 成员上限，VPC 版不支持）；
-- 使用 `/snail-pipeline <需求描述或需求编号>`（或选择 `snail-pipeline-leader`）启动；总控通过对话委派阶段 / 评审角色并回收结果与待确认事项；不保证原会话恢复、每轮独立评审或严格串行，失败 / 能力不足降级 L3 人工任务卡；
+- 使用 `/snail-pipeline <需求描述或需求编号>`（或选择 `snail-pipeline-leader`）启动；总控通过对话委派阶段角色（仅 §1.5 条件触发时委派 08 独立评审角色），每阶段默认链路内评审 + 下游 S0 消费者验收，并回收结果与待确认事项；不保证原会话恢复、每轮独立评审或严格串行，失败 / 能力不足降级 L3 人工任务卡；
 - 详细工具映射、标准操作序列、限制与降级见 `pipeline` 技能 `references/host-profile.md`。
 
 ## 桌面端安装（验证用）

@@ -68,9 +68,9 @@ test('1A 门禁由 AI 依据实际代码自审', () => {
   const readme = readFileSync(join(chainDir, 'README.md'), 'utf8');
   const checklist = readFileSync(join(chainDir, 'checklist.md'), 'utf8');
 
-  assert.ok(readme.includes('AI 自审'), '链路文档未声明 AI 自审');
+  assert.ok(readme.includes('AI 内部自检（不留痕）'), '链路文档未声明 AI 内部自检（不留痕）');
   assert.ok(readme.includes('实际代码'), '链路文档未要求依据实际代码');
-  assert.ok(checklist.includes('AI 自审'), '检查清单未声明 AI 自审');
+  assert.ok(checklist.includes('AI 内部自检（不留痕）'), '检查清单未声明 AI 内部自检（不留痕）');
   assert.ok(checklist.includes('实际代码'), '检查清单未要求依据实际代码');
   assert.ok(!checklist.includes('人 + AI 共同复核'), '不应再要求人工复核');
 });
@@ -153,22 +153,25 @@ test('1B 门禁清单包含 8 项且覆盖范围、链路、数据与安全', ()
   }
 });
 
-test('1B 门禁由 AI 自审技术事实并抽查 30%', () => {
+test('1B 门禁由 AI 内部自检（不留痕）技术事实并抽查 30%', () => {
   const readme = readFileSync(moduleChainPath, 'utf8');
   const checklist = readFileSync(moduleChecklistPath, 'utf8');
   for (const content of [readme, checklist]) {
-    assert.ok(content.includes('AI 自审'), '未声明 AI 自审');
+    assert.ok(content.includes('AI 内部自检（不留痕）'), '未声明 AI 内部自检（不留痕）');
     assert.ok(content.includes('30%'), '未声明 30% 抽查要求');
   }
   assert.ok(readme.includes('人确认业务语义'), '未声明人确认业务语义');
 });
 
-test('全局索引模板指向目标项目约定位置', () => {
+test('全局索引模板为需求目录索引且不写具体文件夹 / 文件名称', () => {
   const indexPath = join(root, 'core', 'templates', '00-索引.md');
   assert.ok(existsSync(indexPath), '缺少全局索引模板');
   const content = readFileSync(indexPath, 'utf8');
-  assert.ok(content.includes('docs/snail-vibecoding/README.md'), '索引模板未指明落位路径');
-  assert.ok(content.includes('01-onboarding/项目概览.md'), '索引模板阅读指南未指向项目概览');
-  assert.ok(content.includes('01-onboarding/details/'), '索引模板未登记模块/功能明细文档');
-  assert.ok(content.includes('08-review'), '索引模板未登记审核门禁');
+  for (const keyword of ['docs/snail-vibecoding/', '目录结构', '需求目录索引', '需求编号', '需求描述']) {
+    assert.ok(content.includes(keyword), `需求目录索引模板缺少：${keyword}`);
+  }
+  for (const forbidden of ['01-onboarding/', '02-requirement-analysis/', '08-review/', '2.0 需求目录索引', '2.5 测试用例 / 测试结果']) {
+    assert.ok(!content.includes(forbidden), `需求目录索引模板不应包含旧索引结构：${forbidden}`);
+  }
 });
+

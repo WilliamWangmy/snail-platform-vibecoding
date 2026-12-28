@@ -4,7 +4,14 @@
  * 所有适配器都从 core/（唯一事实源）读取规则、链路、清单、模板，以及 core/skills/ 下的
  * 技能定义与命令模板；本模块只负责读取校验并渲染为目标工具格式，避免多工具副本漂移。
  */
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -19,9 +26,9 @@ export const PLUGIN_DISPLAY_NAME = 'SnailFlow · 蜗牛智研';
 export const PLUGIN_TITLE_EN = 'SnailFlow';
 export const PLUGIN_TITLE_ZH = '蜗牛智研';
 export const PLUGIN_DESCRIPTION =
-  '蜗牛智研（SnailFlow）是一套面向 AI 编程的工具无关研发流程平台，内置 10 个可安装技能：覆盖项目熟悉、需求分析、技术方案设计、需求原型设计、代码开发、测试、交付与独立审核 8 条链路，并提供完整研发串行流水线（需求分析 → 需求评审 → 技术方案 → 方案评审 → 编码 → 代码审核 → 测试 → 交付）。以五条红线约束 AI 行为，强制按清单门禁、按轮输出审核记录、产出可追溯文档与索引；每个阶段与每轮评审使用独立 Agent，评审不通过自动回到原阶段返工，人只负责关键审核、决策与交付确认。支持 ZCode、Deepseek Harness、Qoder CN、Codex 桌面端，按宿主能力自动适配 L1 完整自动 / L2 半自动 / L3 任务卡模式。';
+  '蜗牛智研（SnailFlow）是面向 AI 编程的工具无关人机协同研发平台，适配 ZCode、Deepseek Harness、Qoder CN、Codex 桌面端：内置 10 个可安装技能，覆盖项目熟悉、需求分析、技术方案设计、需求原型设计、代码开发、测试、交付与独立审核 8 条链路，并提供完整研发串行流水线（标准链：需求分析 → 技术方案 → 代码开发 → 测试 → 交付；轻量链：代码开发 → 测试 → 交付；支持 change 增量变更、小改动优先路由与 05 Demo 项目 / 链接的布局及 UI 样式输入）。以五条红线与 R/D/H 决策边界约束 AI，自检不留痕；质量左移（现状核实、字段级契约、编码就绪矩阵、高频缺陷反模式、自检同源、验收标准可测试化、自动化测试与需求追溯），并以 validate.mjs 机械校验兜底。每阶段默认链路内评审 + 下游 S0 消费者验收，仅高风险 / 复杂 / Demo / 项目或人指定时条件启用 08 独立评审（唯一正式审核留痕，每轮全新独立 Agent，按阻断 / 条件 / 建议分级并复审收敛）；高风险变更 AI 初判 + 人确认；支持阶段内并行子 Agent、模型分层、最小必读集、关键上下文与证据索引、L1 / L2 / L3 宿主自适应，并在收尾输出运行摘要（首轮通过率 / 返工原因 / 缺陷逃逸 / 可选阶段耗时），人只负责关键决策、阶段验收与交付确认。';
 export const PLUGIN_DESCRIPTION_EN =
-  'SnailFlow is a tool-agnostic R&D workflow platform for AI coding tools with 10 installable skills covering eight chains—project onboarding, requirements analysis, technical design, prototype design, development, testing, delivery, and independent review—plus a full serial R&D pipeline (requirements analysis → requirements review → technical design → design review → coding → code review → testing → delivery). Five guardrails keep AI grounded, honest, and in-scope; checklist-driven gates, per-round audit records, and traceable documents and indexes make every step evidence-based. Each stage and each review round runs in an isolated agent, and rejected work returns to the original stage agent for rework, so the human only handles key reviews, decisions, and delivery approval. Works with ZCode, Deepseek Harness, Qoder CN, and Codex desktop, adapting automatically to L1 full automation / L2 semi-automation / L3 task-card fallback based on host capabilities.';
+  'SnailFlow is a tool-agnostic human–AI R&D workflow platform for AI coding tools, with desktop plugins for ZCode, Deepseek Harness, Qoder CN, and Codex. It ships 10 installable skills across eight chains—project onboarding, requirements analysis, technical design, prototype design, development, testing, delivery, and independent review—plus a full serial pipeline (standard: requirements → technical design → development → testing → delivery; lightweight: development → testing → delivery; supporting change-delta mode, small-change routing, and Demo project/link input for layout and UI styling in development). Five guardrails and an R/D/H decision boundary keep AI grounded, with untracked self-checks; quality is shifted left through source verification, field-level contracts, coding-readiness matrices, common-defect anti-patterns, same-source checks, testable acceptance criteria, automated tests, and requirement traceability, backed by validate.mjs mechanical checks. Every stage runs an in-chain review plus downstream S0 consumer acceptance; independent 08 review—the only formal audit trail—is triggered conditionally for high-risk, complex, demo, project-required, or human-specified work (a fresh isolated reviewer per round, with blocking / conditional / suggestion findings and re-review convergence). High-risk changes require AI initial screening and human confirmation. Parallel sub-agents within a stage, model tiering, minimal required reading, key context and evidence indexes, and L1 / L2 / L3 host adaptation are built in, with an end-of-run summary (first-pass rate, rework reasons, defect escapes, optional stage timings), so humans focus on key decisions, stage acceptance, and delivery approval.';
 
 /** 解析 frontmatter 中的标量值（支持双引号 JSON 字符串、单引号字符串与普通文本）。 */
 function parseScalar(rawValue, label) {
@@ -231,12 +238,16 @@ function loadCommands(coreDir = defaultCoreDir) {
   return commands;
 }
 
-/** 读取 UTF-8 文本。 */
+/**
+ * 读取 UTF-8 文本并统一换行为 LF。
+ * 生成产物必须与平台无关（Windows / Linux 检出换行不同），否则 Qoder ZIP 等二进制产物会因
+ * 工作区 CRLF 与 LF 差异出现内容不一致，导致 CI 校验失败。
+ */
 export function readText(path) {
   if (!existsSync(path)) {
     throw new Error(`缺少文件：${path}`);
   }
-  return readFileSync(path, 'utf8');
+  return readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
 }
 
 /** 渲染 {{KEY}} 占位符，缺值立即报错。 */
@@ -249,12 +260,23 @@ function render(template, values) {
   });
 }
 
-/** 复制必需的核心内容，缺失立即报错。 */
+/**
+ * 复制必需的核心内容（文件或目录），缺失立即报错。
+ * 核心内容均为 UTF-8 文本，复制时统一转为 LF，保证跨平台产物逐字节可复现。
+ */
 function copyRequired(source, target) {
   if (!existsSync(source)) {
     throw new Error(`缺少核心内容：${source}`);
   }
-  cpSync(source, target, { recursive: true });
+  if (statSync(source).isDirectory()) {
+    mkdirSync(target, { recursive: true });
+    for (const entry of readdirSync(source, { withFileTypes: true })) {
+      copyRequired(join(source, entry.name), join(target, entry.name));
+    }
+    return;
+  }
+  mkdirSync(dirname(target), { recursive: true });
+  writeFileSync(target, readText(source), 'utf8');
 }
 
 /** 读取仓库 package.json 版本号（各工具产物共用）。 */
@@ -292,8 +314,21 @@ export function writeSkills({
     log?.(`技能：${skill.name}`);
   }
 
-  // 适配器专属补充文件（如各工具的 pipeline host-profile.md），不进入 core 唯一事实源
-  for (const extra of extraFiles) {
+  // 适配器专属补充文件（如各工具的 host-profile.md），不进入 core 唯一事实源；
+  // skill: '*' 先写入全部技能（独立链路精简版能力映射），指定技能的条目随后写入并覆盖（如 pipeline 使用完整 host-profile.md）
+  const orderedExtraFiles = [
+    ...extraFiles.filter((extra) => extra.skill === '*'),
+    ...extraFiles.filter((extra) => extra.skill !== '*'),
+  ];
+  for (const extra of orderedExtraFiles) {
+    if (extra.skill === '*') {
+      for (const skill of skills) {
+        const target = join(pluginDir, skillsDir, skill.name, 'references', extra.to);
+        mkdirSync(dirname(target), { recursive: true });
+        copyRequired(extra.from, target);
+      }
+      continue;
+    }
     const target = join(pluginDir, skillsDir, extra.skill, 'references', extra.to);
     mkdirSync(dirname(target), { recursive: true });
     copyRequired(extra.from, target);

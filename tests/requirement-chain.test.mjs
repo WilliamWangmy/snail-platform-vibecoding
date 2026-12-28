@@ -20,7 +20,7 @@ test('02 链路文档声明输出位置、索引、门禁与下游准入', () =>
   for (const keyword of [
     'docs/snail-vibecoding/<需求编号>/02-requirement-analysis/',
     'docs/snail-vibecoding/<需求编号>/README.md',
-    '2.0 需求目录索引',
+    '需求编号与需求描述',
     '需求编号',
     '需求名称',
     '需求描述',
@@ -41,8 +41,41 @@ test('02 链路文档声明输出位置、索引、门禁与下游准入', () =>
 
 test('02 链路文档包含需求粒度与父/子拆分机制', () => {
   const content = readNormalized(readmePath);
-  for (const keyword of ['需求粒度', '父需求', '子需求', '拆分', '不重复子文档']) {
+  for (const keyword of [
+    '需求粒度',
+    '父需求',
+    '子需求',
+    '拆分',
+    '不重复子文档',
+    '子需求不新建需求编号文件夹与独立需求 README',
+    '父需求编号目录',
+    '-01',
+    '-02',
+    '需求编号与需求描述',
+    '子需求不单列',
+  ]) {
     assert.ok(content.includes(keyword), `02 链路文档缺少拆分机制：${keyword}`);
+  }
+});
+
+test('父 / 子需求共用父需求编号目录规则贯穿模板与各链路', () => {
+  const requirementTemplate = readNormalized(templatePath);
+  for (const keyword of ['子需求不新建', '父需求编号目录', '-01', '-02', '父 / 子需求共用父需求编号目录']) {
+    assert.ok(requirementTemplate.includes(keyword), `02 模板缺少父 / 子目录规则：${keyword}`);
+  }
+  const sharedDocs = [
+    ['core', 'chains', '03-technical-design', 'README.md'],
+    ['core', 'chains', '04-prototype-design', 'README.md'],
+    ['core', 'chains', '06-testing', 'README.md'],
+    ['core', 'chains', '07-delivery', 'README.md'],
+    ['core', 'chains', '08-review', 'README.md'],
+    ['core', 'templates', '需求目录README.md'],
+  ];
+  for (const parts of sharedDocs) {
+    const content = readNormalized(join(root, ...parts));
+    for (const keyword of ['子需求不新建', '父需求编号目录', '-01/-02']) {
+      assert.ok(content.includes(keyword), `${parts.join('/')} 缺少父 / 子目录规则：${keyword}`);
+    }
   }
 });
 
@@ -93,20 +126,21 @@ test('02 模板包含业务流程与交互过程（按实际需求输出）', ()
   assert.ok(content.includes('不得凭空编造'), '02 模板未禁止编造业务流程/交互过程');
 });
 
-test('02 模板包含对话确认记录与阻塞项闭环', () => {
+test('02 模板包含关键决策确认记录与阻塞项闭环', () => {
   const content = readNormalized(templatePath);
   for (const keyword of [
-    '对话确认记录',
-    'AI 会话提问',
+    '关键决策确认记录',
+    '会话提问',
+    '最终拍板结论',
     '人答复',
-    '处理结论',
+    '人确认的最终结论',
     '回填位置',
     '闭环状态',
     '未闭环',
     '本次需求分析是否完成',
     '确认完成',
   ]) {
-    assert.ok(content.includes(keyword), `02 模板缺少对话确认要素：${keyword}`);
+    assert.ok(content.includes(keyword), `02 模板缺少关键决策确认要素：${keyword}`);
   }
 });
 
@@ -167,37 +201,37 @@ test('02 链路文档包含会话总结、产出物路径与闭环确认', () =>
 test('02 模板包含人 + AI 审核确认与最终确认', () => {
   const content = readNormalized(templatePath);
   for (const keyword of [
-    '需求审核确认',
-    '审核方式 | 人 + AI',
-    'AI 审核项提供',
-    '人逐项确认',
+    '关键决策确认与最终确认',
+    '仅 H 类关键决策',
+    'AI 自主决策摘要',
+    '不要求人逐项确认',
     '人最终确认',
-    '确认通过 / 驳回 / 待确认',
+    '最终通过 / 最终通过（带条件）/ 驳回',
     '最终通过 / 最终通过（带条件）/ 驳回',
     '下游使用许可',
-    '12.1 对话确认记录',
-    '12.2 审核项目与逐项确认',
-    '12.3 人最终确认',
+    '12.1 关键决策确认记录',
+    '12.2 会话总结与最终确认',
+    '最终确认结论',
   ]) {
     assert.ok(content.includes(keyword), `02 模板缺少人 + AI 审核字段：${keyword}`);
   }
 });
 
-test('02 链路文档包含对话式确认与最终完成确认', () => {
+test('02 链路文档包含关键决策对话确认与最终完成确认', () => {
   const content = readNormalized(readmePath);
   for (const keyword of [
-    '对话式确认',
+    '关键决策对话确认',
     '会话中',
     '选项或思路',
     '人答复',
     '闭环',
-    '所有 02 阻塞项与待确认业务项必须在会话中闭环',
+    '所有 H 类关键决策与 02 阻塞项必须在会话中闭环',
     '本次需求分析是否完成',
     '12.1',
-    '12.3',
+    '12.2',
     '不得代答',
   ]) {
-    assert.ok(content.includes(keyword), `02 链路文档缺少对话确认机制：${keyword}`);
+    assert.ok(content.includes(keyword), `02 链路文档缺少关键决策确认机制：${keyword}`);
   }
 });
 
@@ -232,13 +266,13 @@ test('02 门禁清单包含 10 项并覆盖关键维度', () => {
     '仅父级',
     '混合项',
     '备注列',
-    '人 + AI',
+    'H 类关键决策',
     '确认通过',
     '驳回',
     '最终确认',
     '第 12',
-    '对话式确认',
-    '会话提问',
+    '关键决策对话确认',
+    '逐项提问',
     '业务流程',
     '交互过程',
     'flowchart',
@@ -261,22 +295,23 @@ test('02 门禁清单包含阻塞级别与条件通过', () => {
   }
 });
 
-test('全局索引模板登记 02 需求分析文档', () => {
+test('全局索引模板为简化需求目录索引', () => {
   const content = readNormalized(indexPath);
-  assert.ok(content.includes('2.2 需求分析文档'), '索引模板缺少 2.2 需求分析文档');
-  assert.ok(content.includes('2.0 需求目录索引'), '索引模板缺少 2.0 需求目录索引');
-  assert.ok(content.includes('<需求编号>/README.md'), '索引模板未登记需求目录 README');
-  assert.ok(content.includes('02-requirement-analysis/'), '索引模板未登记需求分析目录');
-  assert.ok(content.includes('父/子需求'), '索引模板未登记父/子需求拆分');
-  assert.ok(content.includes('人最终确认'), '索引模板未登记人最终确认列');
+  for (const keyword of ['目录结构', '需求目录索引', '需求编号', '需求描述', '子需求不单独登记']) {
+    assert.ok(content.includes(keyword), `索引模板缺少需求目录索引字段：${keyword}`);
+  }
+  for (const forbidden of ['2.0 需求目录索引', '2.2 需求分析文档', '2.3 审核记录', '2.4 技术方案设计文档', '2.5 测试用例 / 测试结果', '2.6 需求原型', '2.7 交付方案 / 交付记录', '02-requirement-analysis/', '03-technical-design/', '04-prototype-design/', '06-testing/', '07-delivery/', '08-review/']) {
+    assert.ok(!content.includes(forbidden), `索引模板不应维护链路明细：${forbidden}`);
+  }
 });
+
 
 test('02 链路文档包含五条红线落地机制', () => {
   const content = readNormalized(readmePath);
   for (const keyword of ['防幻觉', '防幻读', '防丢上下文', '防跳门禁', '防代码腐化']) {
     assert.ok(content.includes(keyword), `02 链路文档缺少红线：${keyword}`);
   }
-  for (const keyword of ['复用判定', '原始需求原文', '人确认', '下游准入', '不设独立 AI 自审文件', '检索范围', '已通过（带条件）', '人 + AI', '最终确认']) {
+  for (const keyword of ['复用判定', '原始需求原文', '人确认', '下游准入', '自检不留痕', '检索范围', '已通过（带条件）', 'H 类关键决策', '最终确认']) {
     assert.ok(content.includes(keyword), `02 链路文档缺少机制：${keyword}`);
   }
 });

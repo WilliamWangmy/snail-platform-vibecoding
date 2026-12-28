@@ -17,6 +17,7 @@ const EXPECTED_SKILLS = {
   'project-onboarding': [
     'red-lines.md',
     'parallel-agents.md',
+    'run-summary.md',
     'chain-readme.md',
     'checklist.md',
     'templates/00-索引.md',
@@ -25,6 +26,7 @@ const EXPECTED_SKILLS = {
   'module-onboarding': [
     'red-lines.md',
     'parallel-agents.md',
+    'run-summary.md',
     'chain-readme.md',
     'checklist.md',
     'templates/00-索引.md',
@@ -33,6 +35,7 @@ const EXPECTED_SKILLS = {
   'requirement-analysis': [
     'red-lines.md',
     'parallel-agents.md',
+    'run-summary.md',
     'chain-readme.md',
     'checklist.md',
     'templates/00-索引.md',
@@ -41,6 +44,7 @@ const EXPECTED_SKILLS = {
   'technical-design': [
     'red-lines.md',
     'parallel-agents.md',
+    'run-summary.md',
     'chain-readme.md',
     'checklist.md',
     'templates/00-索引.md',
@@ -49,6 +53,7 @@ const EXPECTED_SKILLS = {
   'prototype-design': [
     'red-lines.md',
     'parallel-agents.md',
+    'run-summary.md',
     'chain-readme.md',
     'checklist.md',
     'templates/00-索引.md',
@@ -58,12 +63,14 @@ const EXPECTED_SKILLS = {
   development: [
     'red-lines.md',
     'parallel-agents.md',
+    'run-summary.md',
     'chain-readme.md',
     'checklist.md',
   ],
   testing: [
     'red-lines.md',
     'parallel-agents.md',
+    'run-summary.md',
     'chain-readme.md',
     'checklist.md',
     'templates/00-索引.md',
@@ -72,6 +79,7 @@ const EXPECTED_SKILLS = {
   delivery: [
     'red-lines.md',
     'parallel-agents.md',
+    'run-summary.md',
     'chain-readme.md',
     'checklist.md',
     'templates/00-索引.md',
@@ -80,6 +88,7 @@ const EXPECTED_SKILLS = {
   'gate-review': [
     'red-lines.md',
     'parallel-agents.md',
+    'run-summary.md',
     'chain-readme.md',
     'checklist.md',
     'templates/00-索引.md',
@@ -99,6 +108,7 @@ const EXPECTED_SKILLS = {
   pipeline: [
     'red-lines.md',
     'parallel-agents.md',
+    'run-summary.md',
     'pipeline.md',
     'checklist.md',
     'templates/交接卡.md',
@@ -106,6 +116,8 @@ const EXPECTED_SKILLS = {
     'templates/评审任务卡.md',
     'templates/返工任务卡.md',
     'templates/人工门禁提问卡.md',
+    'tools/validate.mjs',
+    'tools/metrics.mjs',
   ],
 };
 
@@ -186,6 +198,18 @@ function assertSkillBundle(skillsRoot, label) {
         existsSync(join(skillDir, 'references', 'host-profile.md')),
         `${label} pipeline 技能缺少本工具 host-profile.md`,
       );
+    }
+
+    const hostProfilePath = join(skillDir, 'references', 'host-profile.md');
+    assert.ok(
+      existsSync(hostProfilePath),
+      `${label} ${skillName} 技能缺少宿主子 Agent 能力映射：references/host-profile.md`,
+    );
+    const hostProfile = readNormalized(hostProfilePath);
+    if (skillName === 'pipeline') {
+      assert.ok(hostProfile.includes('（流水线）'), `${label} pipeline 的 host-profile.md 应为完整版`);
+    } else {
+      assert.ok(hostProfile.includes('（独立链路）'), `${label} ${skillName} 的 host-profile.md 应为独立链路精简版`);
     }
 
     const redLines = readFileSync(join(skillDir, 'references', 'red-lines.md'), 'utf8');
@@ -293,6 +317,19 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
       assert.ok(redLines.includes(keyword), `${skillName} 插件内红线缺失：${keyword}`);
     }
 
+    const hostProfilePath = join(skillDir, 'references', 'host-profile.md');
+    assert.ok(
+      existsSync(hostProfilePath),
+      `${skillName} 缺少宿主子 Agent 能力映射：references/host-profile.md`,
+    );
+    const hostProfile = readNormalized(hostProfilePath);
+    if (skillName === 'pipeline') {
+      assert.ok(hostProfile.includes('（流水线）'), 'pipeline 的 host-profile.md 应为完整版');
+    } else {
+      assert.ok(hostProfile.includes('（独立链路）'), `${skillName} 的 host-profile.md 应为独立链路精简版`);
+      assert.ok(hostProfile.includes('`Agent`'), `${skillName} 的精简 host-profile 缺少 Agent 工具映射`);
+    }
+
     if (skillName === 'module-onboarding') {
       for (const keyword of ['业务全景图', '时序图', '决策', '不列依据']) {
         assert.ok(skill.includes(keyword), `module-onboarding 技能缺少要求：${keyword}`);
@@ -309,11 +346,11 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '不写代码位置',
         '不复制副本',
         '仅父级',
-        '人 + AI',
+        'H 类关键决策',
         '最终确认',
         '已通过（带条件）',
-        '对话式确认',
-        '会话提问',
+        '关键决策对话确认',
+        '关键决策',
         '业务流程',
         '交互过程',
         'flowchart',
@@ -321,7 +358,7 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '是否完成',
         '12.1',
         '12.2',
-        '12.3',
+        '12.2',
         'S6',
         '会话总结',
         '产出物路径',
@@ -337,7 +374,8 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
       for (const keyword of [
         '技术方案',
         '输入准入',
-        '技术调研',
+        '最终技术选型',
+        'document-style.md',
         '官方文档',
         '开源项目',
         '成熟',
@@ -353,7 +391,7 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '[待确认]',
         '选项',
         '输入',
-        '人 + AI',
+        'H 类关键决策',
         '最终确认',
         '是否完成',
         '会话总结',
@@ -369,7 +407,7 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '回填',
         '12.1',
         '12.2',
-        '12.3',
+        '12.2',
         'S6',
       ]) {
         assert.ok(skill.includes(keyword), `technical-design 技能缺少要求：${keyword}`);
@@ -395,8 +433,8 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '静态 mock',
         '不得发起真实网络请求',
         '不接真实后端',
-        '对话式确认',
-        '会话提问',
+        '关键决策对话确认',
+        '关键决策',
         '问题',
         '选项',
         '用户自己输入',
@@ -407,7 +445,7 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '本次需求原型设计是否完成',
         '弹出确认',
         '未完成',
-        '2.6 需求原型',
+        '需求索引',
         'HTML 原型',
         '不得写入',
       ]) {
@@ -457,17 +495,19 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '编码规范',
         '通用',
         '注释',
-        '每个类',
-        '每个方法',
+        '改动范围与注释边界（强制）',
+        '本次新增的方法 / 函数',
+        '未修改的方法 / 函数',
+        '未改动的既有代码',
         '关键参数',
-        '每行代码',
+        '关键行',
         '可读性',
         '复用性',
         '可靠性',
         '安全性',
         'SQL 注入',
         '敏感数据',
-        '人 + AI',
+        'H 类关键决策',
         '选项',
         '不得代答',
         '最终确认',
@@ -476,6 +516,18 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '未完成',
         '不更新',
         '08 代码开发审核',
+        'Demo 输入（可选，仅布局与 UI 样式）',
+        'Demo 项目',
+        'Demo 链接',
+        '仅限布局与 UI 样式',
+        '不得照搬 Demo',
+        'mock 数据',
+        '无法访问',
+        '不得凭描述编造',
+        '不修改 Demo 工程',
+        '逐页核对布局与 UI 样式',
+        'Demo 对齐情况',
+        'Demo 布局与 UI 样式落地（提供 Demo 时，强制）',
       ]) {
         assert.ok(skill.includes(keyword), `development 技能缺少要求：${keyword}`);
       }
@@ -501,22 +553,22 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '账号密码',
         '不得写入测试文档',
         '争议点',
-        '对话确认',
-        '会话提问',
+        '关键决策确认',
+        '关键决策',
         '选项',
         '用户自己输入',
         '不得代答',
         '6 测试',
         'checklist.md',
         'templates/测试用例.md',
-        '2.5 测试用例 / 测试结果',
+        '需求索引',
         '测试用例',
         'FR → UC → TC',
         '8.4',
         '不适用',
         '缺陷',
         '退回 05',
-        '人 + AI',
+        'H 类关键决策',
         '最终确认',
         '本次测试是否完成',
         '弹出确认',
@@ -527,8 +579,8 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '05 代码即产出物、不产出任何文档',
         '不得要求 05 补写文档',
         '第 9 节',
-        'S5 预核对',
-        '4.4 统计与表实际行一致',
+        'AI 内部自检（不留痕）',
+        '4.4 统计与实际条数一致',
       ]) {
         assert.ok(skill.includes(keyword), `testing 技能缺少要求：${keyword}`);
       }
@@ -573,7 +625,7 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '仅提交',
         '提交并部署',
         '两段人工确认',
-        '确认通过 / 驳回 / 待确认',
+        '最终通过 / 最终通过（带条件）/ 驳回',
         '确认通过前不得执行任何 git / 部署操作',
         '默认不自动合并',
         '不直接推送受保护分支',
@@ -583,7 +635,7 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '账号密码',
         'Token',
         '密钥',
-        '对话式确认',
+        '关键决策对话确认',
         '会话中',
         '2~4 个选项或思路',
         '允许用户直接输入',
@@ -591,14 +643,14 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '本次交付是否完成',
         '弹出确认',
         '未完成',
-        '2.7 交付方案 / 交付记录',
+        '需求索引',
         '07-delivery/',
         'checklist.md',
         'templates/交付方案.md',
         '第五部分：交付审核（07）',
         '不修改交付方案',
         '不覆盖',
-        '2.3 审核记录',
+        '需求索引',
       ]) {
         assert.ok(skill.includes(keyword), `delivery 技能缺少要求：${keyword}`);
       }
@@ -656,7 +708,7 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '上下文',
         '注释',
         '不修改被审代码',
-        '2.3 审核记录',
+        '需求索引',
         '交付审核',
         '上线 / 验收',
         '交付方案',
@@ -684,8 +736,8 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
       assert.ok(command.includes('仅父级'), 'snail-requirement 命令缺少父级阻塞项承接要求');
       assert.ok(command.includes('最终确认'), 'snail-requirement 命令缺少人最终确认要求');
       assert.ok(command.includes('已通过（带条件）'), 'snail-requirement 命令缺少条件通过要求');
-      assert.ok(command.includes('对话式确认'), 'snail-requirement 命令缺少对话式确认要求');
-      assert.ok(command.includes('会话提问'), 'snail-requirement 命令缺少会话提问要求');
+      assert.ok(command.includes('关键决策对话确认'), 'snail-requirement 命令缺少关键决策对话确认要求');
+      assert.ok(command.includes('关键决策'), 'snail-requirement 命令缺少会话提问要求');
       assert.ok(command.includes('业务流程'), 'snail-requirement 命令缺少业务流程要求');
       assert.ok(command.includes('交互过程'), 'snail-requirement 命令缺少交互过程要求');
       assert.ok(command.includes('flowchart'), 'snail-requirement 命令缺少业务流程图要求');
@@ -700,7 +752,8 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
     }
     if (commandName === 'snail-design') {
       for (const keyword of [
-        '技术调研',
+        '最终技术选型',
+        'document-style.md',
         '官方文档',
         '开源项目',
         '成熟',
@@ -713,8 +766,8 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '悬空',
         '选项',
         '输入',
-        '对话式确认',
-        '会话提问',
+        '关键决策对话确认',
+        '关键决策',
         '最终确认',
         '是否完成',
         '会话总结',
@@ -746,14 +799,14 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '未写清楚',
         '静态 mock',
         '不得发起真实网络请求',
-        '对话式确认',
-        '会话提问',
+        '关键决策对话确认',
+        '关键决策',
         '选项',
         '用户自己输入',
         '本次需求原型设计是否完成',
         '弹出确认',
         '未完成',
-        '2.6 需求原型',
+        '需求索引',
         '04-prototype-design',
       ]) {
         assert.ok(command.includes(keyword), `snail-prototype 命令缺少要求：${keyword}`);
@@ -796,7 +849,9 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '不得只跑少量纯逻辑单测',
         '旧模板',
         '注释',
-        '每个方法',
+        '只修改技术方案 / 本次需求实现必需改动的代码',
+        '未改动的既有代码',
+        '本次新增的方法 / 函数',
         '关键参数',
         '编码规范',
         '可读性',
@@ -809,6 +864,16 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '本次代码开发是否完成',
         '弹出确认',
         '未完成',
+        'Demo 输入（可选，仅布局与 UI 样式）',
+        'Demo 项目',
+        'Demo 链接',
+        '仅限布局与 UI 样式',
+        '不得照搬 Demo',
+        '无法访问',
+        '不得凭描述编造',
+        '不修改 Demo 工程',
+        '逐页核对布局与 UI 样式',
+        'Demo 对齐情况',
       ]) {
         assert.ok(command.includes(keyword), `snail-develop 命令缺少要求：${keyword}`);
       }
@@ -829,13 +894,13 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '业务闭环',
         '业务是否正常闭环',
         '争议点',
-        '对话确认',
-        '会话提问',
+        '关键决策确认',
+        '关键决策',
         '用户自己输入',
         '账号密码',
         '不得写入',
         '06-testing',
-        '2.5 测试用例 / 测试结果',
+        '需求索引',
         'FR → UC → TC',
         '8.4',
         '不适用',
@@ -889,18 +954,18 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
         '仅提交',
         '提交并部署',
         '两段人工确认',
-        '确认通过 / 驳回 / 待确认',
+        '最终通过 / 最终通过（带条件）/ 驳回',
         '默认不自动合并',
         '不直接推送受保护分支',
         '凭据',
         '不得写入',
-        '对话式确认',
+        '关键决策对话确认',
         '2~4 个选项 / 思路',
         '允许用户直接输入',
         '本次交付是否完成',
         '弹出确认',
         '未完成',
-        '2.7 交付方案 / 交付记录',
+        '需求索引',
         '07-delivery/',
       ]) {
         assert.ok(command.includes(keyword), `snail-deliver 命令缺少要求：${keyword}`);
@@ -931,7 +996,7 @@ test('ZCode 插件产物结构、manifest 与 marketplace 一致', (t) => {
       assert.ok(command.includes('安全'), 'snail-review 命令缺少安全审核维度');
       assert.ok(command.includes('内存泄漏'), 'snail-review 命令缺少内存泄漏核查要求');
       assert.ok(command.includes('不修改被审代码'), 'snail-review 命令缺少代码开发审核不改代码约束');
-      assert.ok(command.includes('2.3 审核记录'), 'snail-review 命令缺少代码开发审核索引登记');
+      assert.ok(command.includes('需求索引'), 'snail-review 命令缺少代码开发审核索引登记');
       assert.ok(command.includes('04 需求原型设计'), 'snail-review 命令缺少 04 需求原型审核清单');
       assert.ok(command.includes('04 专属清单'), 'snail-review 命令缺少 04 专属清单要求');
       assert.ok(command.includes('上线 / 验收'), 'snail-review 命令缺少 07 交付审核视角');
@@ -1035,6 +1100,10 @@ test('Deepseek Harness 本地目录插件产物结构符合官方 bundle 规范'
 
   // 技能与说明
   assertSkillBundle(join(pluginDir, 'skills'), 'Deepseek Harness');
+  const dshProfile = readNormalized(
+    join(pluginDir, 'skills', 'development', 'references', 'host-profile.md'),
+  );
+  assert.ok(dshProfile.includes('`subagent`'), 'Deepseek Harness 精简 host-profile 缺少 subagent 工具映射');
   assertReadmeListsComponents(join(pluginDir, 'README.md'), 'Deepseek Harness');
   assert.ok(existsSync(join(outDir, 'README.md')), 'Deepseek Harness 产物根缺少 README.md');
   const rootReadme = readNormalized(join(outDir, 'README.md'));
@@ -1160,6 +1229,10 @@ test('Qoder 插件 manifest、技能与命令符合官方插件规范', (t) => {
   assert.ok(manifest.description, 'Qoder manifest 缺少 description');
 
   assertSkillBundle(join(pluginDir, 'skills'), 'Qoder');
+  const qoderProfile = readNormalized(
+    join(pluginDir, 'skills', 'development', 'references', 'host-profile.md'),
+  );
+  assert.ok(qoderProfile.includes('委派'), 'Qoder 精简 host-profile 缺少对话委派能力说明');
   for (const file of [
     'pipeline-leader.md',
     'stage-02.md',
@@ -1255,6 +1328,11 @@ test('Codex 插件 manifest、本地 marketplace 与技能符合官方规范', (
   assert.equal(compat.skills, './skills/', 'Codex manifest 的 skills 路径不正确');
 
   assertSkillBundle(join(pluginDir, 'skills'), 'Codex');
+  const codexProfile = readNormalized(
+    join(pluginDir, 'skills', 'development', 'references', 'host-profile.md'),
+  );
+  assert.ok(codexProfile.includes('`spawn_agent`'), 'Codex 精简 host-profile 缺少 spawn_agent 工具映射');
+  assert.ok(codexProfile.includes('显式要求'), 'Codex 精简 host-profile 缺少显式要求派发说明');
   assertReadmeListsComponents(join(pluginDir, 'README.md'), 'Codex');
   assert.ok(existsSync(join(outDir, 'README.md')), 'Codex marketplace 根缺少 README.md');
 
